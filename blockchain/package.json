@@ -1,0 +1,42 @@
+{
+  "name": "pxs-blockchain",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "node test/PXS.test.js",
+    "compile": "node scripts/compile.js",
+    "deploy": "node scripts/deploy.js",
+    "test:merkle": "node test/PXSMerkleDistributor.test.js",
+    "deploy:merkle": "node scripts/deploy-merkle.js",
+    "validate:production": "node scripts/validate-production-allocations.js",
+    "prepare:approval": "node scripts/prepare-distribution-approval.js",
+    "sign:approval": "node scripts/sign-distribution-approval.js",
+    "test:approval": "node --test test/production-approval.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "@solana/web3.js": "^3.2.1",
+    "bitcoinjs-lib": "^7.0.5",
+    "dotenv": "^18.0.10",
+    "ethers": "^6.17.0"
+  },
+  "overrides": {
+    "ws": "^8.23.2",
+    "tmp": "0.2.7",
+    "@trufflesuite/uws-js-unofficial": {
+      "ws": "8.23.2"
+    }
+  },
+  "devDependencies": {
+    "ganache": "^7.9.2",
+    "solc": "0.8.39"
+  }
+}
