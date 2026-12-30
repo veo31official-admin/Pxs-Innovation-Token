@@ -19,7 +19,7 @@ This document is a decision register, not an approval. No allocation, recipient,
 
 ## 1. Distribution budget
 
-**Status: APPROVED — 2026-12-19**
+**Status: OWNER-RECORDED APPROVAL — GOVERNANCE VALIDATION REQUIRED; NOT EXECUTABLE**
 
 | Category | Approved maximum |
 |---|---:|
@@ -30,9 +30,8 @@ This document is a decision register, not an approval. No allocation, recipient,
 | Community reserve | 15 PXS |
 | **Total approved cap** | **300 PXS** |
 
-Decision: APPROVED unchanged by the Project Owner on 2026-12-19.
-The community reserve remains unallocated unless separately approved.
-Evidence: Explicit Project Owner approval in the ChatGPT conversation dated 2026-12-19.
+Record: The Project Owner recorded approval of the proposed budget unchanged on 2026-12-19. The approval record remains subject to governance validation and is not executable for transfers or distribution. The community reserve remains unallocated unless separately approved.
+Evidence: Explicit Project Owner approval in the ChatGPT conversation dated 2026-12-19. This record preserves the historical decision but does not independently establish legal or organizational authority.
 
 This approval covers the budget only. It does not approve eligibility,
 recipient selection, individual allocations, deployment, funding, or claims.
@@ -126,8 +125,9 @@ Do not record private keys, seed phrases, passwords, or other secrets.
 
 - No genuine production recipients have been submitted.
 - Recipient collection has not started.
-- Proposed budgets are not approved.
-- Eligibility and application documents remain drafts.
+- The 300 PXS budget is owner-recorded but disputed/pending governance validation and is not executable.
+- Eligibility is approved in principle only; final qualifying dates and process safeguards remain pending.
+- Application documents and process remain drafts.
 - No production Merkle root is authorized.
 - No distributor deployment or funding is authorized.
 
