@@ -216,3 +216,22 @@ The repository's current `contracts/PXS.sol` also declares `ERC20("Pax Silica", 
 Added `npm run verify:source -- <address>` and `scripts/verify-source-match.js`. It compiles the repository PXS source with the repository's configured Solidity 0.8.39 compiler, optimizer (200 runs), and Paris EVM target, then compares the locally compiled runtime bytecode byte-for-byte with the on-chain runtime bytecode. It sends no transaction and requires no signing key. An exact match would support source/runtime equivalence under those settings; a mismatch means only that these exact settings/source do not reproduce the deployed runtime and must be investigated, not that the contract is necessarily malicious.
 
 The explorer page was not accessible to the audit environment during this pass, so deployment transaction hash, deployer, constructor input, and explorer source-verification status remain unconfirmed. No ownership or administrative-control claim is made.
+
+
+### Owner-run exact runtime bytecode comparison — 2026-12-30
+
+The project owner ran `npm run verify:source -- 0x8C9c154579Ebec42f8974719383f639096BEE8b9` locally after pulling commit `ad95ba9`. The supplied output reports:
+
+- Network: Sepolia, chain ID 11155111.
+- Compiler: Solidity 0.8.39.
+- Optimizer: enabled, 200 runs.
+- EVM target: Paris.
+- Local and deployed runtime bytecode sizes: 1,826 bytes each.
+- Local and deployed runtime keccak256: `0xd54952c57345fb9ff47c72c7ac07047739f7e34e49bf63be2fba98d766be7b83`.
+- Result: `SOURCE MATCH: EXACT RUNTIME BYTECODE MATCH`.
+
+This is strong evidence that the deployed runtime bytecode exactly matches the repository's compiled PXS runtime under the script's settings. It is an owner-supplied local execution result, not independently reproduced by the audit environment. Runtime comparison does not include constructor arguments and does not establish the deployment transaction, deployer, initial supply parameter, or current token-holder balances.
+
+The current `PXS.sol` constructor calls `_mint(msg.sender, initialSupply)` and defines no Ownable/admin role. Accordingly, the constructor's deployer receives the initial supply; the precise initial supply and recipient should be corroborated from the contract-creation transaction/input and on-chain state before making ownership or allocation claims. The read-only metadata call reported a total supply of 1,000,000,000 PXS.
+
+**Status:** Runtime/source match confirmed by owner-run comparison. Deployment provenance and constructor-argument verification remain open.
