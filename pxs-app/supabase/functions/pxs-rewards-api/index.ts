@@ -9,6 +9,7 @@ const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 if (!REWARDS_URL || !SERVICE_KEY) throw new Error("Rewards service environment is incomplete.");
 
 const DEFAULT_ORIGINS = [
+  "https://pxs-innovation-token.pages.dev",
   "https://pxs-innovation-frontend-git.pages.dev",
   "https://integration-a-b-hardening-cl.pxs-innovation-frontend-git.pages.dev"
 ];
@@ -20,13 +21,15 @@ const db = createClient(REWARDS_URL, SERVICE_KEY, {
 
 function isAllowedOrigin(origin: string | null): boolean {
   if (!origin) return true;
+  if (origin === "https://pxs-innovation-token.pages.dev") return true;
   if (ALLOWED_ORIGINS.includes(origin)) return true;
   // Cloudflare Pages creates a unique hostname for each preview deployment.
   // Allow only HTTPS hosts belonging to this exact Pages project, not arbitrary origins.
   try {
     const parsed = new URL(origin);
     return parsed.protocol === "https:" &&
-      (parsed.hostname === "pxs-innovation-frontend-git.pages.dev" ||
+      (parsed.hostname === "pxs-innovation-token.pages.dev" ||
+       parsed.hostname === "pxs-innovation-frontend-git.pages.dev" ||
        /^[a-z0-9-]+\.pxs-innovation-frontend-git\.pages\.dev$/.test(parsed.hostname));
   } catch {
     return false;
