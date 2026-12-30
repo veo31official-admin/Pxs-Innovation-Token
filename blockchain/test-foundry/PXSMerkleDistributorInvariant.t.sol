@@ -15,12 +15,12 @@ contract PXSMerkleDistributorInvariantTest {
         return keccak256(bytes.concat(keccak256(abi.encode(index, account, amount))));
     }
 
-    function _newDistributor(uint256 cap)
+    function _newDistributor(uint256 cap, uint256 leafAmount)
         internal
         returns (PXS token, PXSMerkleDistributor distributor)
     {
         token = new PXS(2_000 ether);
-        bytes32 root = _leaf(0, address(this), cap);
+        bytes32 root = _leaf(0, address(this), leafAmount);
         distributor = new PXSMerkleDistributor(
             address(token),
             root,
@@ -34,7 +34,7 @@ contract PXSMerkleDistributorInvariantTest {
     function testFuzzClaimAccounting(uint256 rawAmount) public {
         uint256 cap = 1_000 ether;
         uint256 amount = (rawAmount % cap) + 1;
-        (PXS token, PXSMerkleDistributor distributor) = _newDistributor(cap);
+        (PXS token, PXSMerkleDistributor distributor) = _newDistributor(cap, amount);
         bytes32[] memory proof = new bytes32[](0);
 
         distributor.claim(0, address(this), amount, proof);
