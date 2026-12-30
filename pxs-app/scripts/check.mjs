@@ -102,3 +102,24 @@ for (const required of [
   }
 }
 console.log("KYC migration allowlist, atomic counter, and privilege checks passed");
+
+
+// Keep the browser upload contract aligned with the strict production RPC.
+// Storage metadata is normalized by extension and the RPC receives path-only
+// attachment objects; names, sizes, and client-supplied MIME values stay out.
+const jobFairSource = await readFile(new URL("js/job-fair.js", root), "utf8");
+for (const required of [
+  "function mimeFor(ext)",
+  "contentType:mime",
+  "return path;",
+  "p_resume_path:cv",
+  "p_attachments:files.map(path=>({path}))"
+]) {
+  if (!jobFairSource.includes(required)) {
+    throw new Error(`Job Fair upload contract is missing: ${required}`);
+  }
+}
+if (jobFairSource.includes("return{path,name:f.name,size:f.size,type:")) {
+  throw new Error("Job Fair uploads must not send extra attachment metadata to the strict RPC.");
+}
+console.log("Job Fair upload MIME and RPC payload checks passed");
