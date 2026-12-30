@@ -21,7 +21,7 @@ async function refresh(){
    return '<article class="pxs-admin-referral" data-jf-app="'+esc(a.id)+'"><div class="pxs-admin-referral-top"><div><b>'+esc(a.full_name)+'</b><small>'+esc(a.reference_code)+' · '+esc(a.member_uid_number)+' · '+esc(new Date(a.created_at).toLocaleString())+'</small></div><span class="pxs-admin-status pxs-status-'+esc(status)+'">'+esc(status.replace('_',' '))+'</span></div>'+
     '<p class="pxs-body-copy"><b>'+esc(a.role_title)+'</b> · '+esc(a.role_track)+' · '+esc(a.work_mode)+'</p>'+
     '<p class="pxs-body-copy">'+esc(a.email)+' · '+esc(a.phone)+' · '+esc(a.current_location)+'</p>'+
-    (a.linkedin_url?'<p class="pxs-body-copy">Portfolio: <a href="'+esc(a.linkedin_url)+'" target="_blank" rel="noopener noreferrer">Open link ↗</a></p>':'')+
+    (safeLinkedin?'<p class="pxs-body-copy">Portfolio: <a href="'+esc(safeLinkedin)+'" target="_blank" rel="noopener noreferrer">Open link ↗</a></p>':'')+
     (a.cover_note?'<p class="pxs-body-copy">'+esc(a.cover_note)+'</p>':'')+docs+
     (options.length?'<div class="pxs-admin-badge-controls"><label>Next status<select class="pxs-input" data-jf-status>'+options.map(x=>'<option value="'+x+'">'+x.replace('_',' ')+'</option>').join('')+'</select></label><label>Review reason<textarea class="pxs-input" data-jf-reason maxlength="500" rows="2" placeholder="Required, 5–500 characters"></textarea></label><button class="outline-btn" type="button" data-jf-review data-app-id="'+esc(a.id)+'">Save review</button></div>':'')+
     '</article>';
