@@ -31,9 +31,9 @@ One person must not approve their own work where independent review is required.
 
 | Sequence | Decision | Required record | Status |
 |---|---|---|---|
-| 1 | Adopt governance authority and responsibilities | Authority record | PENDING |
-| 2 | Approve budget and allocation limits | Budget approval record | PENDING |
-| 3 | Approve eligibility policy | Policy approval record | PENDING |
+| 1 | Adopt governance authority and responsibilities | Authority record | ADOPTED — FRAMEWORK ONLY |
+| 2 | Validate the owner-recorded budget decision and allocation limits | Budget approval record | PENDING GOVERNANCE VALIDATION — NOT EXECUTABLE |
+| 3 | Finalize eligibility policy and qualifying period | Policy approval record | APPROVED IN PRINCIPLE — FINAL DATES AND SAFEGUARDS PENDING |
 | 4 | Approve application, privacy, and appeals procedures | Process approval record | PENDING |
 | 5 | Open applications after public notice | Published application notice | NOT OPEN |
 | 6 | Review genuine applications and verify wallets | Restricted recipient review records | NOT STARTED |
@@ -67,7 +67,8 @@ A Git commit, draft document, unsigned form, or blank approval field is not evid
 ## 6. Governance restrictions
 
 Until the required approvals are documented:
-- The proposed 300 PXS cap remains unapproved.
+- The 300 PXS budget is owner-recorded but remains subject to governance validation and is not executable.
+- Eligibility is approved in principle only; qualifying dates and process safeguards remain pending.
 - Applications must not be represented as officially open.
 - No applicant may be promised an allocation.
 - No production Merkle root may be treated as authorized.
@@ -91,5 +92,6 @@ Conditions: Adoption covers the governance authority and decision schedule only.
 | 1.0 | 2026-12-19 | Initial governance authority and decision schedule |
 | 1.1 | 2026-12-19 | Recorded Project Owner self-identification; no formal adoption implied |
 | 1.2 | 2026-12-19 | Project Owner adopted governance authority and decision schedule; distribution approvals remain pending |
+| 1.3 | 2026-12-30 | Reconciled decision-sequence statuses with the adoption record and distribution decision register |
 
 **Overall status: GOVERNANCE FRAMEWORK ADOPTED — DISTRIBUTION NOT AUTHORIZED.**
