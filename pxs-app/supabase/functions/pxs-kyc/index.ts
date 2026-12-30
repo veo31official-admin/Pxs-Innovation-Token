@@ -86,6 +86,12 @@ Deno.serve(async (req: Request) => {
   try {
     const action = String(b.action || "");
 
+    // Governance privacy review is still pending. Keep identity collection closed
+    // until the final privacy notice, retention schedule, and review process are approved.
+    if (action === "prepare_upload" || action === "submit") {
+      return out({ error: "Identity verification applications are temporarily closed. No documents or personal information are being accepted." }, 503, origin);
+    }
+
     if (action === "status") {
       const { data, error } = await db.from("kyc_submissions")
         .select("status,created_at,reject_reason").eq("user_id", user.id)
