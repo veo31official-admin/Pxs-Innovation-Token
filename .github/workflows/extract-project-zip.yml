@@ -1,0 +1,53 @@
+name: Extract uploaded PXS project ZIP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/extract-project-zip.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify archive
+        run: |
+          test -f pxs-app-v2.zip
+          echo "Archive contents:"
+          unzip -l pxs-app-v2.zip
+
+      - name: Extract project files
+        run: |
+          mkdir -p extracted-project
+          unzip -o pxs-app-v2.zip -d extracted-project
+          echo "Extracted file count:"
+          find extracted-project -type f | wc -l
+          echo "Extracted top-level contents:"
+          find extracted-project -maxdepth 2 -type f | head -100
+
+      - name: Copy extracted project into repository
+        run: |
+          shopt -s dotglob
+          cp -a extracted-project/. .
+          rm -rf extracted-project
+          git status --short
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted file changes to commit."
+          else
+            git commit -m "Extract PXS app project archive"
+            git push
+          fi
