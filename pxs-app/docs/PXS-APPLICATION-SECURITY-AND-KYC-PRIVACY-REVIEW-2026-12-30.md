@@ -83,3 +83,41 @@ The connected Supabase account currently lists only one project, `Jesus Reigns U
 ## Explicit non-actions
 
 No live database was changed. No migration was applied. No Edge Function was deployed. No KYC data was collected or inspected. No token, treasury, Safe, or distribution action was performed.
+
+
+## Live Supabase verification — 2026-12-30
+
+The user reconnected the Supabase account. Read-only inspection confirmed:
+- `PXS-Rewards-Engine` (`marhvonpjcovnfhhvisk`) is ACTIVE_HEALTHY in ap-southeast-1.
+- `Pxs-Users` (`erwampzcvcsmftfqjwyi`) is ACTIVE_HEALTHY in eu-west-1.
+- KYC table, private `kyc-documents` bucket, and `pxs-kyc` Edge Function are in PXS-Rewards-Engine.
+- KYC authentication checks user sessions against the Pxs-Users Auth project. This matches the split identity/data architecture in the deployed function.
+- Live KYC table has RLS enabled, zero direct policies, and table grants only for postgres and service_role. This keeps direct browser table access closed.
+- Live KYC submission rows: 0. Live KYC document objects: 0.
+- The live KYC Edge Function was version 1 at initial inspection. Its origin allowlist did not include the canonical Pages hostname.
+- The repository update added the canonical origin and closed both `prepare_upload` and `submit` actions while privacy approval is pending.
+- The updated function was deployed to PXS-Rewards-Engine as version 2. A subsequent live function read confirmed version 2, ACTIVE status, canonical origin present, and the upload/submission closure guard present. No database migration was applied and no KYC records or files were created.
+
+### Additional live findings
+
+**Pxs-Users Auth:** Supabase reports leaked-password protection disabled. Enable it in Auth security settings after reviewing the user impact and testing password flows.
+
+**Pxs-Users job application RPC:** `public.pxs_submit_job_application` is SECURITY DEFINER and executable by authenticated users. The live definition sets a fixed search_path, requires `auth.uid()`, verifies the member profile, validates fields, and requires uploaded files to be in the caller's own folder. This appears to be an intentional authenticated submission RPC, not an automatic reason to revoke execution. Keep it under review and add focused authorization tests.
+
+**Pxs-Users performance:** two RLS policies on `node_interest_registrations` re-evaluate auth functions per row. Supabase recommends wrapping stable auth calls in a scalar SELECT for better query planning. This is a performance optimization, not an observed access-control bypass.
+
+**Pxs-Users informational checks:** `private.node_credentials` and `public.member_admin_audit_log` have RLS enabled with no policies. This can be intentional when access is restricted to privileged server-side roles; verify grants before adding any policies. Unused-index findings should not be acted on without workload review.
+
+**PXS-Rewards-Engine:** Supabase reported informational RLS-without-policy findings for service-managed tables, including KYC. No warning-level security findings were returned for this project at inspection time. The KYC table's zero-policy state was verified to be paired with grants only for postgres and service_role.
+
+## Revised status and remaining work
+
+- KYC file uploads and submissions are now blocked at the deployed Edge Function while privacy/governance approval remains pending.
+- The KYC `status`, `admin_list`, and `admin_decide` actions remain available to authenticated users/admins. The table is empty at inspection time.
+- No retention/deletion process has yet been implemented.
+- No server-side request rate limiter has yet been added to KYC.
+- The live KYC CORS change and closure guard are deployed and source-read verified; an actual browser preflight/integration test remains outstanding.
+- Enable leaked-password protection on Pxs-Users after a planned user-impact review.
+- No applicant collection should resume until final privacy notice, retention schedule, deletion process, reviewer controls, and appeals process are approved.
+
+This live review remains read-only apart from the explicitly described KYC Edge Function code deployment. No database schema or data was changed.
