@@ -139,8 +139,8 @@ export default {
     }
     const hasAnyQuote=(payload.cryptoAssets||[]).length>0||(payload.assets||[]).length>0;
     const body=JSON.stringify(payload);
-    const response=new Response(body,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control: public, max-age='+(complete?'10':'3'),...cors}});
-    if(complete){
+    const response=new Response(body,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age='+(payload.partial?'3':'10'),...cors}});
+    if(hasAnyQuote){
       const saved=new Response(body,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=300'}});
       ctx.waitUntil(cache.put(lastGoodKey,saved));
     }
