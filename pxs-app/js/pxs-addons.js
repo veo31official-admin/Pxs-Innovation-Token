@@ -577,6 +577,7 @@
       case 'pxs-signout': window.PXSApp?.signOut(); break;
       case 'copy-referral': window.PXSApp?.copyReferral(); break;
       case 'admin-refresh': window.PXSApp?.adminRefresh().catch(error => window.notify?.(error.message)); break;
+      case 'admin-job-fair-refresh': window.PXSJobFairAdmin?.refresh(); break;
       case 'admin-qualify': {
         const id = actionEl?.dataset.referralId;
         if (!id || !window.PXSApp?.isAdmin?.()) break;
