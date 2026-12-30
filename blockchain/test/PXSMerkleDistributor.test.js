@@ -1,9 +1,9 @@
 const assert = require("node:assert/strict");
 const fs = require("fs");
-const ganache = require("ganache");
+
 
 const {
-  BrowserProvider,
+  JsonRpcProvider,
   ContractFactory,
   getCreateAddress,
   parseUnits,
@@ -112,14 +112,9 @@ async function main() {
       "utf8"
     ).trim();
 
-  const server = ganache.provider({
-    logging: { quiet: true },
-    chain: { hardfork: "merge" },
-    wallet: { totalAccounts: 5 }
-  });
+  const provider = new JsonRpcProvider("http://127.0.0.1:8545");
 
   try {
-    const provider = new BrowserProvider(server);
 
     const deployer = await provider.getSigner(0);
     const alice = await provider.getSigner(1);
@@ -536,14 +531,8 @@ async function main() {
       "Recovery rejected before deadline"
     );
 
-    await server.request({
-      method: "evm_increaseTime",
-      params: [61]
-    });
-    await server.request({
-      method: "evm_mine",
-      params: []
-    });
+    await provider.send("evm_increaseTime", [61]);
+    await provider.send("evm_mine", []);
 
     await expectRevert(
       async () => {
@@ -591,23 +580,13 @@ async function main() {
 
     // Exact deadline boundary tests.
     const getLatestTimestamp = async () => {
-      const block = await server.request({
-        method: "eth_getBlockByNumber",
-        params: ["latest", false]
-      });
+      const block = await provider.getBlock("latest");
       return BigInt(block.timestamp);
     };
 
     const mineAtTimestamp = async (timestamp) => {
-      const milliseconds = Number(timestamp * 1000n);
-      await server.request({
-        method: "evm_setTime",
-        params: [milliseconds]
-      });
-      await server.request({
-        method: "evm_mine",
-        params: []
-      });
+      await provider.send("evm_setNextBlockTimestamp", [Number(timestamp)]);
+      await provider.send("evm_mine", []);
 
       const actual = await getLatestTimestamp();
       assert.equal(actual, timestamp, "Ganache timestamp mismatch");
@@ -668,7 +647,7 @@ async function main() {
     console.log("\nALL MERKLE DISTRIBUTOR TESTS PASSED");
 
   } finally {
-    await server.disconnect();
+    await provider.destroy();
   }
 }
 
