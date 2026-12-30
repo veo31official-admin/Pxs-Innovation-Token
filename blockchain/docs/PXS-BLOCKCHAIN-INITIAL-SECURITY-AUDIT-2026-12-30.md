@@ -104,6 +104,19 @@ No obvious critical Solidity vulnerability was identified in this initial source
 8. Verify any existing Sepolia contract address, deployment transaction, chain ID, bytecode, name, symbol, decimals, and total supply against the intended source.
 9. Only then design a read-only app integration first. Keep wallet signing and transfers out of the browser until a separate threat model and authorization design are approved.
 
+## Automated validation results
+
+GitHub Actions run: [PXS Blockchain Audit Checks](https://github.com/veo31official-admin/Pxs-Innovation-Token/actions/runs/52717740291).
+
+- Node.js 24 `npm ci`: passed. Node.js 20 was unsuitable for the current dependency tree and the initial install failed.
+- Solidity compilation: passed for both `PXS` and `PXSMerkleDistributor` using solc 0.8.39, EVM target Paris.
+- PXS contract test: passed, all 12 checks.
+- Merkle distributor test: passed after the workflow generated the ignored test-only Merkle fixture before running the suite.
+- Production approval tests: passed.
+- Full dependency audit: **failed**. npm reported **34 vulnerabilities: 1 low, 6 moderate, 21 high, and 6 critical**. The log identifies a large portion of the findings under Ganache's nested dependency tree, including vulnerable versions of `pbkdf2`, `sha.js`, `secp256k1`, `webpack`, and `ws`. Do not run `npm audit fix --force` blindly; npm proposes a breaking Ganache downgrade for some findings.
+
+The contract and test checks passed, but the overall workflow remains red because the dependency audit failed. These are dependency findings, not proof of an exploitable bug in the deployed PXS contract. Separate production/runtime dependency audit results are still needed.
+
 ## Audit limitations
 
 This report is a source-level readiness review of files available in the repository. It is not a penetration test, legal opinion, financial review, formal verification, deployed-contract verification, or certification that the project is safe. No production secrets were requested or used. No blockchain transaction was sent and no contract was deployed.
