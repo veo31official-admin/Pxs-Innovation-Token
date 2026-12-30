@@ -59,7 +59,7 @@ Deno.serve(async (req) => {
   const action = body.action;
   if (action === "list") {
     const { data, error } = await db.from("pxs_job_applications")
-      .select("id,reference_code,member_uid_number,role_track,role_title,work_mode,full_name,email,phone,current_location,linkedin_url,cover_note,status,created_at")
+      .select("id,reference_code,member_uid_number,role_track,role_title,work_mode,full_name,email,phone,current_location,linkedin_url,cover_note,status,created_at,attachments")
       .order("created_at", { ascending: false }).limit(100);
     if (error) return response({ error: "Could not load applications" }, 500, origin);
     return response({ applications: data ?? [] }, 200, origin);
