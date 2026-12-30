@@ -580,7 +580,8 @@ async function main() {
 
     // Exact deadline boundary tests.
     const getLatestTimestamp = async () => {
-      const block = await provider.getBlock("latest");
+      // Read directly from Anvil to avoid ethers' cached latest-block timestamp.
+      const block = await provider.send("eth_getBlockByNumber", ["latest", false]);
       return BigInt(block.timestamp);
     };
 
