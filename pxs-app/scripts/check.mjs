@@ -113,7 +113,8 @@ for (const required of [
   "contentType:mime",
   "return path;",
   "p_resume_path:cv",
-  "p_attachments:files.map(path=>({path}))"
+  "p_attachments:files.map(path=>({path}))",
+  "if(extras.length>5)"
 ]) {
   if (!jobFairSource.includes(required)) {
     throw new Error(`Job Fair upload contract is missing: ${required}`);
