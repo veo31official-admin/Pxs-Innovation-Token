@@ -1,0 +1,109 @@
+# PXS Blockchain Infrastructure — Initial Security & Readiness Audit
+
+**Date:** 2026-12-30  
+**Repository:** `veo31official-admin/Pxs-Innovation-Token`  
+**Scope:** Static review of the extracted `blockchain/` source, contracts, deployment scripts, configuration, tests, and governance drafts.
+
+## Executive summary
+
+**Status: NOT READY for production deployment or app integration.**
+
+The two Solidity contracts are compact and use OpenZeppelin primitives. The PXS ERC-20 contract mints the configured initial supply once in its constructor and exposes no public mint function. The Merkle distributor uses immutable configuration, OpenZeppelin Merkle proof verification, SafeERC20, a claim bitmap, a claim deadline, and a reentrancy guard.
+
+No obvious critical Solidity vulnerability was identified in this initial source review. This is not a formal smart-contract audit, does not prove the deployed Sepolia bytecode matches this source, and does not replace independent review, fuzzing, or a professional audit before handling real value.
+
+## Findings
+
+### 1. Token identity and project separation — HIGH PRIORITY
+
+- `contracts/PXS.sol` sets the on-chain token name to **Pax Silica** and symbol to **PXS**.
+- The repository README also describes the project as “PXS Coin - Pax Silica”.
+- This creates a material risk of confusion with the separate official Pax Silica initiative, despite this project's independent status.
+- The token name is embedded in the deployed contract and cannot be changed through the current contract. Decide the independent brand and legal/project naming before any production deployment. If a Sepolia token already exists with this name, changing source code will not change that existing contract.
+
+**Recommendation:** Use a clearly independent project identity in all new deployment artifacts, app copy, documentation, and public materials. Do not imply government endorsement, ownership, or affiliation.
+
+### 2. Distribution governance documents are inconsistent — HIGH PRIORITY
+
+- `DISTRIBUTION-GOVERNANCE-DECISIONS-DRAFT.md` records the 300 PXS category budget as approved on 2026-12-19.
+- `GOVERNANCE-AUTHORITY-AND-DECISION-SCHEDULE-DRAFT.md` says the proposed 300 PXS cap remains unapproved.
+- `ELIGIBILITY-CRITERIA-DRAFT.md` also labels the cap “NOT APPROVED FOR FUNDING”.
+- The scripts deliberately require proposed/draft/validated-but-not-approved statuses and a separate signed approval manifest.
+
+**Recommendation:** Reconcile the records so the exact scope of the 2026-12-19 decision is consistent. Distinguish budget approval from eligibility approval, recipient approval, distribution authorization, deployment authorization, and funding authorization. Keep unassigned governance roles visibly unassigned.
+
+### 3. Production distribution data is absent — BLOCKER BY DESIGN
+
+- `data/production/` currently contains no tracked production recipient, allocation, Merkle, or signed-approval files.
+- The production files are ignored by `.gitignore`, which is appropriate for privacy, but they must be handled through a secure, access-controlled process.
+- The Merkle deployment preflight requires real allocation data, recipient parity checks, a valid signed approval manifest, a matching Sepolia token, and sufficient balances.
+
+**Recommendation:** Do not fabricate test recipients as production recipients. Keep the production distribution blocked until genuine applicants, approved criteria, wallet-control checks, privacy handling, independent review, and signed authorization are complete.
+
+### 4. Hard-coded operational addresses — MEDIUM PRIORITY
+
+- `scripts/deploy-merkle.js` hard-codes the Sepolia network and a treasury address.
+- `scripts/transfer-PXS.js` and `scripts/prepare-transfer.js` hard-code a token contract, deployer, and recipient.
+- The transfer script defaults to dry-run and requires a separate confirmation plus an interactive phrase, which are useful safeguards. However, hard-coded addresses make accidental reuse and stale configuration possible.
+
+**Recommendation:** Move operational addresses into a validated network-specific configuration file or environment variables; require chain ID, token code, token identity, sender, recipient, amount, and a human-readable transaction summary to match before any broadcast. Keep the current scripts disabled for production until reviewed.
+
+### 5. Supply policy needs a hard ceiling in the deploy script — MEDIUM PRIORITY
+
+- `PXS_INITIAL_SUPPLY` defaults to 1,000,000,000 tokens with 18 decimals.
+- `PXS.sol` mints exactly the constructor amount and has no later mint function.
+- `scripts/deploy.js` accepts any positive integer in `PXS_INITIAL_SUPPLY`; it does not enforce a separately approved maximum supply.
+
+**Recommendation:** Document the approved total supply and enforce a matching hard cap in the deployment preflight. Confirm allocation categories and distribution caps are consistent with the total supply policy. Do not change the supply without a documented decision.
+
+### 6. Merkle deployment command is preflight-only — MEDIUM PRIORITY
+
+- The package exposes `deploy:merkle`, but `scripts/deploy-merkle.js` explicitly ends after preflight and never submits a deployment or funding transaction.
+- This is a safe behavior, but the script name may mislead operators into expecting an actual deployment.
+
+**Recommendation:** Rename the command to something like `preflight:merkle` until a separately reviewed and explicitly authorized deployment/funding workflow exists. Keep deployment and funding as separate approvals.
+
+### 7. Multi-chain claims exceed implemented token scope — MEDIUM PRIORITY
+
+- The README lists Bitcoin, Solana, Ethereum, and BNB Smart Chain.
+- The supplied PXS token and distributor contracts are Solidity/EVM contracts. The network configuration includes EVM networks and descriptive Bitcoin/Solana entries, but this folder does not provide a deployed PXS token implementation for Bitcoin or Solana.
+
+**Recommendation:** Describe Bitcoin and Solana as planned wallet/integration targets, not supported PXS token networks, until chain-specific implementations, bridges/custody assumptions, tests, and security reviews exist. Avoid implying one ERC-20 deployment creates a native multi-chain token.
+
+### 8. Security and test coverage gaps — FOLLOW-UP REQUIRED
+
+- Existing tests cover token metadata, fixed supply, transfers, and multiple Merkle claim/recovery cases.
+- The production approval tests cover manifest signatures, file hashes, and recipient parity.
+- The test suite does not replace fuzzing, invariant testing, static analysis, bytecode verification, or an independent review of deployment and funding operations.
+- Dependency vulnerability results are pending the GitHub Actions audit run.
+
+**Recommendation:** Add Solidity static analysis (for example Slither), fuzz/invariant testing for claim accounting and proof boundaries, reproducible bytecode verification, and a dependency update process. Review all findings before any mainnet decision.
+
+## Positive controls observed
+
+- PXS is based on OpenZeppelin ERC20.
+- No public mint function is present in the current PXS contract.
+- The distributor uses OpenZeppelin SafeERC20, MerkleProof, and ReentrancyGuard.
+- Distributor token, root, cap, treasury, and deadline are immutable.
+- Claims are restricted to the account named in the Merkle leaf.
+- Claim indices are tracked with a bitmap to prevent duplicate claims.
+- Unclaimed funds can only be recovered to the immutable treasury after the deadline.
+- Mainnet deployment is blocked unless an explicit environment flag and exact confirmation string are supplied.
+- Transfer scripts default to dry-run and require explicit confirmation.
+- Production recipient files are gitignored rather than committed.
+
+## Required next steps before app integration
+
+1. Resolve independent token branding and the on-chain name decision.
+2. Reconcile governance and allocation approval records.
+3. Define and enforce the maximum initial supply.
+4. Replace hard-coded operational addresses with validated configuration.
+5. Rename the Merkle preflight command so it cannot be mistaken for an active deployer.
+6. Complete secure production recipient collection and separate approval steps; do not store private applicant data in the public repository.
+7. Run the blockchain compile/tests and dependency audit; add static analysis and fuzz/invariant coverage.
+8. Verify any existing Sepolia contract address, deployment transaction, chain ID, bytecode, name, symbol, decimals, and total supply against the intended source.
+9. Only then design a read-only app integration first. Keep wallet signing and transfers out of the browser until a separate threat model and authorization design are approved.
+
+## Audit limitations
+
+This report is a source-level readiness review of files available in the repository. It is not a penetration test, legal opinion, financial review, formal verification, deployed-contract verification, or certification that the project is safe. No production secrets were requested or used. No blockchain transaction was sent and no contract was deployed.
