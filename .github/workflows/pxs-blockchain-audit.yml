@@ -26,6 +26,13 @@ jobs:
       - run: npm ci
       - run: npm run compile
       - run: npm test
+      - name: Generate isolated test Merkle fixture
+        run: node scripts/generate-merkle.js data/test-allocations.json data/test-merkle-output.json
+        env:
+          PXS_TOKEN_ADDRESS: "0x0000000000000000000000000000000000000001"
+          PXS_NETWORK: "Ethereum Sepolia"
+          PXS_CHAIN_ID: "11155111"
+          PXS_MAX_ALLOCATION: "1000"
       - run: npm run test:merkle
       - run: npm run test:approval
       - name: Dependency vulnerability audit
