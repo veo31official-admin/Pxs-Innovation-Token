@@ -354,7 +354,7 @@
     walletMarketLoading=true;
     const endpoint='https://pxs-market.android-eighteen-2026.workers.dev/market';
     try{
-      const response=await fetch(endpoint,{headers:{Accept:'application/json'},cache:'no-store'});
+      const response=await fetch(endpoint,{headers:{Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(15000)});
       if(!response.ok)throw new Error('Market service returned '+response.status);
       const payload=await response.json();
 
@@ -366,16 +366,22 @@
           const quote=cryptoQuotes.get(asset.symbol);
           const price=Number(quote?.price);
           const change=Number(quote?.changePercent);
+          const previous=cryptoHost.querySelector('[data-market-symbol="'+asset.symbol+'"]');
+          const previousPrice=Number(previous?.dataset.lastPrice);
           if(!quote||!Number.isFinite(price)||price<=0){
-            return '<div class="pxs-market-row"><b><img src="'+asset.icon+'" alt="" width="32" height="32"></b><span><strong>'+asset.name+'</strong><small>'+asset.symbol+' · Quote unavailable</small></span><strong>Unavailable</strong><i class="pxs-neutral">NO FEED</i></div>';
+            if(Number.isFinite(previousPrice)&&previousPrice>0){
+              return '<div class="pxs-market-row" data-market-symbol="'+asset.symbol+'" data-last-price="'+previousPrice+'"><b><img src="'+asset.icon+'" alt="" width="32" height="32"></b><span><strong>'+asset.name+'</strong><small>'+asset.symbol+' · Last verified quote</small></span><strong>'+walletMoney(previousPrice)+'</strong><i class="pxs-neutral">STALE · NO FEED</i></div>';
+            }
+            return '<div class="pxs-market-row" data-market-symbol="'+asset.symbol+'"><b><img src="'+asset.icon+'" alt="" width="32" height="32"></b><span><strong>'+asset.name+'</strong><small>'+asset.symbol+' · Quote unavailable</small></span><strong>Unavailable</strong><i class="pxs-neutral">NO FEED</i></div>';
           }
           const up=Number.isFinite(change)&&change>=0;
-          return '<div class="pxs-market-row"><b><img src="'+asset.icon+'" alt="" width="32" height="32"></b><span><strong>'+asset.name+'</strong><small>'+asset.symbol+' · '+(quote.source||'Exchange')+' spot reference</small></span><strong>'+walletMoney(price)+'</strong><i class="'+(up?'pxs-up':'pxs-down')+'">'+(Number.isFinite(change)?(up?'+':'')+change.toFixed(2)+'%':'CHANGE N/A')+'</i></div>';
+          const stale=Boolean(quote.stale);
+          return '<div class="pxs-market-row" data-market-symbol="'+asset.symbol+'" data-last-price="'+price+'"><b><img src="'+asset.icon+'" alt="" width="32" height="32"></b><span><strong>'+asset.name+'</strong><small>'+asset.symbol+' · '+(quote.source||'Exchange')+' spot reference'+(stale?' · last verified':'')+'</small></span><strong>'+walletMoney(price)+'</strong><i class="'+(stale?'pxs-neutral':up?'pxs-up':'pxs-down')+'">'+(stale?'STALE · LAST VERIFIED':Number.isFinite(change)?(up?'+':'')+change.toFixed(2)+'%':'CHANGE N/A')+'</i></div>';
         }).join('');
       }
       const cryptoCount=(payload.cryptoAssets||[]).filter(q=>Number.isFinite(Number(q.price))&&Number(q.price)>0).length;
       const cryptoStatus=document.getElementById('pxsMarketStatus');
-      if(cryptoStatus)cryptoStatus.textContent=cryptoCount===walletMarketAssets.length?'LIVE · EXCHANGE FEED':'PARTIAL · '+cryptoCount+'/'+walletMarketAssets.length+' QUOTES';
+      if(cryptoStatus)cryptoStatus.textContent=(payload.cryptoAssets||[]).some(q=>q.stale)?'LAST VERIFIED · PARTIAL FEED':cryptoCount===walletMarketAssets.length?'LIVE · EXCHANGE FEED':'PARTIAL · '+cryptoCount+'/'+walletMarketAssets.length+' QUOTES';
       const cryptoUpdated=document.getElementById('pxsMarketUpdated');
       if(cryptoUpdated)cryptoUpdated.textContent='Checked '+new Date(payload.updatedAt||Date.now()).toLocaleTimeString();
       const commodityQuotes=new Map((payload.assets||[]).map(q=>[q.symbol,q]));
@@ -401,6 +407,10 @@
           }
           unitEl.textContent=asset.unit+' · '+(quote.exchange||'Yahoo Finance');
           if(quote.marketTime)card.dataset.marketTime=String(quote.marketTime);
+        }else if(priceEl&&priceEl.textContent!=='Loading…'&&priceEl.textContent!=='Unavailable'){
+          changeEl.textContent='STALE · NO FEED';
+          changeEl.className='pxs-commodity-change pxs-neutral';
+          unitEl.textContent=asset.unit+' · Last verified quote';
         }else{
           priceEl.textContent='Unavailable';
           changeEl.textContent='NO QUOTE';
@@ -413,27 +423,24 @@
       const commodityUpdated=document.getElementById('pxsCommodityUpdated');
       if(commodityUpdated)commodityUpdated.textContent='Checked '+new Date(payload.updatedAt||Date.now()).toLocaleTimeString();
     }catch(error){
+      const cryptoRows=Array.from(document.querySelectorAll('#pxsCryptoRows [data-market-symbol]'));
+      const hasCryptoQuote=cryptoRows.some(row=>Number(row.dataset.lastPrice)>0);
       const cryptoStatus=document.getElementById('pxsMarketStatus');
-      if(cryptoStatus)cryptoStatus.textContent='MARKET FEED UNAVAILABLE';
+      if(cryptoStatus)cryptoStatus.textContent=hasCryptoQuote?'LAST VERIFIED QUOTES · REFRESH FAILED':'MARKET FEED UNAVAILABLE';
       const commodityStatus=document.getElementById('pxsCommodityStatus');
-      if(commodityStatus)commodityStatus.textContent='MARKET FEED UNAVAILABLE';
-      document.querySelectorAll('#pxsCryptoRows .pxs-market-row').forEach(row=>{
-        if(row.querySelector('i')?.textContent==='PEG REF.')return;
-        const price=row.querySelector(':scope > strong:last-of-type');
-        const change=row.querySelector('i');
-        if(price)price.textContent='Unavailable';
-        if(change){change.textContent='NO FEED';change.className='pxs-neutral';}
-      });
+      const hasCommodityQuote=Array.from(document.querySelectorAll('.pxs-commodity-card:not([data-commodity="RH"]) .pxs-commodity-price')).some(el=>el.textContent!=='Loading…'&&el.textContent!=='Unavailable');
+      if(commodityStatus)commodityStatus.textContent=hasCommodityQuote?'LAST VERIFIED QUOTES · REFRESH FAILED':'MARKET FEED UNAVAILABLE';
+      // Keep the last verified values visible during a transient provider or network failure.
+      document.querySelectorAll('#pxsCryptoRows [data-market-symbol] i').forEach(el=>{el.textContent='STALE · REFRESH FAILED';el.className='pxs-neutral';});
       document.querySelectorAll('.pxs-commodity-card:not([data-commodity="RH"])').forEach(card=>{
         const price=card.querySelector('.pxs-commodity-price');
         const change=card.querySelector('.pxs-commodity-change');
-        if(price)price.textContent='Unavailable';
-        if(change){change.textContent='NO FEED';change.className='pxs-commodity-change pxs-neutral';}
+        if(price&&price.textContent!=='Loading…'&&price.textContent!=='Unavailable'&&change){change.textContent='STALE · REFRESH FAILED';change.className='pxs-commodity-change pxs-neutral';}
       });
       const cryptoUpdated=document.getElementById('pxsMarketUpdated');
-      if(cryptoUpdated)cryptoUpdated.textContent='Last check failed';
+      if(cryptoUpdated)cryptoUpdated.textContent='Refresh failed · keeping last verified prices';
       const commodityUpdated=document.getElementById('pxsCommodityUpdated');
-      if(commodityUpdated)commodityUpdated.textContent='Last check failed';
+      if(commodityUpdated)commodityUpdated.textContent='Refresh failed · keeping last verified prices';
     }finally{
       walletMarketLoading=false;
     }
