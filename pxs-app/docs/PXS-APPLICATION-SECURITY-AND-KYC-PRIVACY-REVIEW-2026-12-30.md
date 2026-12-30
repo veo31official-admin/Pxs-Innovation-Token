@@ -170,3 +170,10 @@ Before implementing automated deletion, the responsible project owner/privacy re
 6. The published privacy notice, contact channel for data-subject requests, and applicable jurisdictional review.
 
 Do not invent retention durations or collect real identity documents for testing. KYC uploads and submissions remain disabled until these decisions are approved and the corresponding deletion workflow is implemented and tested.
+
+### Follow-up verification of the job-application SECURITY DEFINER warning
+
+- Read-only checks on `Pxs-Users` confirmed `anon` and `authenticated` do not have CREATE privileges on `public`, `auth`, or `storage`. This reduces the risk of untrusted callers planting objects in those schemas to influence the function's fixed search_path.
+- `public.pxs_job_applications` has RLS enabled. The authenticated role has SELECT but not direct INSERT; the function is the intended submission path. This supports retaining the SECURITY DEFINER pattern rather than blindly revoking authenticated EXECUTE or switching to SECURITY INVOKER.
+- The function still merits a focused review of its SELECT policies, storage upload policies, function-owner privileges, and abuse controls. No permissions or application behavior were changed during this check.
+- The Supabase advisor warning is therefore recorded as a review item, not treated as proof of an exploitable vulnerability. Keep the RPC callable by authenticated users unless a tested replacement submission path is implemented.
