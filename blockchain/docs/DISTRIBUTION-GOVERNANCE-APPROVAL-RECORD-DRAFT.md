@@ -17,7 +17,7 @@ This record documents formal governance decisions. A blank field is not an appro
 
 ## 2. Budget approval
 
-**Current status: APPROVED — 2026-12-19**
+**Current status: OWNER-RECORDED APPROVAL — GOVERNANCE VALIDATION REQUIRED; NOT AUTHORIZED FOR EXECUTION**
 
 - Approved total cap: 300 PXS
 - Community rewards: 120 PXS
