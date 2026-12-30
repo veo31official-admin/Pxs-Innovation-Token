@@ -23,7 +23,7 @@ function uuid(v: unknown): v is string {
 }
 Deno.serve(async (req) => {
   const origin = req.headers.get("Origin");
-  if (origin && !ORIGINS.has(origin)) return response({ error: "Origin not allowed" }, 403, origin);
+  if (origin && !ORIGINS.has(origin) && !/^https:\/\/[a-z0-9-]+\\.pxs-innovation-token\\.pages\\.dev$/.test(origin)) return response({ error: "Origin not allowed" }, 403, origin);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: response({},200,origin).headers });
   if (req.method !== "POST") return response({ error: "Method not allowed" }, 405, origin);
   const auth = req.headers.get("Authorization") || "";
