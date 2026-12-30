@@ -128,16 +128,16 @@ export default {
     if(lastGood&&Date.now()-Date.parse(lastGood.updatedAt||'')<300000){
       const cryptoMap=new Map((fresh.cryptoAssets||[]).map(q=>[q.symbol,q]));
       for(const old of lastGood.cryptoAssets||[]){
-        if(!cryptoMap.has(old.symbol))cryptoMap.set(old.symbol,{...old,stale:true,staleSince:old.quoteUpdatedAt||lastGood.updatedAt});
+        if(!cryptoMap.has(old.symbol)&&Number.isFinite(Date.parse(old.quoteUpdatedAt||lastGood.updatedAt||''))&&Date.now()-Date.parse(old.quoteUpdatedAt||lastGood.updatedAt||'')<300000)cryptoMap.set(old.symbol,{...old,stale:true,staleSince:old.staleSince||old.quoteUpdatedAt||lastGood.updatedAt});
       }
       const commodityMap=new Map((fresh.assets||[]).map(q=>[q.symbol,q]));
       for(const old of lastGood.assets||[]){
-        if(!commodityMap.has(old.symbol))commodityMap.set(old.symbol,{...old,stale:true,staleSince:old.quoteUpdatedAt||lastGood.updatedAt});
+        if(!commodityMap.has(old.symbol)&&Number.isFinite(Date.parse(old.quoteUpdatedAt||lastGood.updatedAt||''))&&Date.now()-Date.parse(old.quoteUpdatedAt||lastGood.updatedAt||'')<300000)commodityMap.set(old.symbol,{...old,stale:true,staleSince:old.staleSince||old.quoteUpdatedAt||lastGood.updatedAt});
       }
       payload={...fresh,cryptoAssets:CRYPTO.filter(c=>cryptoMap.has(c.symbol)).map(c=>cryptoMap.get(c.symbol)),assets:COMMOD.map(a=>a.symbol).filter(s=>commodityMap.has(s)).map(s=>commodityMap.get(s))};
       payload.partial=payload.cryptoAssets.some(q=>q.stale)||payload.assets.some(q=>q.stale)||payload.cryptoAssets.length!==CRYPTO.length||payload.assets.length!==COMMOD.length;
     }
-    const complete=!payload.partial;
+    const hasAnyQuote=(payload.cryptoAssets||[]).length>0||(payload.assets||[]).length>0;
     const body=JSON.stringify(payload);
     const response=new Response(body,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control: public, max-age='+(complete?'10':'3'),...cors}});
     if(complete){
