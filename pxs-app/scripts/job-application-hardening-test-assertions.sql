@@ -15,8 +15,8 @@ begin
   if not exists (
     select 1 from pg_proc
     where oid=v_fn
-      and array_to_string(proconfig, ',') ~
-        'search_path=pg_catalog,\\s*public,\\s*auth,\\s*storage,\\s*private,\\s*pg_temp'
+      and replace(array_to_string(proconfig, ','), ' ', '') =
+        'search_path=pg_catalog,public,auth,storage,private,pg_temp'
   ) then
     raise exception 'Job application RPC search_path is not pinned as expected';
   end if;
