@@ -18,6 +18,20 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: pxs_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d pxs_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     defaults:
       run:
         working-directory: pxs-app
@@ -34,6 +48,17 @@ jobs:
         run: npm ci
       - name: Run application checks
         run: npm test
+      - name: Test KYC rate-limit migration on disposable PostgreSQL
+        env:
+          PGHOST: localhost
+          PGPORT: 5432
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: pxs_ci
+        run: |
+          psql -v ON_ERROR_STOP=1 -f scripts/kyc-rate-limit-test-fixture.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261230210000_pxs_kyc_rate_limit_actions.sql
+          psql -v ON_ERROR_STOP=1 -f scripts/kyc-rate-limit-test-assertions.sql
       - name: Set up Deno
         uses: denoland/setup-deno@v2
         with:
