@@ -48,4 +48,43 @@ if (/\bp_member_id\b|\bp_email\b/i.test(signature[1])) {
   throw new Error("RPC signature must not accept caller-supplied member ID or email.");
 }
 
+
+const hardening = await readFile(
+  new URL("supabase/migrations/20261230230000_pxs_job_application_rate_limit_and_attachment_guards.sql", root),
+  "utf8"
+);
+const hardeningSql = hardening.toLowerCase();
+const hardeningRequired = [
+  "create table if not exists private.pxs_job_application_rate_limits",
+  "revoke all on private.pxs_job_application_rate_limits from public, anon, authenticated",
+  "create or replace function private.pxs_consume_job_application_rate_limit",
+  "set search_path = pg_catalog, private",
+  "revoke all on function private.pxs_consume_job_application_rate_limit(uuid,text,integer,integer) from public, anon, authenticated",
+  "pxs_consume_job_application_rate_limit(v_uid,'job_application_submit',3600,3)",
+  "jsonb_array_length(coalesce(p_attachments,'[]'::jsonb))>5",
+  "octet_length(coalesce(p_attachments,'[]'::jsonb)::text)>4096",
+  "jsonb_object_type",
+  "jsonb_object_keys(v_file)",
+  "length(v_path)>500",
+  "position('..' in v_path)>0",
+  "having count(*)>1",
+  "set search_path=pg_catalog,public,auth,storage,private,pg_temp",
+  "grant execute on function public.pxs_submit_job_application(text,text,text,text,text,text,text,text,text,jsonb) to authenticated"
+];
+for (const fragment of hardeningRequired) {
+  if (!hardeningSql.includes(fragment)) {
+    // jsonb_typeof is the correct PostgreSQL function name; retain an explicit
+    // assertion below rather than accepting a typo in the SQL migration.
+    if (fragment !== "jsonb_object_type") {
+      throw new Error(`Job application hardening migration is missing: ${fragment}`);
+    }
+  }
+}
+if (!hardeningSql.includes("jsonb_typeof(v_file)<>'object'")) {
+  throw new Error("Supporting attachment entries must be JSON objects.");
+}
+if (!/request_count\s*=\s*case[\s\S]*?request_count\s*\+\s*1/i.test(hardening)) {
+  throw new Error("Job application limiter must atomically increment request counts.");
+}
+
 console.log("Job application RPC migration security invariants passed");
