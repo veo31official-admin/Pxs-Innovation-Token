@@ -235,3 +235,36 @@ This is strong evidence that the deployed runtime bytecode exactly matches the r
 The current `PXS.sol` constructor calls `_mint(msg.sender, initialSupply)` and defines no Ownable/admin role. Accordingly, the constructor's deployer receives the initial supply; the precise initial supply and recipient should be corroborated from the contract-creation transaction/input and on-chain state before making ownership or allocation claims. The read-only metadata call reported a total supply of 1,000,000,000 PXS.
 
 **Status:** Runtime/source match confirmed by owner-run comparison. Deployment provenance and constructor-argument verification remain open.
+
+
+### Owner-run Sepolia transaction and wallet snapshot — 2026-12-30
+
+The project owner supplied additional read-only RPC output for candidate contract `0x8C9c154579Ebec42f8974719383f639096BEE8b9` on Sepolia (chain ID 11155111).
+
+**Observed transaction**
+
+- Transaction hash: `0xf3769df3ddbbf774e49ae96ece6a23a3a9422ffd91e01ec2af119d171bd20af0`.
+- Sender: `0x826eA6F23ab396A9Edd8bD5Ab7a8981F779a516B`.
+- Recipient contract: `0x8C9c154579Ebec42f8974719383f639096BEE8b9`.
+- Receipt status: 1 (success); block 12326550.
+- Transaction input selector: `0xa9059cbb` (ERC-20 `transfer(address,uint256)`).
+- Transfer event: 1 PXS from the sender to `0x814a37e258BF1a0d259e907059254afC31cab897`.
+- The transaction is a token transfer, **not** a contract-creation transaction: its `to` field is populated and receipt `contractAddress` is null.
+
+**Owner-run balance snapshot**
+
+The owner queried `eth_getBalance`, ERC-20 `balanceOf`, and `eth_getTransactionCount` through a local Sepolia RPC connection:
+
+| Wallet classification (not ownership proof) | Address | Sepolia ETH | PXS | Outgoing transaction count |
+|---|---|---:|---:|---:|
+| User-designated approver | `0x7645bbC4A12c3622e5209807b79980aa922044a` | 0 | 0 | 0 |
+| Candidate deployer / transfer sender | `0x826eA6F23ab396A9Edd8bD5Ab7a8981F779a516B` | 0.144997360170689259 | 999,999,999 | 2 |
+| Transfer recipient | `0x814a37e258BF1a0d259e907059254afC31cab897` | 0 | 1 | 0 |
+
+The queried balances sum to the reported total supply of 1,000,000,000 PXS. The owner has identified the first address as the project's approver address; this is a user-designated role, not an on-chain role. The PXS contract source has no Ownable/admin/approver role. The recipient's ownership and whether it is a treasury remain unknown. A zero outgoing transaction count does not mean an address has never received assets.
+
+These observations are owner-supplied local RPC results and have not been independently reproduced by this audit environment. They are a point-in-time snapshot, not a complete holder distribution or historical accounting audit.
+
+**Important discrepancy resolved:** the previously supplied transaction hash is a transfer transaction, not the contract creation transaction. Therefore it does not prove that the sender deployed the contract. The original deployment transaction, deployer, and constructor argument remain unverified. Do not infer the candidate deployer's initial allocation solely from the current balance snapshot.
+
+**Next safe verification:** retrieve the actual contract-creation transaction for the PXS contract, then inspect its sender and constructor argument. No token transfer, approval, distributor deployment/funding, or Mainnet transaction is authorized by this evidence.
