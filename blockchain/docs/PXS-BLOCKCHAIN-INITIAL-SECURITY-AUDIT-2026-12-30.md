@@ -193,3 +193,26 @@ A read-only verification utility has been added:
 It requires a user-configured `SEPOLIA_RPC_URL` and checks the Sepolia chain ID, contract bytecode presence, token name, symbol, decimals, and total supply. It sends no transaction and does not require a private key. A successful basic read is not source verification; the deployment transaction, deployer, constructor arguments, and exact compiler settings must still be reconciled separately.
 
 **Current status: ADDRESS RECEIVED — LIVE RPC VERIFICATION NOT YET PERFORMED.** The source currently declares token name `Pax Silica` and symbol `PXS`; confirm this identity decision before any new deployment or public integration.
+
+
+## Live Sepolia basic-read result — 2026-12-30
+
+The project owner ran the read-only `verify:sepolia` utility locally against the candidate address and supplied this output:
+
+- Network: Ethereum Sepolia, chain ID 11155111.
+- Address: `0x8C9c154579Ebec42f8974719383f639096BEE8b9`.
+- Runtime code: present; reported size 1,826 bytes.
+- Name: `Pax Silica`.
+- Symbol: `PXS`.
+- Decimals: 18.
+- Total supply: 1,000,000,000 tokens.
+
+**Result: BASIC ON-CHAIN READS PASSED.** This confirms the RPC responded on Sepolia and the address returned contract code and the stated ERC-20 metadata/supply. It does not establish source-code equivalence, deployer identity, constructor arguments, ownership, or transaction history.
+
+The repository's current `contracts/PXS.sol` also declares `ERC20("Pax Silica", "PXS")`. The metadata is therefore consistent with the current source, but metadata alone is not a bytecode verification.
+
+### Next read-only verification utility
+
+Added `npm run verify:source -- <address>` and `scripts/verify-source-match.js`. It compiles the repository PXS source with the repository's configured Solidity 0.8.39 compiler, optimizer (200 runs), and Paris EVM target, then compares the locally compiled runtime bytecode byte-for-byte with the on-chain runtime bytecode. It sends no transaction and requires no signing key. An exact match would support source/runtime equivalence under those settings; a mismatch means only that these exact settings/source do not reproduce the deployed runtime and must be investigated, not that the contract is necessarily malicious.
+
+The explorer page was not accessible to the audit environment during this pass, so deployment transaction hash, deployer, constructor input, and explorer source-verification status remain unconfirmed. No ownership or administrative-control claim is made.
