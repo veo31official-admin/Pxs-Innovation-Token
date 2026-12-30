@@ -406,6 +406,11 @@ assert.ok(marketWorkerSource.includes("request.method!=='GET'") && marketWorkerS
 assert.ok(walletSourceForMarkets.includes("MAY BE DELAYED") && walletSourceForMarkets.includes("Open Kitco dealer quote") && walletSourceForMarkets.includes("DEALER QUOTE") && walletSourceForMarkets.includes("$7,950.00") && walletSourceForMarkets.includes("Dec 20, 2026"), "market UI discloses quote delays and displays a dated Kitco dealer bid for rhodium");
 console.log("live wallet market checks passed: CoinGecko/Crypto.com/Binance crypto, Yahoo commodities, delay disclosure and dated Kitco rhodium bid");
 
+assert.ok(marketWorkerSource.includes("market-v2-last-good") && marketWorkerSource.includes("staleSince") && marketWorkerSource.includes("max-age=300"), "market Worker retains a short-lived last-known-good snapshot when providers fail");
+assert.ok(marketWorkerSource.includes("Promise.all(missing.map") && marketWorkerSource.includes("www.okx.com/api/v5/market/ticker"), "market fallbacks run concurrently and include independent OKX BNB coverage");
+assert.ok(walletSourceForMarkets.includes("AbortSignal.timeout(15000)") && walletSourceForMarkets.includes("data-last-price") && walletSourceForMarkets.includes("keeping last verified prices"), "wallet market refresh is bounded and preserves last verified prices during transient failures");
+
+
 
 
 const pwaInstallScript = await read("js/pwa.js");
