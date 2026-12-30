@@ -11,9 +11,19 @@ const ORIGINS = new Set([
   "https://a27b7e10.pxs-innovation-token.pages.dev"
 ]);
 
+function isAllowedOrigin(origin: string | null): boolean {
+  if (!origin) return true;
+  if (ORIGINS.has(origin)) return true;
+  try {
+    const parsed = new URL(origin);
+    return parsed.protocol === "https:" &&
+      (parsed.hostname === "pxs-innovation-token.pages.dev" ||
+       parsed.hostname.endsWith(".pxs-innovation-token.pages.dev"));
+  } catch { return false; }
+}
 function response(body: unknown, status = 200, origin: string | null = null) {
   const headers = new Headers({ "Content-Type": "application/json", "Cache-Control": "no-store", "Vary": "Origin" });
-  if (origin && ORIGINS.has(origin)) headers.set("Access-Control-Allow-Origin", origin);
+  if (origin && isAllowedOrigin(origin)) headers.set("Access-Control-Allow-Origin", origin);
   headers.set("Access-Control-Allow-Headers", "authorization, apikey, content-type, x-client-info");
   headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
   return new Response(JSON.stringify(body), { status, headers });
@@ -23,7 +33,7 @@ function uuid(v: unknown): v is string {
 }
 Deno.serve(async (req) => {
   const origin = req.headers.get("Origin");
-  if (origin && !ORIGINS.has(origin) && !/^https:\/\/[a-z0-9-]+\\.pxs-innovation-token\\.pages\\.dev$/.test(origin)) return response({ error: "Origin not allowed" }, 403, origin);
+  if (origin && !isAllowedOrigin(origin)) return response({ error: "Origin not allowed" }, 403, origin);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: response({},200,origin).headers });
   if (req.method !== "POST") return response({ error: "Method not allowed" }, 405, origin);
   const auth = req.headers.get("Authorization") || "";
