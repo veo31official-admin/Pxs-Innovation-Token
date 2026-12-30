@@ -99,7 +99,7 @@
         summary.profile = profile;
       } catch (_) {}
       setText("pxsWalletCredits", `${fmt(summary.credit_balance)} PXS_CREDIT`);
-      const overviewBalance = document.querySelector(".stat-featured .stat-value");
+      const overviewBalance = document.getElementById("pxsOverviewCreditBalance");
       if (overviewBalance) overviewBalance.innerHTML = `${fmt(summary.credit_balance)} <small>PXS_CREDIT</small>`;
       const overviewNote = document.querySelector(".stat-featured .stat-foot .muted");
       if (overviewNote) overviewNote.textContent = "Off-chain participation credits";
@@ -275,7 +275,7 @@
   }
   async function loadTasks() {
     const host = document.getElementById('pxsTasksList');
-    if (!host) return;
+    if (!host) return false;
     host.innerHTML = '<div class="empty-state"><b>Loading tasks…</b><span>Checking verified task availability.</span></div>';
     try {
       if (!client()) throw new Error('Sign in to access tasks.');
@@ -283,7 +283,7 @@
       const tasks = response.tasks || [];
       if (!tasks.length) {
         host.innerHTML = '<div class="empty-state"><b>No active tasks</b><span>New verified tasks will appear here.</span></div>';
-        return;
+        return true;
       }
       host.innerHTML = tasks.map(task => {
         const submission = task.submission;
@@ -308,9 +308,22 @@
       host.querySelectorAll('.pxs-task-field input, .pxs-task-field textarea').forEach(field => {
         field.addEventListener('input', () => field.setCustomValidity(''));
       });
+      return true;
     } catch (error) {
-      host.innerHTML = '<div class="empty-state"><b>Tasks unavailable</b><span>' + escapeHtml(error.message || 'Could not load tasks.') + '</span><a class="text-btn" href="login.html">Sign in</a></div>';
+      host.innerHTML = '<div class="empty-state"><b>Tasks unavailable</b><span>' + escapeHtml(error.message || 'Could not load tasks.') + '</span><button class="text-btn" type="button" data-action="tasks-refresh">Retry loading tasks</button></div>';
+      return false;
     }
+  }
+  async function refreshTasksPage() {
+    setText('pxsTaskSnapshotStatus', 'Refreshing account data and tasks…');
+    const results = await Promise.allSettled([refresh(), loadTasks()]);
+    const accountOk = results[0].status === 'fulfilled';
+    const tasksOk = results[1].status === 'fulfilled' && results[1].value === true;
+    const ok = accountOk && tasksOk;
+    setText('pxsTaskSnapshotStatus', ok
+      ? 'Account data and tasks are up to date'
+      : 'Some data could not be fetched. Tap refresh to retry.');
+    return ok;
   }
   async function submitTask(taskCode, button, form = null) {
     const field = form?.querySelector('[name="response"]') || document.getElementById('pxsTaskResponse_' + taskCode);
@@ -655,7 +668,7 @@
       const cancelButton = document.getElementById('pxsCancelMining');
       if (cancelButton) cancelButton.hidden = !activeSessionId;
     }
-    if (page === 'tasks') await loadTasks();
+    if (page === 'tasks') await refreshTasksPage();
     if (page === 'wallet') await loadWalletBindings().catch(error => toast(error.message));
     if (page === 'affiliate' || page === 'wallet' || page === 'rewards' || page === 'nodes' || page === 'analytics') await refresh().catch(e => toast(e.message));
     if (page === 'admin') {
@@ -698,7 +711,7 @@
     if (error && error.code !== '23505') { say('Could not record your interest: ' + error.message); return; }
     say('Your interest is recorded. Nodes are not live yet; this does not assign a node or give any reward.');
   }
-  window.PXSApp = {refresh,onPageRender,startParticipation,registerNodeInterest,completeParticipation,retryProofSearch,cancelParticipation,claimDaily,claimDemoDaily,copyReferral,showProfile,signOut,adminRefresh,adminSetReferralStatus,adminSetFilter,initializeAdminAccess,loadTasks,submitTask,adminReviewTaskSubmission,adminSetMemberBadge,walletChallenge,verifyWallet,loadWalletBindings,bindWallet,isAdmin:()=>adminAccess,get email(){return window.PXSAppEmail || ''}};
+  window.PXSApp = {refresh,refreshTasksPage,onPageRender,startParticipation,registerNodeInterest,completeParticipation,retryProofSearch,cancelParticipation,claimDaily,claimDemoDaily,copyReferral,showProfile,signOut,adminRefresh,adminSetReferralStatus,adminSetFilter,initializeAdminAccess,loadTasks,submitTask,adminReviewTaskSubmission,adminSetMemberBadge,walletChallenge,verifyWallet,loadWalletBindings,bindWallet,isAdmin:()=>adminAccess,get email(){return window.PXSAppEmail || ''}};
   if (!client()) {
     const status = document.querySelector('.footer-note span:last-child');
     if (status) status.textContent = 'Supabase not configured · account actions unavailable';
