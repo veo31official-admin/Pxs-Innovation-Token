@@ -90,7 +90,7 @@ begin
     or coalesce(length(trim(p_role_title)),0)=0 or length(p_role_title)>140 then
    raise exception 'Choose a valid PXS career track and role';
  end if;
- if p_work_mode not in ('On-site','Hybrid','Remote') then raise exception 'Choose a valid work mode'; end if;
+ if p_work_mode is null or p_work_mode not in ('On-site','Hybrid','Remote') then raise exception 'Choose a valid work mode'; end if;
  if coalesce(length(trim(p_full_name)),0)<2 or length(p_full_name)>120 then raise exception 'Enter your full name'; end if;
  if coalesce(length(trim(p_phone)),0)<6 or length(p_phone)>40 then raise exception 'Enter a valid phone number'; end if;
  if coalesce(length(trim(p_current_location)),0)<2 or length(p_current_location)>120 then raise exception 'Enter your current location'; end if;
