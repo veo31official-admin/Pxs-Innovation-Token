@@ -35,5 +35,7 @@ jobs:
           PXS_MAX_ALLOCATION: "1000"
       - run: npm run test:merkle
       - run: npm run test:approval
-      - name: Dependency vulnerability audit
+      - name: Production dependency vulnerability audit
+        run: npm audit --omit=dev --audit-level=high
+      - name: Full dependency vulnerability audit
         run: npm audit --audit-level=high
