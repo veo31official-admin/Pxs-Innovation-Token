@@ -38,39 +38,43 @@ async function cryptoQuotes(){
       }
     }
   }catch(e){}
-  await Promise.all(CRYPTO.filter(c=>!out.has(c.symbol)).map(async c=>{
-    try{
-      const d=await getJSON('https://api.crypto.com/exchange/v1/public/get-tickers?instrument_name='+encodeURIComponent(c.pair));
-      const row=(d&&d.code===0&&d.result&&d.result.data||[]).find(x=>x.i===c.pair);
-      const price=Number(row&&row.a);
-      if(row&&Number.isFinite(price)&&price>0) out.set(c.symbol,{price,changePercent:null,source:'Crypto.com Exchange'});
-    }catch(e){}
+  // Run independent fallbacks concurrently. A slow or unavailable provider must not
+  // serialize the remaining providers and delay every asset in the response.
+  const missing=CRYPTO.filter(c=>!out.has(c.symbol));
+  const fallbacks=await Promise.all(missing.map(async c=>{
+    const [cryptoCom,binance,okx]=await Promise.all([
+      (async()=>{
+        try{
+          const d=await getJSON('https://api.crypto.com/exchange/v1/public/get-tickers?instrument_name='+encodeURIComponent(c.pair));
+          const row=(d&&d.code===0&&d.result&&d.result.data||[]).find(x=>x.i===c.pair);
+          const price=Number(row&&row.a);
+          return row&&Number.isFinite(price)&&price>0?{price,changePercent:null,source:'Crypto.com Exchange'}:null;
+        }catch(e){return null;}
+      })(),
+      (async()=>{
+        try{
+          const pair=c.symbol+'USDT';
+          const d=await getJSON('https://api.binance.com/api/v3/ticker/24hr?symbol='+encodeURIComponent(pair));
+          const price=Number(d&&d.lastPrice),change=Number(d&&d.priceChangePercent);
+          return Number.isFinite(price)&&price>0?{price,changePercent:Number.isFinite(change)?change:null,source:'Binance Spot'}:null;
+        }catch(e){return null;}
+      })(),
+      (async()=>{
+        if(c.symbol!=='BNB')return null;
+        try{
+          const d=await getJSON('https://www.okx.com/api/v5/market/ticker?instId=BNB-USDT');
+          const row=d&&d.code==='0'&&Array.isArray(d.data)?d.data[0]:null;
+          const price=Number(row&&row.last),open=Number(row&&row.open24h);
+          const change=Number.isFinite(price)&&Number.isFinite(open)&&open>0?(price-open)/open*100:null;
+          return Number.isFinite(price)&&price>0?{price,changePercent:Number.isFinite(change)?change:null,source:'OKX Spot'}:null;
+        }catch(e){return null;}
+      })()
+    ]);
+    return {symbol:c.symbol,quote:cryptoCom||binance||okx||null};
   }));
-  // Public Binance spot ticker fallback keeps common assets available when CoinGecko rate-limits.
-  await Promise.all(CRYPTO.filter(c=>!out.has(c.symbol)).map(async c=>{
-    try{
-      const pair=c.symbol+'USDT';
-      const d=await getJSON('https://api.binance.com/api/v3/ticker/24hr?symbol='+encodeURIComponent(pair));
-      const price=Number(d&&d.lastPrice);
-      const change=Number(d&&d.priceChangePercent);
-      if(Number.isFinite(price)&&price>0) out.set(c.symbol,{price,changePercent:Number.isFinite(change)?change:null,source:'Binance Spot'});
-    }catch(e){}
-  }));
-  // BNB-specific independent fallback: OKX public spot ticker (BNB-USDT).
-  // Crypto.com does not currently list a BNB spot pair, so it cannot serve as BNB fallback.
-  if(!out.has('BNB')){
-    try{
-      const d=await getJSON('https://www.okx.com/api/v5/market/ticker?instId=BNB-USDT');
-      const row=d&&d.code==='0'&&Array.isArray(d.data)?d.data[0]:null;
-      const price=Number(row&&row.last);
-      const open=Number(row&&row.open24h);
-      const change=Number.isFinite(price)&&Number.isFinite(open)&&open>0?(price-open)/open*100:null;
-      if(Number.isFinite(price)&&price>0) out.set('BNB',{price,changePercent:Number.isFinite(change)?change:null,source:'OKX Spot'});
-    }catch(e){}
-  }
+  for(const item of fallbacks)if(item.quote&&!out.has(item.symbol))out.set(item.symbol,item.quote);
   return out;
 }
-
 async function commodityQuote(a){
   try{
     const d=await getJSON('https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(a.symbol)+'?range=1d&interval=1m',{'User-Agent':'Mozilla/5.0 (compatible; PXSMarketBoard/1.0)'});
@@ -98,23 +102,51 @@ async function commodityQuote(a){
 
 async function buildPayload(){
   const cmap=await cryptoQuotes();
-  const cryptoAssets=CRYPTO.filter(c=>cmap.has(c.symbol)).map(c=>({symbol:c.symbol,name:c.name,pair:c.pair,...cmap.get(c.symbol)}));
+  const quoteTime=new Date().toISOString();
+  const cryptoAssets=CRYPTO.filter(c=>cmap.has(c.symbol)).map(c=>({symbol:c.symbol,name:c.name,pair:c.pair,quoteUpdatedAt:quoteTime,...cmap.get(c.symbol)}));
   const quotes=await Promise.all(COMMOD.map(a=>commodityQuote(a)));
-  const assets=COMMOD.map((a,i)=>quotes[i]?{symbol:a.symbol,name:a.name,exchange:a.exchange,unit:a.unit,...quotes[i]}:null).filter(Boolean);
-  return {cryptoAssets,assets,updatedAt:new Date().toISOString(),partial:cryptoAssets.length!==CRYPTO.length||assets.length!==COMMOD.length};
+  const assets=COMMOD.map((a,i)=>quotes[i]?{symbol:a.symbol,name:a.name,exchange:a.exchange,unit:a.unit,quoteUpdatedAt:quoteTime,...quotes[i]}:null).filter(Boolean);
+  return {cryptoAssets,assets,updatedAt:quoteTime,partial:cryptoAssets.length!==CRYPTO.length||assets.length!==COMMOD.length};
 }
-
 export default {
   async fetch(request, env, ctx){
     if(request.method==='OPTIONS') return new Response(null,{status:204,headers:cors});
     if(request.method!=='GET') return new Response('{"error":"Use GET"}',{status:405,headers:{...cors,'Content-Type':'application/json'}});
     const cache=caches.default;
-    const key=new Request('https://pxs-market.internal/market-v1');
+    const key=new Request('https://pxs-market.internal/market-v2');
+    const lastGoodKey=new Request('https://pxs-market.internal/market-v2-last-good');
     const hit=await cache.match(key);
     if(hit){const h=new Headers(hit.headers);Object.entries(cors).forEach(([k,v])=>h.set(k,v));return new Response(hit.body,{status:hit.status,headers:h});}
-    const payload=await buildPayload();
-    const res=new Response(JSON.stringify(payload),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=10',...cors}});
-    ctx.waitUntil(cache.put(key,res.clone()));
-    return res;
+
+    const fresh=await buildPayload();
+    let payload=fresh;
+    let lastGood=null;
+    try{
+      const saved=await cache.match(lastGoodKey);
+      if(saved)lastGood=await saved.json();
+    }catch(e){}
+    if(lastGood&&Date.now()-Date.parse(lastGood.updatedAt||'')<300000){
+      const cryptoMap=new Map((fresh.cryptoAssets||[]).map(q=>[q.symbol,q]));
+      for(const old of lastGood.cryptoAssets||[]){
+        if(!cryptoMap.has(old.symbol))cryptoMap.set(old.symbol,{...old,stale:true,staleSince:old.quoteUpdatedAt||lastGood.updatedAt});
+      }
+      const commodityMap=new Map((fresh.assets||[]).map(q=>[q.symbol,q]));
+      for(const old of lastGood.assets||[]){
+        if(!commodityMap.has(old.symbol))commodityMap.set(old.symbol,{...old,stale:true,staleSince:old.quoteUpdatedAt||lastGood.updatedAt});
+      }
+      payload={...fresh,cryptoAssets:CRYPTO.filter(c=>cryptoMap.has(c.symbol)).map(c=>cryptoMap.get(c.symbol)),assets:COMMOD.map(a=>a.symbol).filter(s=>commodityMap.has(s)).map(s=>commodityMap.get(s))};
+      payload.partial=payload.cryptoAssets.some(q=>q.stale)||payload.assets.some(q=>q.stale)||payload.cryptoAssets.length!==CRYPTO.length||payload.assets.length!==COMMOD.length;
+    }
+    const complete=!payload.partial;
+    const body=JSON.stringify(payload);
+    const response=new Response(body,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control: public, max-age='+(complete?'10':'3'),...cors}});
+    if(complete){
+      const saved=new Response(body,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=300'}});
+      ctx.waitUntil(cache.put(lastGoodKey,saved));
+    }
+    // Briefly cache partial responses; never let a failed upstream refresh poison the
+    // last-known-good snapshot. A separate key preserves healthy data for up to 5 minutes.
+    ctx.waitUntil(cache.put(key,response.clone()));
+    return response;
   }
 };
