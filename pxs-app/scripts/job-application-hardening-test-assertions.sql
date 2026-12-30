@@ -12,9 +12,12 @@ begin
   if not (select prosecdef from pg_proc where oid=v_fn) then
     raise exception 'Job application RPC must remain SECURITY DEFINER';
   end if;
-  if not ('search_path=pg_catalog,public,auth,storage,private,pg_temp' = any(
-    (select proconfig from pg_proc where oid=v_fn)
-  )) then
+  if not exists (
+    select 1 from pg_proc
+    where oid=v_fn
+      and array_to_string(proconfig, ',') ~
+        'search_path=pg_catalog,\\s*public,\\s*auth,\\s*storage,\\s*private,\\s*pg_temp'
+  ) then
     raise exception 'Job application RPC search_path is not pinned as expected';
   end if;
   if has_function_privilege('anon', v_fn, 'EXECUTE') then
