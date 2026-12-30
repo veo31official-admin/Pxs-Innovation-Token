@@ -139,6 +139,19 @@
       });
 
       const policy = summary.reward_policy || {};
+      const participationActive = Boolean(activeSessionId);
+      setText("pxsOverviewParticipationStatus", participationActive ? "Active" : "Not active");
+      const participationNote = document.getElementById("pxsOverviewParticipationNote");
+      if (participationNote) participationNote.innerHTML = participationActive
+        ? '<i></i> Session in progress'
+        : '<i></i> Awaiting launch';
+
+      const dailyCreditEnabled = Boolean(policy.enabled && Number(policy.daily_base_credits) > 0);
+      setText("pxsOverviewDailyCredit", dailyCreditEnabled ? "Enabled" : "Disabled");
+      setText("pxsOverviewDailyCreditNote", dailyCreditEnabled
+        ? `Daily credit: ${fmt(policy.daily_base_credits)} PXS_CREDIT`
+        : "Reward policy is disabled");
+
       const claimButton = document.getElementById("pxsDailyClaimButton");
       if (claimButton) {
         claimButton.disabled = !(policy.enabled && Number(policy.daily_base_credits) > 0);
@@ -172,9 +185,16 @@
       }
 
       const nodes = summary.nodes || [];
-      setText("pxsNodeCount", `${nodes.length} / 01`);
-      setText("pxsNodeStatus", nodes.some(node => node.status === "active") ? `${nodes.filter(node => node.status === "active").length} active` : "No active nodes");
-      setText("pxsNodeActivity", nodes.length ? `${nodes.length} registered node(s)` : "No node registered");
+      const activeNodes = nodes.filter(node => node.status === "active").length;
+      const nodeCount = Number(nodes.length || 0);
+      setHTML("pxsNodeCount", `${nodeCount.toString().padStart(2, "0")} <small>/ 01</small>`);
+      setText("pxsNodeStatus", activeNodes ? `${activeNodes} active` : "No active nodes");
+      setText("pxsNodeActivity", nodeCount ? `${nodeCount} registered node(s)` : "Account session");
+      const overviewNodeStatus = document.getElementById("pxsOverviewNodeStatus");
+      if (overviewNodeStatus) {
+        overviewNodeStatus.textContent = activeNodes ? "ONLINE" : "OFFLINE";
+        overviewNodeStatus.classList.toggle("is-online", activeNodes > 0);
+      }
 
       const label = document.querySelector(".updated-label");
       if (label) label.textContent = "Supabase rewards account data";
