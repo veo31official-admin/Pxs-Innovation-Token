@@ -1,2 +1,0 @@
-# Favicon: browsers request /favicon.ico automatically; serve the PXS app icon.
-/favicon.ico  /assets/icons/pxs-app-icon.svg  200
