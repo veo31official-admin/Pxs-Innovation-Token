@@ -10,7 +10,7 @@ criteria for the proposed PXS community distribution.
 
 No applicant is guaranteed an allocation.
 
-## 2. Proposed allocation budgets — NOT APPROVED FOR FUNDING
+## 2. Reference allocation budgets — NOT AUTHORIZED FOR FUNDING
 
 | Category | Proposed maximum |
 |---|---:|
@@ -22,6 +22,8 @@ No applicant is guaranteed an allocation.
 | TOTAL PROPOSED CAP | 300 PXS |
 
 The community reserve remains unallocated unless separately approved.
+
+These figures are retained as a planning reference only. A separate governance record contains an owner-reported 300 PXS budget approval, but the governance authority schedule still marks the budget approver unassigned and the budget unapproved. Until those records are reconciled, treat all figures as disputed and not authorized for funding.
 
 ## 3. Community rewards — 120 PXS
 
