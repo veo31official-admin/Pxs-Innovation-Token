@@ -47,3 +47,14 @@ for (const name of migrationFiles) {
   versions.set(version, name);
 }
 console.log(`migration versions ok: ${versions.size} unique files`);
+
+// The production Pages origin must be explicitly allowed by the KYC API.
+// Keep this exact-origin check so a future CORS edit cannot silently break KYC.
+const kycSource = await readFile(new URL("supabase/functions/pxs-kyc/index.ts", root), "utf8");
+if (!kycSource.includes('"https://pxs-innovation-token.pages.dev"')) {
+  throw new Error("KYC CORS allowlist is missing the canonical PXS Pages origin.");
+}
+if (!kycSource.includes("const origins = [")) {
+  throw new Error("KYC CORS allowlist is missing its explicit origin list.");
+}
+console.log("KYC CORS production origin ok");
