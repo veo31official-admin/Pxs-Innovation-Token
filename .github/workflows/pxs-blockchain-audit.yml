@@ -11,7 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  audit:
+  validate:
+    name: Compile and functional tests
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -35,7 +36,58 @@ jobs:
           PXS_MAX_ALLOCATION: "1000"
       - run: npm run test:merkle
       - run: npm run test:approval
-      - name: Production dependency vulnerability audit
-        run: npm audit --omit=dev --audit-level=high
-      - name: Full dependency vulnerability audit
+
+  production-dependency-audit:
+    name: Production dependencies only
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: blockchain
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Create isolated production-only manifest
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const pkg = require('./package.json');
+          if (!pkg.dependencies || Object.keys(pkg.dependencies).length === 0) {
+            throw new Error('No production dependencies found to audit.');
+          }
+          const dir = '/tmp/pxs-production-audit';
+          fs.mkdirSync(dir, { recursive: true });
+          fs.writeFileSync(
+            dir + '/package.json',
+            JSON.stringify({
+              name: 'pxs-production-dependency-audit',
+              version: '1.0.0',
+              private: true,
+              dependencies: pkg.dependencies
+            }, null, 2) + '\n'
+          );
+          NODE
+      - name: Generate isolated production lockfile
+        working-directory: /tmp/pxs-production-audit
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Audit production dependency tree
+        working-directory: /tmp/pxs-production-audit
+        run: npm audit --audit-level=high
+
+  full-dependency-audit:
+    name: Full dependency tree including development tools
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: blockchain
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: blockchain/package-lock.json
+      - run: npm ci
+      - name: Audit full dependency tree
         run: npm audit --audit-level=high
