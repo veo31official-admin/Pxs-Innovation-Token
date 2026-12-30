@@ -23,7 +23,13 @@ Bitcoin and Solana are planning/integration targets only. This repository does n
 
 ## Local checks
 
-From this directory:
+Install [Foundry](https://getfoundry.sh/) first so the Anvil local EVM is available, then start Anvil in a separate terminal:
+
+```bash
+anvil --host 127.0.0.1 --port 8545
+```
+
+From this directory, run:
 
 ```bash
 npm ci
@@ -33,5 +39,7 @@ npm run test:merkle
 npm run test:approval
 npm run preflight:merkle
 ```
+
+The contract integration tests connect to the local Anvil node at `http://127.0.0.1:8545`. They use Anvil's disposable development accounts and do not require a wallet private key.
 
 The Merkle preflight requires valid local production data and a signed approval manifest. Do not fabricate recipient data or commit private applicant information.
