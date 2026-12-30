@@ -140,3 +140,33 @@ No PXS token, treasury, Mainnet, KYC applicant data, or database schema was chan
 - Cloudflare deployment `7118167e-1e5a-441a-a7c0-eca19c39e09f` completed all stages successfully: queued, initialize, clone_repo, build, deploy.
 - Cloudflare now reports this deployment as the project's latest production deployment. Canonical project hostname remains `https://pxs-innovation-token.pages.dev`; deployment-specific URL is `https://7118167e.pxs-innovation-token.pages.dev`.
 - This confirms the Pages build and deployment pipeline completed. It is not a browser-based end-to-end test of every page, wallet provider, or third-party market API.
+
+## Production KYC rate-limit deployment — 2026-12-30
+
+- Applied migration `20261230210000_pxs_kyc_rate_limit_actions.sql` to `PXS-Rewards-Engine` (`marhvonpjcovnfhhvisk`) after the disposable PostgreSQL integration workflow passed.
+- The migration extends the existing `public.pxs_consume_api_rate_limit` action allowlist with five KYC actions. It reuses the existing private table; no table was created and no applicant data was changed.
+- Post-migration verification confirmed SECURITY DEFINER, pinned `search_path=pg_catalog, private`, service_role EXECUTE, and no EXECUTE for anon/authenticated.
+- Existing rate-limit table row count remained 79. KYC submissions and KYC document objects remained zero.
+- Deployed `pxs-kyc` Edge Function version 4 to the same PXS-Rewards-Engine project. The deployed source was fetched from repository main at blob SHA `f6e906d9a14a09b4e148075858287190fa7332a5`. Live function status is ACTIVE and `verify_jwt=false` is retained because the function performs its own bearer-token validation against the separate Pxs-Users Auth project.
+- The function enforces per-user 60-second limits: status 30, prepare_upload 3, submit 2, admin_list 10, admin_decide 10. Limit errors fail closed and return HTTP 429 with Retry-After: 60.
+- The existing collection-closed guard remains in place for `prepare_upload` and `submit`; both still return HTTP 503. This is intentional until privacy approvals and deletion controls are complete.
+- The disposable PostgreSQL integration test is isolated CI coverage, not a production load test or penetration test.
+
+## Follow-up Auth and RPC review — 2026-12-30
+
+- Rechecked Supabase Security Issues for `Pxs-Users` (`erwampzcvcsmftfqjwyi`). Warning-level findings include leaked-password protection disabled and the authenticated-callable SECURITY DEFINER job application RPC.
+- Read the live `public.pxs_submit_job_application` definition. It requires `auth.uid()`, joins the caller to their member profile, validates required application fields, and checks that resume/supporting files are in the caller's own folder in the private job-application bucket. EXECUTE is granted to authenticated and not anon. It uses a fixed search_path, but includes exposed `public` first. The warning remains for explicit security review; do not revoke EXECUTE or change it to SECURITY INVOKER without testing the application's submission path and the table/storage privilege model.
+- Leaked-password protection remains disabled. Supabase documentation says it checks new/changed passwords against the HaveIBeenPwned Pwned Passwords API and is available on Pro and above. The connected Supabase tools do not expose an Auth security-setting update operation, so no setting was changed. Enable it in the Pxs-Users Dashboard under Authentication > Sign In / Providers > Auth settings, then test new signup, password change/reset, and existing-user sign-in behavior. Existing users can continue to sign in with their current password, but users changing passwords may need to meet strengthened rules.
+- PXS-Rewards-Engine warning-level security issues query returned no findings at this check. This is a point-in-time advisor result, not proof of overall security.
+
+## Outstanding KYC privacy decisions — do not implement guessed retention rules
+
+Before implementing automated deletion, the responsible project owner/privacy reviewer must approve:
+1. The exact purpose and lawful basis for each KYC field and document.
+2. Whether a government ID document is necessary at all, and whether a less intrusive verification method is sufficient.
+3. Retention duration for pending, approved, rejected, withdrawn, and abandoned applications.
+4. The deletion trigger, exception/hold process, and whether any minimal audit metadata may be retained after document deletion.
+5. Which named roles can review identity data, and the audit/appeal procedure.
+6. The published privacy notice, contact channel for data-subject requests, and applicable jurisdictional review.
+
+Do not invent retention durations or collect real identity documents for testing. KYC uploads and submissions remain disabled until these decisions are approved and the corresponding deletion workflow is implemented and tested.
