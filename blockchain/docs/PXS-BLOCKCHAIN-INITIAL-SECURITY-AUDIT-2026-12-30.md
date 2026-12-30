@@ -176,3 +176,20 @@ The workflow used the Anvil local EVM test environment. These results validate t
 Obtain the exact existing Sepolia contract address and deployment transaction hash from the project owner or original deployment record. Verify the chain ID, bytecode, token name, symbol, decimals, total supply, deployer, and constructor arguments against the source. Until that evidence is available, treat any previously mentioned address as unverified and do not send tokens or deploy a replacement contract.
 
 **Scope statement:** No Mainnet transaction, token transfer, distributor deployment, distributor funding, or claim activation was performed by this hardening pass.
+
+
+## Owner-provided Sepolia address — pending live verification
+
+The project owner supplied the following candidate PXS contract address on 2026-12-30:
+
+`0x8C9c154579Ebec42f8974719383f639096BEE8b9`
+
+This address matches the historical address previously found in repository transfer/preparation scripts. That historical reuse is not independent evidence that a contract is currently deployed there, that it is on Sepolia, or that its bytecode matches the current source.
+
+A read-only verification utility has been added:
+
+`npm run verify:sepolia -- 0x8C9c154579Ebec42f8974719383f639096BEE8b9`
+
+It requires a user-configured `SEPOLIA_RPC_URL` and checks the Sepolia chain ID, contract bytecode presence, token name, symbol, decimals, and total supply. It sends no transaction and does not require a private key. A successful basic read is not source verification; the deployment transaction, deployer, constructor arguments, and exact compiler settings must still be reconciled separately.
+
+**Current status: ADDRESS RECEIVED — LIVE RPC VERIFICATION NOT YET PERFORMED.** The source currently declares token name `Pax Silica` and symbol `PXS`; confirm this identity decision before any new deployment or public integration.
