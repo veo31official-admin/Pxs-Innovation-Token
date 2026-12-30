@@ -268,3 +268,24 @@ These observations are owner-supplied local RPC results and have not been indepe
 **Important discrepancy resolved:** the previously supplied transaction hash is a transfer transaction, not the contract creation transaction. Therefore it does not prove that the sender deployed the contract. The original deployment transaction, deployer, and constructor argument remain unverified. Do not infer the candidate deployer's initial allocation solely from the current balance snapshot.
 
 **Next safe verification:** retrieve the actual contract-creation transaction for the PXS contract, then inspect its sender and constructor argument. No token transfer, approval, distributor deployment/funding, or Mainnet transaction is authorized by this evidence.
+
+
+### Owner-run contract creation and constructor verification — 2026-12-30
+
+The project owner supplied additional local, read-only Sepolia RPC output for the actual contract-creation transaction:
+
+- Transaction hash: `0xb5ef9b270d8b580ea39abad3643c07dcdc95e31fa9162f13ddc2c96ba58caf11`.
+- Network: Sepolia, chain ID 11155111.
+- Transaction sender: `0x826eA6F23ab396A9Edd8bD5Ab7a8981F779a516B`.
+- Transaction `to`: null, consistent with contract creation.
+- Receipt status: 1 (success).
+- Receipt contract address: `0x8C9c154579Ebec42f8974719383f639096BEE8b9`.
+- Expected contract address comparison: exact match.
+- Block: 12326199.
+- The owner decoded the final 32-byte constructor argument from the deployment input as `1000000000000000000000000000`, equal to `1,000,000,000 * 10^18` base units (1,000,000,000 PXS).
+
+The current repository source constructor is `constructor(uint256 initialSupply) ERC20("Pax Silica", "PXS") { _mint(msg.sender, initialSupply); }`. Combined with the creation transaction sender and the successfully decoded constructor argument, this supports the conclusion that the deployment minted the initial 1,000,000,000 PXS to the deployer address above. The owner's separate balance query reported 999,999,999 PXS remaining there and 1 PXS at `0x814a37e258BF1a0d259e907059254afC31cab897`, consistent with the separately inspected 1 PXS transfer.
+
+**Deployment provenance status:** the owner-run RPC evidence now identifies the successful contract-creation transaction, sender, created address, and constructor supply. This closes the previously open deployment-transaction/constructor-argument check based on the supplied evidence. The evidence is owner-supplied local execution output and has not been independently reproduced by this audit environment. It does not establish legal ownership or control of any wallet, nor does it turn the user-designated approver address into an on-chain approver/admin role.
+
+**Remaining limitations:** the recipient wallet's owner and treasury status remain unknown; the approver wallet has no PXS or Sepolia ETH in the reported snapshot; and the token contract has no built-in owner/admin/approver functionality. This remains a testnet verification, not a Mainnet readiness approval or professional security audit. No token transfer, approval, distributor deployment/funding, claim activation, or Mainnet transaction was performed or authorized.
