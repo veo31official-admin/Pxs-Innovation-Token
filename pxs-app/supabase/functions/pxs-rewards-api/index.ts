@@ -30,6 +30,7 @@ function isAllowedOrigin(origin: string | null): boolean {
     return parsed.protocol === "https:" &&
       (parsed.hostname === "pxs-innovation-token.pages.dev" ||
        parsed.hostname === "pxs-innovation-frontend-git.pages.dev" ||
+       /^[a-z0-9-]+\.pxs-innovation-token\.pages\.dev$/.test(parsed.hostname) ||
        /^[a-z0-9-]+\.pxs-innovation-frontend-git\.pages\.dev$/.test(parsed.hostname));
   } catch {
     return false;
