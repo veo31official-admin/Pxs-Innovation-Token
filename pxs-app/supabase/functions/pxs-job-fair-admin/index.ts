@@ -71,12 +71,9 @@ Deno.serve(async (req) => {
       }
       path = app.attachments[index]?.path ?? null;
     }
-    if (!path || typeof path !== "string" || !path.startsWith(actorId + "/") && !path.includes("/job-fair/")) {
-      // Applicant folder ownership is checked against the application owner below; no URL is issued yet.
-    }
     const { data: owner, error: ownerError } = await db.from("pxs_job_applications")
       .select("member_id").eq("id", body.application_id).single();
-    if (ownerError || !owner?.member_id || !path.startsWith(owner.member_id + "/")) {
+    if (ownerError || !owner?.member_id || typeof path !== "string" || !path.startsWith(owner.member_id + "/")) {
       return response({ error: "Document path failed ownership validation" }, 403, origin);
     }
     const { data: signed, error: signError } = await db.storage.from("pxs-job-applications")
