@@ -213,6 +213,11 @@
         <div id="pxsAdminReferrals">${empty('Loading referrals','The service will return records visible to authorized administrators.','♧')}</div>
       </article>
       <article class="panel">${panelHead('TASK OPERATIONS', 'Member task submissions', 'MANUAL REVIEW')}<div id="pxsAdminTaskSubmissions">${empty('Loading task submissions','Member feedback and manual tasks will appear here.','▤')}</div></article>
+      <article class="panel">${panelHead('JOB FAIR', 'Member applications', 'PRIVATE DOCUMENTS')}
+        <p class="pxs-body-copy">Review submitted member applications. CVs and supporting files are private and are opened through short-lived signed links. Every status change requires a reason and is recorded in the review audit log.</p>
+        <div class="pxs-admin-toolbar"><span>Owner / admin access only</span><button class="outline-btn" type="button" data-action="admin-job-fair-refresh">Refresh applications</button></div>
+        <div id="pxsJobFairApplications">${empty('Loading applications','Waiting for the protected Job Fair review service.','▤')}</div>
+      </article>
       <article class="panel">${panelHead('ACCOUNTABILITY', 'Recent admin audit', 'LATEST 20')}<div id="pxsAdminAudit">${empty('Loading audit history','Recent administrative decisions will appear here.','▤')}</div></article>
       <p class="pxs-disclaimer">Manual qualification changes referral status only. It does not issue PXS_CREDIT or PXS_TOKEN. Rejected and qualified records cannot be changed again through this panel.</p>
     </section>`;
