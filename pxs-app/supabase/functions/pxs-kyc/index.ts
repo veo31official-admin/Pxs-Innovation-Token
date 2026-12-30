@@ -11,7 +11,10 @@ const BUCKET = "kyc-documents";
 const MAX_BYTES = 5 * 1024 * 1024;
 const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "application/pdf": "pdf" };
 const ID_TYPES = ["passport", "national_id", "driver_license", "other"];
-const origins = ["https://pxs-innovation-frontend-git.pages.dev"];
+const origins = [
+  "https://pxs-innovation-token.pages.dev",
+  "https://pxs-innovation-frontend-git.pages.dev",
+];
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function allowed(o: string | null) {
