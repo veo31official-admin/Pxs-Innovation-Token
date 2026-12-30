@@ -15,6 +15,7 @@ async function refresh(){
   const data=await call({action:'list'}),rows=data.applications||[];
   host.innerHTML=rows.length?rows.map(a=>{
    const status=String(a.status||'submitted');
+   const safeLinkedin=typeof a.linkedin_url==='string' && /^https:\/\//i.test(a.linkedin_url) ? a.linkedin_url : '';
    const options=(status==='submitted'?['in_review','shortlisted','closed']:status==='in_review'?['shortlisted','closed']:status==='shortlisted'?['closed']:[]);
    const docs='<div class="pxs-admin-actions"><button class="outline-btn" type="button" data-jf-doc="resume" data-app-id="'+esc(a.id)+'">Open CV / Resume</button>'+
      (Array.isArray(a.attachments)?a.attachments.map((_,i)=>'<button class="outline-btn" type="button" data-jf-doc="attachment" data-doc-index="'+i+'" data-app-id="'+esc(a.id)+'">Supporting file '+(i+1)+'</button>').join(''):'')+'</div>';
@@ -33,7 +34,7 @@ document.addEventListener('click',async e=>{
  const doc=e.target.closest('[data-jf-doc]');if(doc){
   const appId=doc.dataset.appId;doc.disabled=true;
   try{const result=await call({action:'document',application_id:appId,document_type:doc.dataset.jfDoc,attachment_index:Number(doc.dataset.docIndex||0)});
-   const w=window.open(result.signed_url,'_blank','noopener,noreferrer');if(!w)location.href=result.signed_url;
+   const w=window.open('about:blank','_blank');if(w){w.opener=null;w.location.replace(result.signed_url);}else{location.href=result.signed_url;}
   }catch(err){window.notify?.(err.message)||alert(err.message);}finally{doc.disabled=false;}
   return;
  }
