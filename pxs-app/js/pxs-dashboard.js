@@ -641,6 +641,7 @@
     if (page === 'admin') {
       if (!adminAccess) { toast('Owner administration access required.'); return; }
       await adminRefresh().catch(e => { setText('pxsAdminStatus', e.message); toast(e.message); });
+      await window.PXSJobFairAdmin?.refresh?.();
     }
   }
   // Handle mining controls in the capture phase. The mining view is rendered
