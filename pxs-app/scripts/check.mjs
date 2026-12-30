@@ -68,3 +68,37 @@ if (!kycSource.includes('db.rpc("pxs_consume_api_rate_limit"') ||
   throw new Error("KYC server-side rate limiter or admin limits are missing.");
 }
 console.log("KYC CORS, collection-closure, and rate-limit checks passed");
+
+
+// Validate the KYC limiter migration's security boundary and atomic counter.
+// These source checks do not replace applying and exercising the migration
+// against a disposable PostgreSQL/Supabase database.
+const kycMigration = await readFile(
+  new URL("supabase/migrations/20261230210000_pxs_kyc_rate_limit_actions.sql", root),
+  "utf8"
+);
+for (const action of [
+  "kyc_status",
+  "kyc_prepare_upload",
+  "kyc_submit",
+  "kyc_admin_list",
+  "kyc_admin_decide"
+]) {
+  if (!kycMigration.includes(`'${action}'`)) {
+    throw new Error(`KYC rate-limit migration is missing action: ${action}`);
+  }
+}
+for (const required of [
+  "security definer",
+  "set search_path = pg_catalog, private",
+  "on conflict (user_id, action) do update",
+  "returning request_count into v_count",
+  "return v_count <= p_limit",
+  "revoke all on function public.pxs_consume_api_rate_limit(uuid,text,integer,integer) from public, anon, authenticated",
+  "grant execute on function public.pxs_consume_api_rate_limit(uuid,text,integer,integer) to service_role"
+]) {
+  if (!kycMigration.toLowerCase().includes(required.toLowerCase())) {
+    throw new Error(`KYC rate-limit migration is missing security invariant: ${required}`);
+  }
+}
+console.log("KYC migration allowlist, atomic counter, and privilege checks passed");
