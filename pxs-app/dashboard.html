@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="/css/pxs-responsive-fix.css">
   <link rel="stylesheet" href="/css/pxs-productivity.css">
   <link rel="stylesheet" href="/css/pxs-premium.css">
+  <link rel="stylesheet" href="/css/pxs-overview-reference.css">
 <meta name="pxs-assistant" content="cloudflare-workers-ai"><script src="/js/pxs-ai-assistant.js" defer></script>
 </head>
 <body>
@@ -149,24 +150,24 @@
       </section>
       <section class="stats-grid">
         <article class="stat-card stat-featured">
-          <div class="stat-top"><span>PARTICIPATION CREDITS</span><span class="stat-icon">◇</span></div>
+          <div class="stat-top"><span>PARTICIPATION CREDITS</span><span class="stat-icon" aria-hidden="true">◇</span></div>
           <div class="stat-value">0.00 <small>PXS_CREDIT</small></div>
           <div class="stat-foot"><span class="muted">Off-chain credits · not ERC-20 tokens</span><span class="mini-cube">◆</span></div>
         </article>
         <article class="stat-card">
-          <div class="stat-top"><span>PARTICIPATION STATUS</span><span class="stat-icon">⌁</span></div>
-          <div class="stat-value compact">Not active</div>
-          <div class="stat-foot"><span class="status-warn"><i></i> Awaiting launch</span></div>
+          <div class="stat-top"><span>PARTICIPATION STATUS</span><span class="stat-icon" aria-hidden="true">ϟ</span></div>
+          <div class="stat-value compact" id="pxsOverviewParticipationStatus">Not active</div>
+          <div class="stat-foot"><span class="status-warn" id="pxsOverviewParticipationNote"><i></i> Awaiting launch</span></div>
         </article>
         <article class="stat-card">
-          <div class="stat-top"><span>ACCOUNT NODE</span><span class="stat-icon">▦</span></div>
-          <div class="stat-value">00 <small>/ 01</small></div>
-          <div class="stat-foot"><span class="muted">Account session</span></div>
+          <div class="stat-top"><span>ACCOUNT NODE</span><span class="stat-icon" aria-hidden="true">▦</span></div>
+          <div class="stat-value" id="pxsNodeCount">00 <small>/ 01</small></div>
+          <div class="stat-foot"><span class="muted" id="pxsNodeActivity">Account session</span><span class="status-node" id="pxsOverviewNodeStatus">OFFLINE</span></div>
         </article>
         <article class="stat-card">
-          <div class="stat-top"><span>DAILY CREDIT</span><span class="stat-icon">✧</span></div>
-          <div class="stat-value compact">Disabled</div>
-          <div class="stat-foot"><span class="muted">Reward policy is disabled</span></div>
+          <div class="stat-top"><span>DAILY CREDIT</span><span class="stat-icon" aria-hidden="true">✧</span></div>
+          <div class="stat-value compact" id="pxsOverviewDailyCredit">Disabled</div>
+          <div class="stat-foot"><span class="muted" id="pxsOverviewDailyCreditNote">Reward policy is disabled</span></div>
         </article>
       </section>
 
