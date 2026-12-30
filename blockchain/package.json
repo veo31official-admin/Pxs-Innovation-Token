@@ -15,7 +15,8 @@
     "prepare:approval": "node scripts/prepare-distribution-approval.js",
     "sign:approval": "node scripts/sign-distribution-approval.js",
     "test:approval": "node --test test/production-approval.test.js",
-    "preflight:merkle": "node scripts/deploy-merkle.js"
+    "preflight:merkle": "node scripts/deploy-merkle.js",
+    "verify:sepolia": "node scripts/verify-existing-deployment.js"
   },
   "keywords": [],
   "author": "",
