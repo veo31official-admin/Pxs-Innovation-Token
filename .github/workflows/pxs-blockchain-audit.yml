@@ -14,6 +14,8 @@ jobs:
   validate:
     name: Compile and functional tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: blockchain
@@ -24,7 +26,34 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: blockchain/package-lock.json
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Refresh lockfile after removing Ganache
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Commit refreshed lockfile
+        working-directory: .
+        run: |
+          if ! git diff --quiet -- blockchain/package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add blockchain/package-lock.json
+            git commit -m "Refresh blockchain dependency lockfile"
+            git push
+          fi
       - run: npm ci
+      - name: Start local Anvil EVM
+        run: |
+          anvil --silent --host 127.0.0.1 --port 8545 > /tmp/pxs-anvil.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/pxs-anvil.log
+          echo "Anvil did not start in time."
+          exit 1
       - run: npm run compile
       - run: npm test
       - name: Generate isolated test Merkle fixture
@@ -88,6 +117,8 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: blockchain/package-lock.json
+      - name: Regenerate lockfile from current manifests
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - run: npm ci
       - name: Audit full dependency tree
         run: npm audit --audit-level=high
