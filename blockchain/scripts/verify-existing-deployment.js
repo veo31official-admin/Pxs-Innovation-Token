@@ -1,6 +1,6 @@
 require("dotenv").config();
 
-const { JsonRpcProvider, Contract } = require("ethers");
+const { JsonRpcProvider, Contract, formatUnits } = require("ethers");
 
 const ERC20_ABI = [
   "function name() view returns (string)",
@@ -44,7 +44,7 @@ async function main() {
     console.log("SYMBOL:", symbol);
     console.log("DECIMALS:", decimals.toString());
     console.log("TOTAL SUPPLY (raw):", totalSupply.toString());
-    console.log("TOTAL SUPPLY (tokens):", (Number(totalSupply) / (10 ** Number(decimals))).toLocaleString("en-US", { maximumFractionDigits: 18 }));
+    console.log("TOTAL SUPPLY (tokens):", formatUnits(totalSupply, decimals));
 
     const expectedName = process.env.PXS_EXPECTED_TOKEN_NAME;
     const expectedSymbol = process.env.PXS_EXPECTED_TOKEN_SYMBOL || "PXS";
