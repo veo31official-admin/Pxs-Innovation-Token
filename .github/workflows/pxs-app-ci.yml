@@ -59,6 +59,18 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f scripts/kyc-rate-limit-test-fixture.sql
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261230210000_pxs_kyc_rate_limit_actions.sql
           psql -v ON_ERROR_STOP=1 -f scripts/kyc-rate-limit-test-assertions.sql
+      - name: Test job application hardening migration on disposable PostgreSQL
+        env:
+          PGHOST: localhost
+          PGPORT: 5432
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: pxs_ci
+        run: |
+          psql -v ON_ERROR_STOP=1 -f scripts/job-application-hardening-test-fixture.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261221140000_pxs_member_job_fair.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261230230000_pxs_job_application_rate_limit_and_attachment_guards.sql
+          psql -v ON_ERROR_STOP=1 -f scripts/job-application-hardening-test-assertions.sql
       - name: Set up Deno
         uses: denoland/setup-deno@v2
         with:
