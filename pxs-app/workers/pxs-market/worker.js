@@ -56,6 +56,18 @@ async function cryptoQuotes(){
       if(Number.isFinite(price)&&price>0) out.set(c.symbol,{price,changePercent:Number.isFinite(change)?change:null,source:'Binance Spot'});
     }catch(e){}
   }));
+  // BNB-specific independent fallback: OKX public spot ticker (BNB-USDT).
+  // Crypto.com does not currently list a BNB spot pair, so it cannot serve as BNB fallback.
+  if(!out.has('BNB')){
+    try{
+      const d=await getJSON('https://www.okx.com/api/v5/market/ticker?instId=BNB-USDT');
+      const row=d&&d.code==='0'&&Array.isArray(d.data)?d.data[0]:null;
+      const price=Number(row&&row.last);
+      const open=Number(row&&row.open24h);
+      const change=Number.isFinite(price)&&Number.isFinite(open)&&open>0?(price-open)/open*100:null;
+      if(Number.isFinite(price)&&price>0) out.set('BNB',{price,changePercent:Number.isFinite(change)?change:null,source:'OKX Spot'});
+    }catch(e){}
+  }
   return out;
 }
 
