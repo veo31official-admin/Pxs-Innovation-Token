@@ -1,22 +1,37 @@
 # PXS Blockchain Infrastructure
 
-Project: PXS Coin - Pax Silica
-Token: PXS
-Status: Pre-launch Development
+**Project:** PXS Innovation Token (independent project)  
+**Token symbol:** PXS  
+**Status:** Pre-launch development
 
-## Supported Networks
-- Bitcoin
-- Solana
-- Ethereum
-- BNB Smart Chain
+PXS Innovation Token is an independent project. It is not affiliated with, endorsed by, or operated by any government initiative or the separate official Pax Silica initiative.
 
-## Development Objectives
-- Multi-chain wallet infrastructure
-- PXS token development
-- Smart contract testing
-- Security verification
-- Token deployment preparation
+## Implemented scope
 
-## Security
-Private keys and recovery phrases must never
-be committed to this repository.
+The current smart-contract source contains an EVM ERC-20 token and a Merkle-based distribution contract. The repository also contains wallet/network configuration and development tooling.
+
+Bitcoin and Solana are planning/integration targets only. This repository does not currently implement or deploy a native PXS token on those networks. Do not describe PXS as a live multi-chain asset until separate chain implementations, bridge/custody assumptions, tests, and independent security reviews are complete.
+
+## Development and safety
+
+- Keep private keys, recovery phrases, RPC credentials, and production recipient data out of Git.
+- The ERC-20 contract mints its initial supply once at deployment and has no public mint function.
+- Set both `PXS_INITIAL_SUPPLY` and the explicitly approved `PXS_MAX_INITIAL_SUPPLY` before running a deployment preflight.
+- Mainnet deployment remains blocked unless the explicit deployment gate is configured. Never use production keys for routine tests.
+- The Merkle script is a **preflight only**; it does not deploy or fund a distributor. Run it with `npm run preflight:merkle`.
+- A passing test suite is not a professional smart-contract audit and does not establish production readiness.
+
+## Local checks
+
+From this directory:
+
+```bash
+npm ci
+npm run compile
+npm test
+npm run test:merkle
+npm run test:approval
+npm run preflight:merkle
+```
+
+The Merkle preflight requires valid local production data and a signed approval manifest. Do not fabricate recipient data or commit private applicant information.
