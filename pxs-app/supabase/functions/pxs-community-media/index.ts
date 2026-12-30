@@ -15,14 +15,14 @@ const TYPES: Record<string, { ext: string; kind: string; max: number }> = {
   "video/mp4": { ext: "mp4", kind: "video", max: 50 * 1024 * 1024 },
   "video/webm": { ext: "webm", kind: "video", max: 50 * 1024 * 1024 },
 };
-const origins = ["https://pxs-innovation-frontend-git.pages.dev"];
+const origins = ["https://pxs-innovation-token.pages.dev", "https://pxs-innovation-frontend-git.pages.dev"];
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const LINK_RE = /(?:https?:\/\/|www\.|\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b)/i;
 
 function allowed(o: string | null) {
   if (!o) return true;
   if (origins.includes(o)) return true;
-  return /^https:\/\/([a-z0-9-]+\.)?pxs-innovation-frontend-git\.pages\.dev$/.test(o);
+  return /^https:\/\/([a-z0-9-]+\.)?pxs-innovation-(?:token|frontend-git)\.pages\.dev$/.test(o);
 }
 function cors(o: string | null): HeadersInit {
   const h: Record<string, string> = {
