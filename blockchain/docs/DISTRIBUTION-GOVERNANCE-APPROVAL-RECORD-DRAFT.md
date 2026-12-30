@@ -26,8 +26,9 @@ This record documents formal governance decisions. A blank field is not an appro
 - Partnerships and adoption: 30 PXS
 - Community reserve: 15 PXS (unallocated unless separately approved)
 
-Decision: APPROVED unchanged.
-Approved budget or amendments: Proposed budget approved without amendment.
+Owner-recorded decision: APPROVED unchanged on 2026-12-19.
+Governance validation: PENDING — this historical owner-recorded decision is not an executable distribution authorization.
+Approved budget or amendments: Proposed budget recorded as approved without amendment, subject to governance validation.
 Decision-maker: Project Owner (self-identified under the adopted governance framework).
 Decision date: 2026-12-19.
 Evidence or record reference: Explicit Project Owner approval in the ChatGPT conversation dated 2026-12-19.
@@ -87,7 +88,9 @@ Conditions:
 
 ## 6. Privacy and appeals approval
 
-**Current status: PENDING**
+**Current status: PENDING — DRAFT SAFEGUARDS PREPARED; NOT APPROVED**
+
+Reference: [Applicant Privacy, Wallet Verification and Appeals Policy Draft](PXS-APPLICANT-PRIVACY-WALLET-VERIFICATION-AND-APPEALS-POLICY-DRAFT.md). This is not an approved privacy notice. Applications must remain closed and no applicant data should be collected until all required decisions and review are complete.
 
 Privacy notice version:
 Evidence access restrictions:
@@ -126,6 +129,7 @@ Claim activation authorization: NOT GRANTED
 |---|---|---|---|
 | 1.0 | 2026-12-19 | Initial draft | Project documentation |
 | 1.1 | 2026-12-19 | Recorded Project Owner self-identification; no distribution approval implied | Project documentation |
+| 1.2 | 2026-12-30 | Clarified that the historical budget decision remains subject to governance validation; linked unapproved privacy safeguards draft | Project documentation |
 
 ## 9. Current declaration
 
