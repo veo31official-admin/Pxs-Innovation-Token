@@ -1,0 +1,82 @@
+# PXS Treasury and Approval Architecture — Recommendation
+
+**Status: PROPOSAL — NOT IMPLEMENTED OR APPROVED FOR ON-CHAIN USE**
+**Date:** 2026-12-30
+**Network currently verified:** Ethereum Sepolia (chain ID 11155111)
+**Purpose:** Define a safer custody and approval design before any PXS treasury designation or distribution.
+
+## 1. Current verified facts
+
+- PXS token contract: `0x8C9c154579Ebec42f8974719383f639096BEE8b9`.
+- The deployed token is a basic ERC-20 named `Pax Silica`, symbol `PXS`, with 18 decimals.
+- The verified source constructor mints the initial supply to the deployment transaction sender. The supplied Sepolia RPC output identifies `0x826eA6F23ab396A9Edd8bD5Ab7a8981F779a516B` as the sender and confirms the created contract address and a constructor supply of 1,000,000,000 PXS.
+- The supplied balance snapshot reports 999,999,999 PXS at the deployer, 1 PXS at `0x814a37e258BF1a0d259e907059254afC31cab897`, and 0 PXS at the user-designated approver EOA `0x7645bbC4A12c3622e5209807b79980aa9220444a`.
+- The 1 PXS transfer recipient has not been identified as a treasury and must remain unclassified.
+- The current token contract has no built-in owner, administrator, pause, mint, or approver role. A wallet described as an approver in project records does not gain on-chain authority from that description.
+
+These are based on owner-supplied local RPC outputs and repository source review; they are not independent wallet-ownership verification or a professional audit.
+
+## 2. Recommended custody model
+
+Use a dedicated, newly created multisignature wallet as the future treasury, rather than treating any existing EOA as the treasury by default.
+
+**Suggested initial policy: 2-of-3 Safe multisig**, subject to the project owner's explicit approval and selection of three independent, trusted signers.
+
+- Signer A: Project Owner's separately secured hardware-wallet account.
+- Signer B: Independent trusted governance signer.
+- Signer C: Independent backup/governance signer.
+- Any two of the three signers must approve a treasury transaction.
+- Signers should use separate devices and secure backups; no seed phrase or private key should be shared.
+- Avoid having one person control all signer keys. If three genuinely independent signers cannot be appointed, keep the treasury uncreated and funds unmoved until that governance gap is resolved.
+
+A 2-of-3 policy is a proposed starting point, not a claim that a Safe exists or that any current address is a multisig. For larger treasury balances or a larger signer group, evaluate 3-of-5 instead.
+
+## 3. Separate the roles
+
+| Role | Proposed responsibility | Current status |
+|---|---|---|
+| Project governance authority | Approves policies and treasury rules | Project Owner self-identified in existing draft |
+| Approver EOA | User-designated address `0x7645bbC4A12c3622e5209807b79980aa9220444a` | Designation recorded; not an on-chain role |
+| Treasury | Holds project assets under multisig control | Not created / not designated |
+| Multisig signers | Independently approve treasury transactions | Not selected |
+| Independent reviewer | Reviews recipient lists, amounts, and transaction details | Not assigned |
+| Distribution authorizer | Gives separate written authorization for each distribution stage | Not assigned |
+
+The existing approver EOA must not be represented as a Safe, multisig, token administrator, or treasury without further evidence and implementation.
+
+## 4. Important contract limitation
+
+The deployed PXS contract is a simple ERC-20 with no owner/admin controls. A Safe multisig can control tokens that are actually held by the Safe, by approving transfers from that Safe. It cannot retroactively become the owner of the existing token contract, change the original mint recipient, freeze tokens held elsewhere, or enforce a distribution policy on all holders.
+
+Any future contract upgrade, migration, token replacement, or new administrative feature would be a separate high-impact design decision requiring independent review and explicit authorization. Do not deploy a replacement token merely to add governance features without a separate migration plan and user approval.
+
+## 5. Required steps before creating or using a treasury
+
+1. Select and confirm three independent signers; verify each address out of band.
+2. Agree the threshold (proposed 2-of-3), signer replacement procedure, recovery plan, and transaction review process.
+3. Create the multisig using the official Safe interface and verify the resulting address, chain, owners, and threshold independently.
+4. Record the Safe address and configuration in the repository only after verification. Never record private keys, seed phrases, or recovery material.
+5. Test the setup on Sepolia with negligible test value and verify the transaction independently.
+6. Obtain a separate written decision authorizing any transfer to the treasury. No transfer is authorized by this proposal.
+7. Before production distributions, independently review the recipient data, amounts, contract interactions, and transaction simulation.
+
+## 6. Current restrictions
+
+Until the above steps and separate approvals are complete:
+
+- Do not label `0x814a37e258BF1a0d259e907059254afC31cab897` as treasury.
+- Do not transfer the 999,999,999 PXS balance or the 1 PXS recipient balance.
+- Do not send ETH to the approver address merely to make it appear operational.
+- Do not deploy or fund a distributor, publish a production Merkle root, or activate claims.
+- Do not deploy a new token or alter the existing token contract.
+- Do not claim that a multisig or treasury has been created.
+
+## 7. Decisions still required from the project owner
+
+- Confirm whether to adopt a 2-of-3 Safe model or propose another threshold.
+- Identify three independent signer candidates and confirm their willingness; addresses should be collected only when needed and must be verified.
+- Approve the signer replacement and recovery policy.
+- Approve the independent transaction reviewer.
+- Separately authorize any future treasury creation and any token transfer.
+
+**Overall status: ARCHITECTURE PROPOSED — NO TREASURY CREATED, NO SIGNERS APPOINTED, NO ON-CHAIN ACTION AUTHORIZED.**
