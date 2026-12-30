@@ -49,7 +49,7 @@ contract PXSMerkleDistributorInvariantTest {
     function testFuzzClaimAboveCapAlwaysReverts(uint256 rawAmount) public {
         uint256 cap = 1_000 ether;
         uint256 amount = cap + (rawAmount % cap) + 1;
-        (PXS token, PXSMerkleDistributor distributor) = _newDistributor(cap);
+        (PXS token, PXSMerkleDistributor distributor) = _newDistributor(cap, amount);
         bytes32[] memory proof = new bytes32[](0);
 
         (bool success,) = address(distributor).call(
