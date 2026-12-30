@@ -58,6 +58,7 @@ These records describe the current planning state. They do not authorize on-chai
 - [Treasury and approval architecture proposal](docs/PXS-TREASURY-AND-APPROVAL-ARCHITECTURE-PROPOSAL.md) — approved 2-of-3 design direction for planning only.
 - [Governance authority and decision schedule](docs/GOVERNANCE-AUTHORITY-AND-DECISION-SCHEDULE-DRAFT.md) — adopted governance framework and remaining decisions.
 - [Distribution governance decision register](docs/DISTRIBUTION-GOVERNANCE-DECISIONS-DRAFT.md) — budget validation, eligibility, application and distribution status.
+- [Applicant privacy, wallet verification and appeals policy draft](docs/PXS-APPLICANT-PRIVACY-WALLET-VERIFICATION-AND-APPEALS-POLICY-DRAFT.md) — proposed safeguards; not approved and not authorization to collect applicant data.
 - [Safe treasury operating policy and Sepolia test plan](docs/PXS-SAFE-TREASURY-OPERATING-POLICY-AND-SEPOLIA-TEST-PLAN.md) — proposed operating controls and non-executed test plan.
 
 ### Current authorization boundary
