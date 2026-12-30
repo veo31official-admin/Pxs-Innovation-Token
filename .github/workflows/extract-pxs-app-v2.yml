@@ -1,0 +1,33 @@
+name: Extract PXS app archive
+
+on:
+  push:
+    paths:
+      - ".github/workflows/extract-pxs-app-v2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Extract archive into its own folder
+        run: |
+          test -f pxs-app-v2.zip
+          mkdir -p pxs-app-v2
+          unzip -o pxs-app-v2.zip -d pxs-app-v2
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pxs-app-v2/
+          if git diff --cached --quiet; then
+            echo "No extracted file changes to commit."
+          else
+            git commit -m "Extract pxs-app-v2 archive"
+            git push
+          fi
