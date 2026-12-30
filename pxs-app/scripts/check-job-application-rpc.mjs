@@ -63,7 +63,6 @@ const hardeningRequired = [
   "pxs_consume_job_application_rate_limit(v_uid,'job_application_submit',3600,3)",
   "jsonb_array_length(coalesce(p_attachments,'[]'::jsonb))>5",
   "octet_length(coalesce(p_attachments,'[]'::jsonb)::text)>4096",
-  "jsonb_object_type",
   "jsonb_object_keys(v_file)",
   "length(v_path)>500",
   "position('..' in v_path)>0",
@@ -73,11 +72,7 @@ const hardeningRequired = [
 ];
 for (const fragment of hardeningRequired) {
   if (!hardeningSql.includes(fragment)) {
-    // jsonb_typeof is the correct PostgreSQL function name; retain an explicit
-    // assertion below rather than accepting a typo in the SQL migration.
-    if (fragment !== "jsonb_object_type") {
-      throw new Error(`Job application hardening migration is missing: ${fragment}`);
-    }
+    throw new Error(`Job application hardening migration is missing: ${fragment}`);
   }
 }
 if (!hardeningSql.includes("jsonb_typeof(v_file)<>'object'")) {
