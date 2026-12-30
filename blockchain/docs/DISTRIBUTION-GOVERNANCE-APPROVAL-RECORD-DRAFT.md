@@ -17,7 +17,7 @@ This record documents formal governance decisions. A blank field is not an appro
 
 ## 2. Budget approval
 
-**Current status: OWNER-RECORDED APPROVAL — GOVERNANCE VALIDATION REQUIRED; NOT AUTHORIZED FOR EXECUTION**
+**Current status: OWNER-RECORDED APPROVAL — GOVERNANCE VALIDATION REQUIRED; NOT EXECUTABLE**
 
 - Approved total cap: 300 PXS
 - Community rewards: 120 PXS
@@ -37,7 +37,7 @@ deployment, funding, and claims require separate decisions.
 
 ## 3. Eligibility policy approval
 
-**Current status: APPROVED IN PRINCIPLE — FINAL QUALIFYING PERIOD PENDING VERIFICATION**
+**Current status: OWNER-RECORDED APPROVAL IN PRINCIPLE — FINAL QUALIFYING PERIOD AND GOVERNANCE VALIDATION PENDING**
 
 Approved policy basis: Four eligibility categories and shared fairness, evidence, verification, and security requirements.
 
@@ -131,4 +131,4 @@ Claim activation authorization: NOT GRANTED
 
 This document is a draft record only. No governance approval or production distribution authorization is implied.
 
-**Overall status: GOVERNANCE APPROVALS PENDING — DISTRIBUTION NOT AUTHORIZED.**
+**Overall status: GOVERNANCE FRAMEWORK ADOPTED; BUDGET OWNER-RECORDED BUT NOT EXECUTABLE PENDING VALIDATION; ELIGIBILITY APPROVED IN PRINCIPLE WITH CONDITIONS; DISTRIBUTION NOT AUTHORIZED.**
