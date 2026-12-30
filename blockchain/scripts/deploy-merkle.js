@@ -18,8 +18,15 @@ const {
 const networks = require("../config/networks");
 
 const NETWORK_NAME = "ethereumSepolia";
-const TOKEN_ADDRESS = getAddress(process.env.PXS_TOKEN_ADDRESS || "");
-const TREASURY = getAddress("0x826eA6F23ab396A9Edd8bD5Ab7a8981F779a516B");
+
+function requiredAddress(name) {
+  const value = process.env[name];
+  if (!value) throw new Error(`Missing ${name} in .env.`);
+  return getAddress(value);
+}
+
+const TOKEN_ADDRESS = requiredAddress("PXS_TOKEN_ADDRESS");
+const TREASURY = requiredAddress("PXS_TREASURY_ADDRESS");
 const CLAIM_PERIOD_DAYS = 90;
 const CLAIM_PERIOD_SECONDS = CLAIM_PERIOD_DAYS * 24 * 60 * 60;
 
@@ -270,7 +277,7 @@ async function main() {
     approval.tokenSymbol !== "PXS" ||
     getAddress(approval.tokenAddress) !== getAddress(data.token) ||
     approval.decimals !== 18 ||
-    getAddress(approval.treasury) !== getAddress("0x826eA6F23ab396A9Edd8bD5Ab7a8981F779a516B") ||
+    getAddress(approval.treasury) !== TREASURY ||
     approval.claimPeriodDays !== CLAIM_PERIOD_DAYS ||
     approval.recipientCount !== audit.recipientCount ||
     approval.recipientCount !== data.entries.length ||
@@ -303,9 +310,7 @@ async function main() {
     throw new Error("Approved token or claim-period configuration mismatch.");
   }
 
-  const approvedTreasury = getAddress(
-    "0x826eA6F23ab396A9Edd8bD5Ab7a8981F779a516B"
-  );
+  const approvedTreasury = TREASURY;
 
   if (
     getAddress(plan.treasury) !== approvedTreasury ||
