@@ -50,6 +50,28 @@ begin
   v_result := private.pxs_consume_job_application_rate_limit(v_user,'job_application_submit',3600,3);
   if v_result then raise exception 'Fourth request must be throttled'; end if;
 
+
+  begin
+    perform private.pxs_consume_job_application_rate_limit(v_user, null, 3600, 3);
+    raise exception 'Null action must be rejected';
+  exception when others then
+    if sqlerrm = 'Null action must be rejected' then raise; end if;
+  end;
+
+  begin
+    perform private.pxs_consume_job_application_rate_limit(v_user, 'job_application_submit', null, 3);
+    raise exception 'Null window must be rejected';
+  exception when others then
+    if sqlerrm = 'Null window must be rejected' then raise; end if;
+  end;
+
+  begin
+    perform private.pxs_consume_job_application_rate_limit(v_user, 'job_application_submit', 3600, null);
+    raise exception 'Null limit must be rejected';
+  exception when others then
+    if sqlerrm = 'Null limit must be rejected' then raise; end if;
+  end;
+
   if (select request_count from private.pxs_job_application_rate_limits
       where user_id=v_user and action='job_application_submit') <> 4 then
     raise exception 'Rate-limit counter did not increment atomically';
