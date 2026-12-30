@@ -54,6 +54,12 @@ jobs:
           cat /tmp/pxs-anvil.log
           echo "Anvil did not start in time."
           exit 1
+      - name: Run Foundry fuzz/property tests
+        run: forge test --fuzz-runs 512
+      - name: Install Slither static analyzer
+        run: pipx install slither-analyzer
+      - name: Analyze Solidity contracts
+        run: slither . --fail-high --exclude-dependencies
       - run: npm run compile
       - run: npm test
       - name: Generate isolated test Merkle fixture
