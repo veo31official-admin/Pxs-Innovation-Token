@@ -121,3 +121,14 @@ The user reconnected the Supabase account. Read-only inspection confirmed:
 - No applicant collection should resume until final privacy notice, retention schedule, deletion process, reviewer controls, and appeals process are approved.
 
 This live review remains read-only apart from the explicitly described KYC Edge Function code deployment. No database schema or data was changed.
+
+
+## Follow-up validation and deployment — 2026-12-30
+
+- Application CI run `52747080145` completed successfully. The application checks, Deno type-check of all configured Edge Functions, Cloudflare Pages build, and required output verification passed.
+- The live `pxs-market` Worker architecture was checked in Cloudflare. Its enabled workers.dev hostname is `pxs-market.android-eighteen-2026.workers.dev`; it does not currently expose the guessed `pxs-market.innovation-token.workers.dev` hostname as a configured custom domain.
+- Corrected the wallet market endpoint, Pages Content Security Policy `connect-src`, and regression test to use the verified deployed workers.dev hostname.
+- Deployed the KYC function again as version 3 to include the TypeScript nullability fix. A subsequent live function read confirmed version 3 ACTIVE, canonical Pages origin included, upload/submission guard present, and the rejection-reason type fix present.
+- Cloudflare Pages Git integration is configured for this repository's `main` branch and `pxs-app/**` paths. At the time of this update, the latest observed production deployment still referenced an earlier commit; verify a new production deployment before claiming these latest frontend/CSP changes are live.
+
+No PXS token, treasury, Mainnet, KYC applicant data, or database schema was changed.
