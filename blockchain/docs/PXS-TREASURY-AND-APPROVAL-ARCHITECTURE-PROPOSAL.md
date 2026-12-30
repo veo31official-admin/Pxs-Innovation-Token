@@ -119,3 +119,21 @@ All three signer identities and addresses remain unselected. The proposed thresh
 8. Record the resulting configuration only after a future, separately authorized deployment and independent verification.
 
 **Preparation status:** Documentation and planning authorized. No Safe created, no signer appointed, no transaction signed or sent, and no assets moved or funded.
+
+
+## 10. Official Safe documentation notes — reviewed 2026-12-30
+
+Reference material reviewed for future implementation:
+- Safe Help Center, “Creating a Safe on a Web browser”: https://help.safe.global/articles/7267202833-creating-a-safe-on-a-web-browser
+- Safe Help Center, “Deploying a Multi-Chain Safe”: https://help.safe.global/articles/9317165368-deploying-a-multi-chain-safe
+- Safe Protocol Kit, “Multichain Safe Deployment”: https://docs.safe.global/sdk/protocol-kit/guides/multichain-safe-deployment
+
+Operational implications for this project:
+- The owner addresses and confirmation threshold are selected during Safe configuration. The proposed target is exactly three verified owners with threshold 2.
+- Safe's creation flow distinguishes an on-chain deployment (which requires a signer transaction and network gas) from a gasless/counterfactual setup that is not yet an on-chain deployed Safe. Do not confuse a predicted/counterfactual address with a deployed contract wallet.
+- Before any future asset transfer, independently verify on Sepolia that the Safe address has contract code and that its on-chain owner list contains exactly the three approved addresses and its threshold is exactly 2.
+- Safe's documentation warns that if enough owners are unavailable to meet the threshold, assets may become inaccessible. Signer independence, backup, and replacement procedures must therefore be settled before creation.
+- Do not use Safe CLI or SDK examples that require private keys in shell commands, scripts, repository files, or ChatGPT. Use wallet-based signing in the official interface when and only when separately authorized.
+- The official Safe documentation and supported network list must be checked again at the time of implementation; network support and deployment options can change.
+
+These references inform planning only. No Safe address has been generated, no transaction has been prepared for broadcast, and no Safe creation has been performed.
