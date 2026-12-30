@@ -80,3 +80,42 @@ Until the above steps and separate approvals are complete:
 - Separately authorize any future treasury creation and any token transfer.
 
 **Overall status: ARCHITECTURE PROPOSED — NO TREASURY CREATED, NO SIGNERS APPOINTED, NO ON-CHAIN ACTION AUTHORIZED.**
+
+
+## 8. Project Owner decision — 2-of-3 model approved for planning only
+
+**Decision date:** 2026-12-30  
+**Status:** APPROVED DESIGN DIRECTION — PREPARATION ONLY
+
+The Project Owner explicitly approved the proposed 2-of-3 Safe multisignature architecture and authorized planning and Sepolia-only preparation.
+
+This approval is strictly limited to:
+- documenting the 2-of-3 design;
+- preparing a Sepolia-only implementation and verification checklist;
+- researching and documenting signer, recovery, and operational requirements;
+- preparing a non-executing test plan and reviewing the official Safe deployment process.
+
+This approval does **not** authorize:
+- creating, deploying, or configuring a Safe;
+- appointing or adding any signer;
+- submitting or signing any on-chain transaction;
+- transferring PXS or ETH;
+- funding a Safe or treasury;
+- deploying or funding a distributor;
+- activating claims or authorizing any distribution;
+- any Mainnet action.
+
+All three signer identities and addresses remain unselected. The proposed threshold remains 2-of-3. The Safe address does not yet exist and must not be represented as created. A further explicit confirmation is required before Safe creation, signer configuration, any transaction, or funding.
+
+## 9. Sepolia preparation checklist — no on-chain action
+
+1. Select three genuinely independent signers and confirm their willingness outside the repository. Do not collect or store private keys, seed phrases, or recovery material.
+2. Verify each proposed signer address independently through a trusted channel before any future configuration.
+3. Agree the 2-of-3 threshold, signer replacement procedure, lost-device response, recovery process, and transaction review policy.
+4. Review the official Safe interface and current Safe deployment documentation; verify the network selector is Sepolia before any future test deployment.
+5. Prepare a checklist to verify the Safe address, chain ID, owner set, threshold, and deployed Safe implementation after a separately authorized creation.
+6. Prepare a negligible-value Sepolia test plan, including transaction simulation, two approvals, execution, and independent receipt verification. Do not execute it under this preparation authorization.
+7. Keep the existing PXS balances untouched. The existing PXS token contract has no owner/admin role; a Safe would only control assets actually held by it and would not acquire control over the existing deployer-held supply.
+8. Record the resulting configuration only after a future, separately authorized deployment and independent verification.
+
+**Preparation status:** Documentation and planning authorized. No Safe created, no signer appointed, no transaction signed or sent, and no assets moved or funded.
