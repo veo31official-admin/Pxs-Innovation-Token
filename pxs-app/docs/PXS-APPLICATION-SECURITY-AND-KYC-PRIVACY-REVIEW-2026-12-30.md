@@ -132,3 +132,11 @@ This live review remains read-only apart from the explicitly described KYC Edge 
 - Cloudflare Pages Git integration is configured for this repository's `main` branch and `pxs-app/**` paths. At the time of this update, the latest observed production deployment still referenced an earlier commit; verify a new production deployment before claiming these latest frontend/CSP changes are live.
 
 No PXS token, treasury, Mainnet, KYC applicant data, or database schema was changed.
+
+
+### Final Pages deployment confirmation
+
+- Manually triggered a Git-backed Cloudflare Pages production deployment from `main` at commit `b739a330cd4081dab869b082e123d7d93ee1f687`.
+- Cloudflare deployment `7118167e-1e5a-441a-a7c0-eca19c39e09f` completed all stages successfully: queued, initialize, clone_repo, build, deploy.
+- Cloudflare now reports this deployment as the project's latest production deployment. Canonical project hostname remains `https://pxs-innovation-token.pages.dev`; deployment-specific URL is `https://7118167e.pxs-innovation-token.pages.dev`.
+- This confirms the Pages build and deployment pipeline completed. It is not a browser-based end-to-end test of every page, wallet provider, or third-party market API.
