@@ -61,4 +61,10 @@ if (!kycSource.includes('action === "prepare_upload" || action === "submit"') ||
     !kycSource.includes("Identity verification applications are temporarily closed")) {
   throw new Error("KYC uploads and submissions must remain closed until privacy approval.");
 }
-console.log("KYC CORS and collection-closure guard checks passed");
+if (!kycSource.includes('db.rpc("pxs_consume_api_rate_limit"') ||
+    !kycSource.includes('status: 429') || !kycSource.includes('"Retry-After": "60"') ||
+    !kycSource.includes('consumeRateLimit("admin_list"') ||
+    !kycSource.includes('consumeRateLimit("admin_decide"')) {
+  throw new Error("KYC server-side rate limiter or admin limits are missing.");
+}
+console.log("KYC CORS, collection-closure, and rate-limit checks passed");
