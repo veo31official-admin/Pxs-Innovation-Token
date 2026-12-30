@@ -1,6 +1,6 @@
 # PXS Distribution Governance Decision Register
 
-**Status: IN PROGRESS — GOVERNANCE FRAMEWORK ADOPTED; BUDGET RECORD DISPUTED; DISTRIBUTION NOT AUTHORIZED**
+**Status: IN PROGRESS — GOVERNANCE FRAMEWORK ADOPTED; BUDGET OWNER-RECORDED BUT PENDING VALIDATION; DISTRIBUTION NOT AUTHORIZED**
 **Network: Ethereum Sepolia**
 **Purpose: Record decisions required before opening recipient applications or distributing PXS.**
 
@@ -85,7 +85,9 @@ Decisions required:
 
 ## 5. Privacy and appeals
 
-**Status: PENDING**
+**Status: PENDING — DRAFT SAFEGUARDS PREPARED; NOT APPROVED**
+
+See [Applicant Privacy, Wallet Verification and Appeals Policy Draft](PXS-APPLICANT-PRIVACY-WALLET-VERIFICATION-AND-APPEALS-POLICY-DRAFT.md). The draft is not an approved privacy notice and does not authorize collecting applicant data. Applications remain closed.
 
 Decisions required:
 - Approve the privacy notice and data collection limits.
@@ -125,10 +127,15 @@ Do not record private keys, seed phrases, passwords, or other secrets.
 
 - No genuine production recipients have been submitted.
 - Recipient collection has not started.
-- The 300 PXS budget is owner-recorded but disputed/pending governance validation and is not executable.
+- The 300 PXS budget is owner-recorded but pending governance validation and is not executable.
 - Eligibility is approved in principle only; final qualifying dates and process safeguards remain pending.
 - Application documents and process remain drafts.
 - No production Merkle root is authorized.
 - No distributor deployment or funding is authorized.
 
 **Overall status: GOVERNANCE DECISIONS PENDING — DISTRIBUTION NOT AUTHORIZED.**
+
+
+## 9. Latest documentation update
+
+- 2026-12-30: Prepared a draft applicant privacy, wallet verification, and appeals policy. It remains unapproved; applications remain closed and applicant data must not be collected.
