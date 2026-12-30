@@ -1,6 +1,6 @@
 # PXS Distribution Governance Decision Register
 
-**Status: IN PROGRESS — GOVERNANCE FRAMEWORK ADOPTED; DISTRIBUTION DECISIONS PENDING**
+**Status: IN PROGRESS — GOVERNANCE FRAMEWORK ADOPTED; BUDGET RECORD DISPUTED; DISTRIBUTION NOT AUTHORIZED**
 **Network: Ethereum Sepolia**
 **Purpose: Record decisions required before opening recipient applications or distributing PXS.**
 
