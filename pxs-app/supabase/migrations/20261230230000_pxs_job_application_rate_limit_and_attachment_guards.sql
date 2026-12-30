@@ -30,9 +30,9 @@ declare
   v_now timestamptz := clock_timestamp();
 begin
   if p_user_id is null
-     or p_action <> 'job_application_submit'
-     or p_window_seconds < 1 or p_window_seconds > 86400
-     or p_limit < 1 or p_limit > 20 then
+     or p_action is distinct from 'job_application_submit'
+     or p_window_seconds is null or p_window_seconds < 1 or p_window_seconds > 86400
+     or p_limit is null or p_limit < 1 or p_limit > 20 then
     raise exception 'Invalid rate limit parameters';
   end if;
 
