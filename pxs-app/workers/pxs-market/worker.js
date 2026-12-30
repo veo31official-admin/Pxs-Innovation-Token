@@ -46,6 +46,16 @@ async function cryptoQuotes(){
       if(row&&Number.isFinite(price)&&price>0) out.set(c.symbol,{price,changePercent:null,source:'Crypto.com Exchange'});
     }catch(e){}
   }));
+  // Public Binance spot ticker fallback keeps common assets available when CoinGecko rate-limits.
+  await Promise.all(CRYPTO.filter(c=>!out.has(c.symbol)).map(async c=>{
+    try{
+      const pair=c.symbol+'USDT';
+      const d=await getJSON('https://api.binance.com/api/v3/ticker/24hr?symbol='+encodeURIComponent(pair));
+      const price=Number(d&&d.lastPrice);
+      const change=Number(d&&d.priceChangePercent);
+      if(Number.isFinite(price)&&price>0) out.set(c.symbol,{price,changePercent:Number.isFinite(change)?change:null,source:'Binance Spot'});
+    }catch(e){}
+  }));
   return out;
 }
 
