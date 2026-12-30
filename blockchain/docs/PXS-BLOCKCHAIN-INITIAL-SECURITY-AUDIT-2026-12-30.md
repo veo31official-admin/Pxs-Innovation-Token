@@ -138,3 +138,41 @@ These changes do not alter the existing Solidity token bytecode or any already d
 GitHub Actions run: https://github.com/veo31official-admin/Pxs-Innovation-Token/actions/runs/52719683088
 
 At the time of this update, the run was in progress. Its results must be checked before treating the hardening pass as validated.
+
+
+## Final automated hardening validation — 2026-12-30
+
+**Latest validated workflow:** [GitHub Actions run #31](https://github.com/veo31official-admin/Pxs-Innovation-Token/actions/runs/52722799509)  
+**Result: ALL THREE JOBS PASSED.**
+
+- Foundry fuzz/property tests: passed with 512 fuzz runs.
+- Slither Solidity static analysis: passed with `--fail-high`.
+- Solidity compile: passed.
+- PXS contract tests: passed.
+- Merkle distributor tests: passed.
+- Distribution approval tests: passed.
+- Production-only npm dependency audit: passed.
+- Full dependency-tree npm audit: passed.
+
+The workflow used the Anvil local EVM test environment. These results validate the repository checks in CI; they do not constitute an independent professional audit or prove any deployed contract is safe.
+
+### Additional hardening now present
+
+- Ganache was removed from the development dependency tree and the test suite uses Anvil.
+- Operational token, treasury, deployer, and transfer-recipient addresses are no longer hard-coded in the affected transfer/preparation scripts; explicit environment configuration is required.
+- The deployment script enforces a separately configured maximum initial supply.
+- The Merkle command is explicitly named as a preflight and does not deploy or fund a distributor.
+- Governance drafts now distinguish adoption of the governance framework from approval of a distribution budget or authorization to distribute. The historical 300 PXS record is explicitly marked disputed/not executable pending governance validation.
+
+### Remaining launch blockers — not cleared by CI
+
+1. **Token identity:** the current Solidity source and deployment script still use the on-chain name “Pax Silica” with symbol “PXS”. The independent project brand must be explicitly decided before any new deployment. A deployed contract's name cannot be changed by editing source files.
+2. **Sepolia verification:** no authoritative deployment record with a verified contract address and transaction hash was located in the tracked repository. No live RPC/bytecode verification has been performed in this audit.
+3. **Governance:** budget, eligibility, recipient approvals, and distribution authorization remain separate outstanding decisions. No distribution, deployment, funding, or claims are authorized by this report.
+4. **Production integration:** do not connect the app to token transfers or enable wallet signing until the exact contract and chain are verified and a separate integration threat model is reviewed.
+
+### Next safe step
+
+Obtain the exact existing Sepolia contract address and deployment transaction hash from the project owner or original deployment record. Verify the chain ID, bytecode, token name, symbol, decimals, total supply, deployer, and constructor arguments against the source. Until that evidence is available, treat any previously mentioned address as unverified and do not send tokens or deploy a replacement contract.
+
+**Scope statement:** No Mainnet transaction, token transfer, distributor deployment, distributor funding, or claim activation was performed by this hardening pass.
