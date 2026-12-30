@@ -609,6 +609,15 @@
       case 'claim-daily': window.PXSApp?.claimDaily(); break;
       case 'pxs-signout': window.PXSApp?.signOut(); break;
       case 'copy-referral': window.PXSApp?.copyReferral(); break;
+      case 'tasks-refresh': {
+        if (actionEl) { actionEl.disabled = true; actionEl.textContent = 'Refreshing…'; }
+        window.PXSApp?.refreshTasksPage?.().then(ok => {
+          if (!ok) window.notify?.('Some task or account data is still unavailable. Please retry shortly.');
+        }).catch(error => window.notify?.(error.message || 'Task refresh failed.')).finally(() => {
+          if (actionEl?.isConnected) { actionEl.disabled = false; actionEl.textContent = 'Refresh account data'; }
+        });
+        break;
+      }
       case 'admin-refresh': window.PXSApp?.adminRefresh().catch(error => window.notify?.(error.message)); break;
       case 'admin-job-fair-refresh': window.PXSJobFairAdmin?.refresh(); break;
       case 'admin-qualify': {
