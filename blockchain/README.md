@@ -15,6 +15,7 @@ Bitcoin and Solana are planning/integration targets only. This repository does n
 ## Development and safety
 
 - Keep private keys, recovery phrases, RPC credentials, and production recipient data out of Git.
+- Follow [wallet and signing-key security guidance](docs/WALLET-KEY-SECURITY.md); the approver public address and private signing key are separate configuration values.
 - The ERC-20 contract mints its initial supply once at deployment and has no public mint function.
 - Set both `PXS_INITIAL_SUPPLY` and the explicitly approved `PXS_MAX_INITIAL_SUPPLY` before running a deployment preflight.
 - Mainnet deployment remains blocked unless the explicit deployment gate is configured. Never use production keys for routine tests.
