@@ -83,8 +83,32 @@ Deno.serve(async (req: Request) => {
   };
   const ownPathOk = (path: string) => path.startsWith(user.id + "/") && /^[0-9a-f-]{36}\.(jpg|png|webp|pdf)$/i.test(path.slice(user.id.length + 1));
 
+  const consumeRateLimit = async (rateAction: string, limit: number): Promise<Response | null> => {
+    const { data, error } = await db.rpc("pxs_consume_api_rate_limit", {
+      p_user_id: user.id,
+      p_action: "kyc_" + rateAction,
+      p_window_seconds: 60,
+      p_limit: limit,
+    });
+    if (error) throw error; // Fail closed if the limiter is unavailable.
+    if (data === true) return null;
+    return new Response(JSON.stringify({ error: "Too many requests. Please try again shortly." }), {
+      status: 429,
+      headers: { ...cors(origin), "Content-Type": "application/json", "Cache-Control": "no-store", "Retry-After": "60" },
+    });
+  };
+
   try {
     const action = String(b.action || "");
+
+    const userLimit = action === "status" ? 30
+      : action === "prepare_upload" ? 3
+      : action === "submit" ? 2
+      : null;
+    if (userLimit !== null) {
+      const limited = await consumeRateLimit(action, userLimit);
+      if (limited) return limited;
+    }
 
     // Governance privacy review is still pending. Keep identity collection closed
     // until the final privacy notice, retention schedule, and review process are approved.
@@ -151,6 +175,8 @@ Deno.serve(async (req: Request) => {
 
     if (action === "admin_list") {
       if (!(await isAdmin())) return out({ error: "Owner or administrator access is required." }, 403, origin);
+      const limited = await consumeRateLimit("admin_list", 10);
+      if (limited) return limited;
       const { data, error } = await db.from("kyc_submissions")
         .select("id,user_id,status,full_legal_name,date_of_birth,nationality,country,address,id_type,id_path,created_at")
         .eq("status", "pending").order("created_at", { ascending: true }).limit(100);
@@ -169,6 +195,8 @@ Deno.serve(async (req: Request) => {
 
     if (action === "admin_decide") {
       if (!(await isAdmin())) return out({ error: "Owner or administrator access is required." }, 403, origin);
+      const limited = await consumeRateLimit("admin_decide", 10);
+      if (limited) return limited;
       if (!UUID_RE.test(String(b.submission_id || ""))) return out({ error: "Invalid submission." }, 400, origin);
       const decision = String(b.decision || "");
       if (decision !== "approved" && decision !== "rejected") return out({ error: "Choose approve or reject." }, 422, origin);
