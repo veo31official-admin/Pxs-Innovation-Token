@@ -76,9 +76,23 @@ async function main() {
 
   const initialSupply =
     process.env.PXS_INITIAL_SUPPLY || "1000000000";
+  const maximumInitialSupply = process.env.PXS_MAX_INITIAL_SUPPLY;
 
   if (!/^[1-9]\d*$/.test(initialSupply)) {
     throw new Error("Invalid PXS_INITIAL_SUPPLY.");
+  }
+
+  if (
+    !maximumInitialSupply ||
+    !/^[1-9]\d*$/.test(maximumInitialSupply)
+  ) {
+    throw new Error(
+      "Set PXS_MAX_INITIAL_SUPPLY to the explicitly approved whole-token supply ceiling."
+    );
+  }
+
+  if (BigInt(initialSupply) > BigInt(maximumInitialSupply)) {
+    throw new Error("PXS_INITIAL_SUPPLY exceeds PXS_MAX_INITIAL_SUPPLY.");
   }
 
   const supply = parseUnits(initialSupply, 18);
