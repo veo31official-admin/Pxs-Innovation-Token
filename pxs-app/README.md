@@ -173,3 +173,8 @@ Not changed in this pass: the framework (still static HTML/JS), the proof-of-wor
 - **Palette:** `css/pxs-palette.css` adds obsidian/emerald tokens and tabular numerals. Applied to new components only (currently the Load older posts control). Existing navy/cyan styling is unchanged.
 - **Direct R2 uploads:** `supabase/functions/pxs-community-r2-upload` returns presigned R2 PUT URLs for admins. It is disabled until `R2_UPLOADS_ENABLED=true` is set. Required secrets: `R2_ACCOUNT_ID`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PUBLIC_URL`. The bucket needs a CORS rule allowing PUT from the site origin. The browser client is not yet switched to this endpoint; uploads still use Supabase Storage.
 - **Redis:** not added. Postgres rate limiting remains the only limiter until load testing shows a need.
+
+
+## Security review
+
+- [Application security and KYC privacy review (2026-12-30)](docs/PXS-APPLICATION-SECURITY-AND-KYC-PRIVACY-REVIEW-2026-12-30.md) — read-only source review; KYC collection remains blocked pending approvals and live-project verification.
