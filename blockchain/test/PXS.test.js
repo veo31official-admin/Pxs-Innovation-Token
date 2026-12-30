@@ -1,9 +1,9 @@
 const assert = require("node:assert/strict");
 const fs = require("fs");
-const ganache = require("ganache");
+
 
 const {
-  BrowserProvider,
+  JsonRpcProvider,
   ContractFactory,
   parseUnits
 } = require("ethers");
@@ -16,14 +16,9 @@ async function main() {
   const bytecode = "0x" +
     fs.readFileSync("artifacts/contracts_PXS_sol_PXS.bin", "utf8").trim();
 
-  const server = ganache.provider({
-    logging: { quiet: true },
-    chain: { hardfork: "merge" },
-    wallet: { totalAccounts: 3 }
-  });
+  const provider = new JsonRpcProvider("http://127.0.0.1:8545");
 
   try {
-    const provider = new BrowserProvider(server);
     const deployer = await provider.getSigner(0);
     const receiver = await provider.getSigner(1);
 
@@ -143,7 +138,7 @@ async function main() {
     console.log("\nALL 12 PXS CONTRACT CHECKS PASSED");
 
   } finally {
-    await server.disconnect();
+    await provider.destroy();
   }
 }
 
