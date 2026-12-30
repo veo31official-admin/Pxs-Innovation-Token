@@ -10,9 +10,15 @@ const {
   getAddress
 } = require("ethers");
 
-const CONTRACT = "0x8C9c154579Ebec42f8974719383f639096BEE8b9";
-const EXPECTED_DEPLOYER = "0x826eA6F23ab396A9Edd8bD5Ab7a8981F779a516B";
-const RECIPIENT = "0x814A37e258BF1a0d259e907059254afC31cab897";
+function requiredAddress(name) {
+  const value = process.env[name];
+  if (!value) throw new Error(`Missing ${name} in .env.`);
+  return getAddress(value);
+}
+
+const CONTRACT = requiredAddress("PXS_TOKEN_ADDRESS");
+const EXPECTED_DEPLOYER = requiredAddress("PXS_EXPECTED_DEPLOYER_ADDRESS");
+const RECIPIENT = requiredAddress("PXS_TRANSFER_RECIPIENT_ADDRESS");
 const CHAIN_ID = 11155111;
 
 const ABI = [
