@@ -57,4 +57,8 @@ if (!kycSource.includes('"https://pxs-innovation-token.pages.dev"')) {
 if (!kycSource.includes("const origins = [")) {
   throw new Error("KYC CORS allowlist is missing its explicit origin list.");
 }
-console.log("KYC CORS production origin ok");
+if (!kycSource.includes('action === "prepare_upload" || action === "submit"') ||
+    !kycSource.includes("Identity verification applications are temporarily closed")) {
+  throw new Error("KYC uploads and submissions must remain closed until privacy approval.");
+}
+console.log("KYC CORS and collection-closure guard checks passed");
