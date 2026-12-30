@@ -54,7 +54,7 @@
           <article class="stat-card stat-featured">
             <div class="stat-top"><span>PARTICIPATION CREDITS</span><span class="stat-icon" aria-hidden="true">◇</span></div>
             <div class="stat-value" id="pxsOverviewCreditBalance">0.00 <small>PXS_CREDIT</small></div>
-            <div class="stat-foot"><span class="muted">Off-chain participation credits</span></div>
+            <div class="stat-foot"><span class="muted">Off-chain participation credits · not ERC-20 tokens</span></div>
           </article>
           <article class="stat-card">
             <div class="stat-top"><span>PARTICIPATION STATUS</span><span class="stat-icon" aria-hidden="true">ϟ</span></div>
