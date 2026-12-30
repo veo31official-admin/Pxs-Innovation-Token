@@ -20,7 +20,7 @@ const COMMOD=[
 const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Headers':'Content-Type'};
 
 async function getJSON(url,headers){
-  const r=await fetch(url,{headers:{Accept:'application/json',...(headers||{})},signal:AbortSignal.timeout(7000)});
+  const r=await fetch(url,{headers:{Accept:'application/json',...(headers||{})},signal:AbortSignal.timeout(5000)});
   if(!r.ok) throw new Error(r.status);
   return r.json();
 }
@@ -101,10 +101,9 @@ async function commodityQuote(a){
 }
 
 async function buildPayload(){
-  const cmap=await cryptoQuotes();
+  const [cmap,quotes]=await Promise.all([cryptoQuotes(),Promise.all(COMMOD.map(a=>commodityQuote(a)))]);
   const quoteTime=new Date().toISOString();
   const cryptoAssets=CRYPTO.filter(c=>cmap.has(c.symbol)).map(c=>({symbol:c.symbol,name:c.name,pair:c.pair,quoteUpdatedAt:quoteTime,...cmap.get(c.symbol)}));
-  const quotes=await Promise.all(COMMOD.map(a=>commodityQuote(a)));
   const assets=COMMOD.map((a,i)=>quotes[i]?{symbol:a.symbol,name:a.name,exchange:a.exchange,unit:a.unit,quoteUpdatedAt:quoteTime,...quotes[i]}:null).filter(Boolean);
   return {cryptoAssets,assets,updatedAt:quoteTime,partial:cryptoAssets.length!==CRYPTO.length||assets.length!==COMMOD.length};
 }
