@@ -23,7 +23,7 @@ Adoption records the Project Owner's governance decision. It does not independen
 | Independent allocation reviewer | Review final allocations and Merkle data independently | NOT ASSIGNED |
 | Distribution authorizer | Give explicit authorization for production distribution | NOT ASSIGNED |
 
-The Project Owner has identified themselves as the project's internal governance authority. This is a self-declaration; no separate corporate, legal, or third-party mandate has been supplied or independently verified. Formal adoption remains pending.
+The Project Owner has identified themselves as the project's internal governance authority. This is a self-declaration; no separate corporate, legal, or third-party mandate has been supplied or independently verified. Formal adoption is recorded in Section 7 as adopted on 2026-12-19; the adoption is limited to the governance framework and decision schedule.
 
 One person must not approve their own work where independent review is required. Conflicts of interest must be disclosed and managed.
 
