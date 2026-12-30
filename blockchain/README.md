@@ -33,12 +33,15 @@ From this directory, run:
 
 ```bash
 npm ci
+forge test --fuzz-runs 512
 npm run compile
 npm test
 npm run test:merkle
 npm run test:approval
 npm run preflight:merkle
 ```
+
+The Foundry property tests fuzz Merkle claim accounting and verify that above-cap claims cannot alter state. CI also runs Slither static analysis against the Solidity contracts.
 
 The contract integration tests connect to the local Anvil node at `http://127.0.0.1:8545`. They use Anvil's disposable development accounts and do not require a wallet private key.
 
