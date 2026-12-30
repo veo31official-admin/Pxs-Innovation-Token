@@ -1,0 +1,17 @@
+/* Obsidian + emerald tokens for new components. Existing navy/cyan styles are unchanged. */
+:root {
+  --pxs-obsidian: #090b0e;
+  --pxs-obsidian-2: #0f1218;
+  --pxs-accent: #34d399;
+  --pxs-accent-strong: #10b981;
+  --pxs-hairline: rgba(255, 255, 255, .08);
+  --pxs-glass: rgba(255, 255, 255, .03);
+}
+.pxs-numeric, .hub-load-older { font-variant-numeric: tabular-nums; }
+.hub-load-older {
+  border-color: rgba(52, 211, 153, .35);
+  background: linear-gradient(180deg, var(--pxs-glass), rgba(16, 185, 129, .08));
+  color: #a7f3d0;
+  transition: transform .15s ease;
+}
+.hub-load-older:active { transform: scale(.98); }
