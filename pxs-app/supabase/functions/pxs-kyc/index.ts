@@ -172,15 +172,15 @@ Deno.serve(async (req: Request) => {
       if (!UUID_RE.test(String(b.submission_id || ""))) return out({ error: "Invalid submission." }, 400, origin);
       const decision = String(b.decision || "");
       if (decision !== "approved" && decision !== "rejected") return out({ error: "Choose approve or reject." }, 422, origin);
-      const reason = decision === "rejected" ? str(b.reason, 300) : null;
+      const reason = decision === "rejected" ? str(b.reason, 300) : "";
       if (decision === "rejected" && reason.length < 3) return out({ error: "Give a short reason for rejecting." }, 422, origin);
       const { data: updated, error } = await db.from("kyc_submissions")
-        .update({ status: decision, reviewed_by: user.id, reviewed_at: new Date().toISOString(), reject_reason: reason })
+        .update({ status: decision, reviewed_by: user.id, reviewed_at: new Date().toISOString(), reject_reason: decision === "rejected" ? reason : null })
         .eq("id", String(b.submission_id)).eq("status", "pending").select("id,user_id").maybeSingle();
       if (error) throw error;
       if (!updated) return out({ error: "This submission is no longer pending." }, 404, origin);
       const { error: auditError } = await db.from("admin_audit_log").insert({
-        actor_id: user.id, action: "kyc_" + decision, target_type: "kyc_submission", target_id: updated.id, reason,
+        actor_id: user.id, action: "kyc_" + decision, target_type: "kyc_submission", target_id: updated.id, reason: decision === "rejected" ? reason : null,
       });
       if (auditError) throw auditError;
       return out({ submission_id: updated.id, status: decision }, 200, origin);
