@@ -120,3 +120,21 @@ The contract and test checks passed, but the overall workflow remains red becaus
 ## Audit limitations
 
 This report is a source-level readiness review of files available in the repository. It is not a penetration test, legal opinion, financial review, formal verification, deployed-contract verification, or certification that the project is safe. No production secrets were requested or used. No blockchain transaction was sent and no contract was deployed.
+
+
+## Follow-up hardening pass — 2026-12-30
+
+The following repository changes were committed after the initial review:
+
+- The Merkle script is now exposed as `npm run preflight:merkle`; the misleading `deploy:merkle` package command was removed. The script remains intentionally preflight-only and submits no transaction.
+- The EVM token deployment script now requires `PXS_MAX_INITIAL_SUPPLY` and rejects an initial supply above that explicitly configured ceiling.
+- `.env.example` documents a 1,000,000,000 PXS example ceiling. This is an example configuration, not evidence of final governance approval. Operators must set the value to the formally approved supply before deployment.
+- The blockchain README now identifies PXS Innovation Token as independent and clarifies that Bitcoin and Solana are planning/integration targets, not implemented native PXS token deployments.
+
+These changes do not alter the existing Solidity token bytecode or any already deployed token. They do not resolve the dependency vulnerabilities, governance-document conflicts, or hard-coded operational addresses in the existing transfer/Merkle scripts.
+
+### Follow-up validation
+
+GitHub Actions run: https://github.com/veo31official-admin/Pxs-Innovation-Token/actions/runs/52719683088
+
+At the time of this update, the run was in progress. Its results must be checked before treating the hardening pass as validated.
