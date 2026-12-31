@@ -12,3 +12,7 @@
 
 /manifest.webmanifest
   Cache-Control: no-cache
+
+/assets/video/*.mp4
+  Cache-Control: public, max-age=86400
+  X-Content-Type-Options: nosniff
