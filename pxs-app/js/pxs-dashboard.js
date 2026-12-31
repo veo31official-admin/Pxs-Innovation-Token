@@ -512,15 +512,33 @@
     document.getElementById('pxsCubeStage')?.classList.add('is-running');
     if (nodeVideo) {
       nodeVideo.muted = true;
+      nodeVideo.defaultMuted = true;
+      nodeVideo.setAttribute('muted', '');
       nodeVideo.playsInline = true;
+      nodeVideo.setAttribute('playsinline', '');
+      nodeVideo.setAttribute('webkit-playsinline', '');
       nodeVideo.loop = true;
-      nodeVideo.currentTime = 0;
-      const playback = nodeVideo.play();
-      if (playback && typeof playback.catch === 'function') {
-        playback.catch(() => {
-          nodeVideo.load();
-          nodeVideo.play().catch(() => {});
-        });
+      nodeVideo.preload = 'auto';
+      // Do not set currentTime until metadata is available: on mobile this can
+      // throw before play() and leave the pause image permanently visible.
+      const beginPlayback = () => {
+        try { nodeVideo.currentTime = 0; } catch (_) {}
+        const playback = nodeVideo.play();
+        if (playback && typeof playback.catch === 'function') {
+          playback.catch(error => {
+            console.warn('[PXS Node] Playback attempt failed:', error?.name || error);
+            nodeVideo.load();
+            const retry = () => nodeVideo.play().catch(retryError => {
+              console.error('[PXS Node] MP4 playback failed:', retryError?.name || retryError);
+            });
+            nodeVideo.addEventListener('canplay', retry, { once: true });
+          });
+        }
+      };
+      if (nodeVideo.readyState >= 2) beginPlayback();
+      else {
+        nodeVideo.addEventListener('loadeddata', beginPlayback, { once: true });
+        nodeVideo.load();
       }
     }
     if (button) { button.disabled = true; button.textContent = 'Connecting to PXS…'; }
