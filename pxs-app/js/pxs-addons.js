@@ -117,22 +117,22 @@
           <button class="text-btn" type="button" data-action="tasks-refresh">Refresh account data</button>
         </div>
         <section class="stats-grid pxs-task-snapshot" aria-label="Participation account snapshot">
-          <article class="stat-card stat-featured">
+          <article class="stat-card stat-featured"><img class="pxs-art" src="assets/Credits.png" width="1024" height="1024" alt="" aria-hidden="true" draggable="false" decoding="async">
             <div class="stat-top"><span>PARTICIPATION CREDITS</span><span class="stat-icon" aria-hidden="true">◇</span></div>
             <div class="stat-value" id="pxsOverviewCreditBalance">0.00 <small>PXS_CREDIT</small></div>
             <div class="stat-foot"><span class="muted">Off-chain participation credits · not ERC-20 tokens</span></div>
           </article>
-          <article class="stat-card">
+          <article class="stat-card"><img class="pxs-art" src="assets/Status.png" width="1024" height="1024" alt="" aria-hidden="true" draggable="false" decoding="async">
             <div class="stat-top"><span>PARTICIPATION STATUS</span><span class="stat-icon" aria-hidden="true">ϟ</span></div>
             <div class="stat-value compact" id="pxsOverviewParticipationStatus">Not active</div>
             <div class="stat-foot"><span class="status-warn" id="pxsOverviewParticipationNote"><i></i> Awaiting launch</span></div>
           </article>
-          <article class="stat-card">
+          <article class="stat-card"><img class="pxs-art" src="assets/Node.png" width="1024" height="1024" alt="" aria-hidden="true" draggable="false" decoding="async">
             <div class="stat-top"><span>ACCOUNT NODE</span><span class="stat-icon" aria-hidden="true">▦</span></div>
             <div class="stat-value" id="pxsNodeCount">00 <small>/ 01</small></div>
             <div class="stat-foot"><span class="muted" id="pxsNodeActivity">Account session</span><span class="status-node" id="pxsOverviewNodeStatus">OFFLINE</span></div>
           </article>
-          <article class="stat-card">
+          <article class="stat-card"><img class="pxs-art" src="assets/Daily.png" width="1024" height="1024" alt="" aria-hidden="true" draggable="false" decoding="async">
             <div class="stat-top"><span>DAILY CREDIT</span><span class="stat-icon" aria-hidden="true">✧</span></div>
             <div class="stat-value compact" id="pxsOverviewDailyCredit">Disabled</div>
             <div class="stat-foot"><span class="muted" id="pxsOverviewDailyCreditNote">Reward policy is disabled</span></div>
