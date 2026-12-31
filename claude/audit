@@ -1,1 +1,1667 @@
 
+/* Additive styles only. Original app.css and design-system styles remain untouched. */
+[hidden] { display: none !important; }
+.pxs-addon-stack { display: grid; gap: 13px; }
+.pxs-addon-feature { padding: clamp(16px, 2.5vw, 24px); }
+.pxs-mining-status { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 20px 0 12px; }
+.pxs-mining-status h2 { margin: 8px 0 4px; color: #55d9ff; font: 600 23px 'Space Grotesk'; }
+.pxs-mining-status p, .pxs-body-copy { margin: 0; color: #91a9c2; font-size: 11px; line-height: 1.7; }
+.pxs-mining-center { display: grid; justify-items: center; gap: 7px; padding: 16px 8px 22px; color: #cce3f6; }
+.pxs-mining-center > small { color: #6f8ca8; font-size: 9px; text-align: center; }
+.pxs-progress-ring { width: 136px; height: 136px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at center, #0b2038 58%, transparent 60%), conic-gradient(#167db9 0deg, #183956 0deg 360deg); border: 1px solid #2b83b6; box-shadow: 0 0 32px #008eff22, inset 0 0 23px #008eff13; }
+.pxs-progress-ring span { font: 600 34px 'Space Grotesk'; }
+.pxs-progress-ring small { font-size: 16px; color: #8cbad7; }
+.pxs-addon-metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; padding: 14px 0; border-top: 1px solid var(--pxs-line); }
+.pxs-addon-metrics div { display: grid; gap: 7px; }
+.pxs-addon-metrics span { color: #718da8; font-size: 8px; letter-spacing: .08em; }
+.pxs-addon-metrics b { color: #e7f4ff; font: 600 13px 'Space Grotesk'; }
+.pxs-addon-full { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.pxs-addon-full img, .pxs-wallet-actions img { width: 16px; height: 16px; filter: brightness(0) invert(1); }
+.pxs-disclaimer { color: #68849e; font-size: 9px; line-height: 1.6; margin: 12px 0 0; }
+.pxs-info-row { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--pxs-line); color: #829eb8; font-size: 10px; }
+.pxs-info-row:last-child { border-bottom: 0; }
+.pxs-info-row b { color: #d5e8f7; font-size: 10px; font-weight: 600; text-align: right; }
+.pxs-addon-divider { height: 1px; background: var(--pxs-line); margin: 12px 0; }
+.pxs-node-hero, .pxs-reward-hero { display: flex; align-items: center; gap: 18px; padding: 9px 0 4px; }
+.pxs-node-hero .node-visual { flex: 0 0 170px; }
+.pxs-node-hero h3, .pxs-reward-hero h3 { margin: 0 0 7px; font: 600 16px 'Space Grotesk'; }
+.pxs-reward-gift { width: 72px; height: 72px; flex: 0 0 72px; display: grid; place-items: center; border-radius: 16px; border: 1px solid #36bfff44; background: linear-gradient(145deg,#143f62,#0b2038); }
+.pxs-reward-gift img { width: 36px; height: 36px; }
+.pxs-wallet-balance { min-height: 155px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-color: #31bfff66; background: radial-gradient(ellipse at 80% 50%,#0a77bd36,transparent 42%),linear-gradient(145deg,#123b5d,#0b203a); }
+.pxs-wallet-balance > img { width: clamp(76px, 18vw, 130px); height: auto; filter: drop-shadow(0 0 20px #008fff88); }
+.pxs-wallet-value { margin: 13px 0 7px; font: 600 clamp(27px,4vw,37px) 'Space Grotesk'; }
+.pxs-wallet-value small { color: #42caff; font: 600 13px 'DM Sans'; }
+.pxs-wallet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.pxs-wallet-actions button { min-height: 47px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; }
+.pxs-network-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pxs-network-row > span:first-child { color: #4cdbba; font-size: 9px; font-weight: 700; letter-spacing: .1em; }
+.pxs-network-row > span:first-child i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #42dcb5; }
+.pxs-network-row b { margin-left: auto; color: #d6e8f7; font-size: 10px; }
+.pxs-ecosystem-hero { min-height: 250px; }
+.pxs-ecosystem-hero .hero-copy { max-width: 58%; }
+.pxs-ecosystem-hero .hero-copy h2 { font-size: clamp(27px,4vw,38px); }
+.pxs-ecosystem-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin-top: 15px; }
+.pxs-ecosystem-grid button { display: grid; justify-items: start; gap: 8px; padding: 14px; border: 1px solid var(--pxs-line); border-radius: 12px; background: linear-gradient(120deg,#102b47,#0a1e34); color: #e7f4ff; text-align: left; }
+.pxs-ecosystem-grid button:hover { border-color: #3abfff88; }
+.pxs-ecosystem-grid img { width: 23px; height: 23px; }
+.pxs-ecosystem-grid b { font-size: 11px; }
+.pxs-ecosystem-grid small { color: #7f9bb4; font-size: 9px; }
+.pxs-chart-placeholder { min-height: 190px; margin-top: 14px; display: grid; place-items: center; border: 1px solid #6da9d32b; border-radius: 12px; background: repeating-linear-gradient(to bottom,transparent 0,transparent 38px,#ffffff0b 39px),rgba(3,17,33,.35); }
+.pxs-chart-placeholder .empty-state { padding: 18px; }
+.pxs-profile-row { display: flex; align-items: center; gap: 12px; padding: 13px 0; }
+.pxs-avatar { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(145deg,#1e9fff,#12447b); color: white; font: 700 17px 'Space Grotesk'; }
+.pxs-profile-row > div:nth-child(2) { display: grid; gap: 4px; }
+.pxs-profile-row b { color: #e8f5ff; font-size: 11px; }
+.pxs-profile-row small, .pxs-setting-row small { color: #7895af; font-size: 9px; }
+.pxs-profile-row .pxs-small-btn { margin-left: auto; padding: 8px 10px; font-size: 9px; }
+.pxs-setting-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--pxs-line); }
+.pxs-setting-row:last-of-type { border-bottom: 0; }
+.pxs-setting-row > div { display: grid; gap: 5px; }
+.pxs-setting-row b { color: #d9eafa; font-size: 11px; }
+.pxs-switch { width: 42px; height: 24px; flex: 0 0 42px; padding: 3px; border: 1px solid #54718b; border-radius: 20px; background: #152d45; text-align: left; }
+.pxs-switch span { display: block; width: 16px; height: 16px; border-radius: 50%; background: #8099b0; transition: transform .2s, background .2s; }
+.pxs-switch.is-on { border-color: #31c9ff88; background: #07527b; }
+.pxs-switch.is-on span { transform: translateX(17px); background: #55d7ff; box-shadow: 0 0 10px #38caff77; }
+.pxs-modal-backdrop { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 18px; background: #010915c9; backdrop-filter: blur(10px); }
+.pxs-modal { position: relative; width: min(100%,430px); max-height: min(84vh,640px); overflow: auto; padding: 25px; border: 1px solid #31bfff66; border-radius: 18px; background: linear-gradient(145deg,#123451,#07182d); box-shadow: 0 22px 70px #000a,0 0 30px #008eff1c; }
+.pxs-modal h2 { margin: 10px 28px 12px 0; font: 600 23px 'Space Grotesk'; }
+.pxs-modal-body p { color: #a9bfd3; font-size: 12px; line-height: 1.7; }
+.pxs-modal-note { padding: 11px; border: 1px solid #d8bd7c33; border-radius: 9px; color: #d9c58e !important; background: #5a482011; font-size: 10px !important; }
+.pxs-modal-close { position: absolute; top: 13px; right: 13px; width: 32px; height: 32px; border: 1px solid var(--pxs-line); border-radius: 9px; background: #102941; color: #d9edfc; font-size: 21px; }
+.pxs-modal-footer { display: flex; justify-content: flex-end; gap: 9px; margin-top: 18px; }
+.pxs-modal-link { display: inline-flex; justify-content: center; align-items: center; padding: 11px 15px; border: 1px solid #54d8ff; border-radius: 9px; color: white; background: linear-gradient(105deg,#0788ed,#09b8ee); font-size: 11px; font-weight: 700; }
+.pxs-compact-mode .stat-card { min-height: 90px; padding: 11px 13px; }
+.pxs-reduced-motion *, .pxs-reduced-motion *::before, .pxs-reduced-motion *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+button:focus-visible, a:focus-visible { outline: 2px solid #57d8ff; outline-offset: 3px; }
+@media(max-width:700px) {
+.pxs-addon-metrics { grid-template-columns: 1fr 1fr; }
+.pxs-addon-metrics div:last-child { grid-column: 1/-1; }
+.pxs-node-hero, .pxs-reward-hero { align-items: flex-start; }
+.pxs-node-hero .node-visual { flex-basis: 110px; height: 120px; }
+.pxs-node-hero .node-visual img { width: 90px; height: 90px; }
+.pxs-node-hero .node-visual .node-ring { width: 115px; }
+.pxs-ecosystem-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.pxs-ecosystem-hero .hero-copy { max-width: 78%; }
+.pxs-wallet-balance { min-height: 130px; }
+.pxs-network-row b { margin-left: 0; }
+}
+@media(max-width:390px) {
+.pxs-mining-status { flex-direction: column; }
+.pxs-wallet-actions { gap: 8px; }
+.pxs-wallet-actions button { padding-inline: 9px; font-size: 10px; }
+.pxs-modal { padding: 21px 17px; }
+.pxs-profile-row .pxs-small-btn { padding: 7px; }
+}
+.pxs-swap-form { display: grid; gap: 12px; margin-top: 17px; }
+.pxs-swap-form > label { display: grid; gap: 7px; color: #8ca9c3; font-size: 10px; font-weight: 600; }
+.pxs-swap-field { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 8px 13px; border: 1px solid #6da9d344; border-radius: 11px; background: #071b30; }
+.pxs-swap-field input { width: 100%; min-width: 0; border: 0; outline: 0; color: #eff8ff; background: transparent; font: 600 18px 'Space Grotesk'; }
+.pxs-swap-field input:disabled { opacity: .65; }
+.pxs-swap-field b { color: #45caff; font-size: 11px; white-space: nowrap; }
+.pxs-swap-switch { justify-self: center; width: 34px; height: 34px; margin: -4px 0; border: 1px solid #31bfff66; border-radius: 50%; color: #62d5ff; background: #0d3454; font-size: 18px; }
+
+/* Hybrid mining + affiliate preview additions */
+.pxs-referral-link { display:flex; align-items:center; gap:10px; margin-top:15px; padding:10px; border:1px solid #2d78a755; border-radius:11px; background:#06182b; }
+.pxs-referral-link code { min-width:0; flex:1; overflow-wrap:anywhere; color:#8bdfff; font-size:11px; }
+.pxs-referral-link button { flex:0 0 auto; padding:9px 12px; font-size:10px; }
+#pxsMiningToggle { min-height:46px; }
+#pxsMiningRing { transition:background .35s ease; }
+@media(max-width:520px) {
+.pxs-referral-link { align-items:stretch; flex-direction:column; }
+.pxs-referral-link button { width:100%; justify-content:center; }
+.pxs-mining-status { flex-direction:column; }
+}
+
+/* PXS FRONTEND POLISH — navigation, panel edges and responsive layout */
+#pxsAdditionalPage {
+width: 100%;
+min-width: 0;
+}
+
+.pxs-addon-stack,
+.pxs-addon-stack > *,
+.pxs-addon-stack .content-grid > *,
+.pxs-addon-stack .stats-grid > * {
+min-width: 0;
+max-width: 100%;
+}
+
+.pxs-addon-stack {
+gap: clamp(12px, 1.5vw, 18px);
+}
+
+.pxs-addon-stack .panel,
+.pxs-addon-stack .stat-card {
+border: 1px solid rgba(105, 180, 226, .24);
+border-radius: 16px;
+box-shadow: 0 12px 32px rgba(0, 0, 0, .22),
+inset 0 1px rgba(255, 255, 255, .025);
+}
+
+.pxs-addon-stack .panel {
+padding: clamp(15px, 2vw, 22px);
+background: linear-gradient(145deg,
+rgba(17, 44, 70, .97),
+rgba(7, 25, 44, .98));
+}
+
+.pxs-addon-stack .stat-card {
+padding: clamp(13px, 1.6vw, 18px);
+overflow-wrap: anywhere;
+}
+
+.pxs-addon-stack .stat-value {
+overflow-wrap: anywhere;
+line-height: 1.25;
+}
+
+.pxs-addon-stack .panel-head {
+min-width: 0;
+flex-wrap: wrap;
+padding-bottom: 12px;
+border-bottom: 1px solid rgba(116, 185, 231, .12);
+}
+
+.pxs-addon-stack .panel-head > div {
+min-width: 0;
+}
+
+.pxs-addon-stack .pxs-info-row {
+min-width: 0;
+align-items: flex-start;
+overflow-wrap: anywhere;
+}
+
+.pxs-addon-stack .pxs-info-row > span {
+min-width: 0;
+overflow-wrap: anywhere;
+}
+
+.pxs-addon-stack .pxs-info-row > b {
+max-width: 55%;
+overflow-wrap: anywhere;
+}
+
+.pxs-addon-stack button,
+.side-link,
+.top-link,
+.mobile-link {
+-webkit-tap-highlight-color: transparent;
+transition: background .2s ease, border-color .2s ease,
+color .2s ease, transform .2s ease;
+}
+
+.side-link {
+min-height: 46px;
+border-radius: 11px;
+}
+
+.side-link.selected,
+.side-link[aria-current="page"] {
+border-color: rgba(49, 201, 255, .38);
+background: linear-gradient(100deg,
+rgba(13, 86, 128, .42),
+rgba(11, 37, 65, .72));
+box-shadow: inset 3px 0 #32c9ff, 0 5px 18px rgba(0, 125, 255, .08);
+}
+
+.top-link[aria-current="page"] {
+color: #eaf8ff;
+}
+
+.top-link[aria-current="page"]::after {
+height: 3px;
+}
+
+.mobile-nav {
+min-height: 62px;
+padding-top: 9px;
+padding-bottom: max(9px, env(safe-area-inset-bottom));
+border-top: 1px solid rgba(80, 178, 232, .28);
+box-shadow: 0 -10px 30px rgba(0, 0, 0, .24);
+}
+
+.mobile-link {
+min-height: 42px;
+align-content: center;
+border-radius: 10px;
+}
+
+.mobile-link[aria-current="page"] {
+color: #55d9ff;
+background: rgba(20, 112, 166, .12);
+}
+
+.pxs-addon-full,
+.pxs-wallet-actions button {
+min-height: 48px;
+border-radius: 11px;
+}
+
+.pxs-modal {
+width: min(100%, 460px);
+border-radius: 20px;
+}
+
+button:focus-visible,
+a:focus-visible {
+outline: 2px solid #55d9ff;
+outline-offset: 3px;
+}
+
+@media (max-width: 1050px) {
+.desktop-links {
+gap: 2px;
+}
+.top-link {
+padding-inline: 10px;
+}
+}
+
+@media (max-width: 700px) {
+.main-content {
+padding-left: 13px;
+padding-right: 13px;
+padding-bottom: calc(104px + env(safe-area-inset-bottom));
+}
+
+.pxs-addon-stack {
+gap: 12px;
+}
+
+.pxs-addon-stack .panel {
+padding: 15px;
+border-radius: 15px;
+}
+
+.pxs-addon-stack .stats-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 9px;
+}
+
+.pxs-addon-stack .content-grid {
+grid-template-columns: minmax(0, 1fr);
+gap: 11px;
+}
+
+.pxs-addon-stack .panel-head h3 {
+font-size: 13px;
+}
+
+.pxs-addon-stack .pxs-info-row {
+gap: 9px;
+}
+
+.pxs-addon-stack .pxs-info-row > b {
+max-width: 52%;
+}
+
+.pxs-wallet-balance {
+align-items: center;
+gap: 8px;
+}
+
+.pxs-wallet-balance > div {
+min-width: 0;
+}
+
+.pxs-wallet-balance > img {
+width: clamp(58px, 19vw, 90px);
+flex: 0 0 auto;
+}
+
+.pxs-mining-center {
+padding-inline: 0;
+}
+
+.pxs-progress-ring {
+width: 128px;
+height: 128px;
+}
+}
+
+@media (max-width: 390px) {
+.pxs-addon-stack .panel {
+padding: 13px;
+}
+
+.pxs-addon-stack .stats-grid {
+gap: 8px;
+}
+
+.pxs-addon-stack .stat-card {
+padding: 11px;
+}
+
+.pxs-addon-stack .stat-value {
+font-size: 19px;
+}
+
+.pxs-addon-stack .pxs-info-row {
+font-size: 9px;
+}
+
+.pxs-addon-stack .pxs-info-row > b {
+font-size: 9px;
+}
+
+.pxs-wallet-value {
+font-size: 25px;
+}
+
+.mobile-link {
+font-size: 9px;
+}
+}
+
+/* Owner administration — responsive review controls */
+.pxs-admin-page .pxs-admin-warning {
+display:flex; flex-direction:column; gap:5px; margin:16px 0; padding:13px 15px;
+border:1px solid #d8bd7c55; border-radius:11px; background:#5a482018;
+}
+.pxs-admin-warning b { color:#e7d39b; font-size:11px; }
+.pxs-admin-warning span { color:#b6a77f; font-size:10px; line-height:1.6; }
+.pxs-admin-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.pxs-admin-toolbar > span { color:#8eabc4; font-size:10px; }
+.pxs-admin-filter { display:flex; align-items:center; gap:10px; margin:12px 0; color:#8eabc4; font-size:10px; }
+.pxs-admin-filter select { min-height:38px; padding:7px 10px; border:1px solid #3c7295; border-radius:9px; color:#e6f5ff; background:#071b30; }
+.pxs-admin-referral { min-width:0; padding:14px 0; border-bottom:1px solid var(--pxs-line); }
+.pxs-admin-referral:last-child { border-bottom:0; }
+.pxs-admin-referral-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.pxs-admin-referral-top > div { min-width:0; display:grid; gap:5px; }
+.pxs-admin-referral-top b { color:#e4f4ff; font-size:12px; overflow-wrap:anywhere; }
+.pxs-admin-referral-top small,.pxs-admin-id { color:#7895af; font-size:9px; overflow-wrap:anywhere; }
+.pxs-admin-status { flex:0 0 auto; padding:5px 8px; border:1px solid #5d7994; border-radius:20px; color:#c6d9e8; font-size:9px; text-transform:uppercase; }
+.pxs-status-qualified { border-color:#2a9b79; color:#69d7b2; }
+.pxs-status-rejected { border-color:#a14c59; color:#ff9ca8; }
+.pxs-admin-actions { display:flex; gap:8px; margin-top:10px; }
+.pxs-admin-actions button { min-height:36px; padding:8px 12px; font-size:10px; }
+.pxs-admin-actions .pxs-admin-reject { border-color:#9c5962; color:#ffc1c7; }
+.pxs-admin-id { display:block; margin-top:7px; }
+@media(max-width:520px) {
+.pxs-admin-toolbar { align-items:stretch; flex-direction:column; }
+.pxs-admin-toolbar button { width:100%; justify-content:center; }
+.pxs-admin-filter { align-items:stretch; flex-direction:column; }
+.pxs-admin-filter select { width:100%; }
+}
+
+/* Mobile navigation and narrow-screen overflow safeguards. */
+.app-shell,
+.workspace,
+.main-content,
+#pxsAdditionalPage,
+.pxs-addon-stack,
+.pxs-addon-stack > *,
+.pxs-addon-stack .panel,
+.pxs-addon-stack .stat-card,
+.pxs-addon-stack .content-grid > *,
+.pxs-addon-stack .stats-grid > * {
+box-sizing: border-box;
+min-width: 0;
+max-width: 100%;
+}
+.page-heading > div { flex: 1 1 auto; min-width: 0; }
+.page-heading h1,
+.page-heading p,
+.panel-head h3,
+.stat-value,
+.footer-note,
+.pxs-addon-stack .pxs-info-row { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+.mobile-nav {
+grid-template-columns: repeat(8, minmax(0, 1fr));
+align-items: stretch;
+width: 100%;
+padding-left: max(3px, env(safe-area-inset-left));
+padding-right: max(3px, env(safe-area-inset-right));
+}
+.mobile-link { min-width: 0; width: 100%; padding-inline: 1px; overflow: hidden; }
+.mobile-link span { max-width: 100%; white-space: nowrap; font-size: clamp(7px, 2vw, 8px); }
+.page-heading { min-width: 0; gap: 9px; }
+.page-heading h1 { font-size: clamp(21px, 6vw, 25px); }
+.outline-btn { flex: 0 0 auto; }
+}
+
+/* 90-day demo points UI */
+.pxs-demo-ledger .pxs-info-row small{display:block;color:#7895af;font-size:9px;margin-top:4px}
+#pxsDemoCountdown{font-variant-numeric:tabular-nums}
+
+/* The browser's native hidden rule can be overridden by button display styles. */
+#pxsCancelMining[hidden] { display: none !important; }
+#pxsCancelMining { display: inline-flex; margin: 8px auto 0; color: #ffb6a8; }
+
+/* Owner/admin member directory */
+.pxs-admin-member-ident{display:flex;align-items:center;gap:12px;min-width:0}.pxs-admin-member-ident>div{display:grid;gap:4px;min-width:0}.pxs-admin-member-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;object-fit:cover;border:1px solid #368db5;background:#102b43}.pxs-admin-member-placeholder{display:grid;place-items:center;color:#8ddfff;font-weight:700}.pxs-admin-badge-controls{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(180px,1.5fr) auto;align-items:end;gap:10px;margin-top:14px}.pxs-admin-badge-controls label{display:grid;gap:6px;color:#91abc3;font-size:10px}.pxs-admin-badge-controls .pxs-input{width:100%;min-width:0;min-height:40px;padding:9px;border:1px solid #294964;border-radius:8px;background:#07182a;color:#e9f5ff;font:12px 'DM Sans'}.pxs-admin-badge-controls button{min-height:40px;white-space:nowrap}@media(max-width:620px){.pxs-admin-badge-controls{grid-template-columns:1fr 1fr}.pxs-admin-badge-controls button{grid-column:1/-1}}
+
+.pxs-admin-member-search{display:grid;gap:6px;margin:14px 0;color:#91abc3;font-size:10px}.pxs-admin-member-search input{width:100%;min-height:42px;padding:10px 12px;border:1px solid #294964;border-radius:8px;background:#07182a;color:#e9f5ff;font:12px 'DM Sans'}
+
+/* Task page account snapshot sync controls */
+.pxs-task-sync {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 8px 14px;
+padding: 3px 2px;
+color: #8daac2;
+font-size: 10px;
+}
+.pxs-task-sync button {
+min-height: 32px;
+padding: 6px 10px;
+border: 1px solid rgba(65, 191, 245, .28);
+border-radius: 9px;
+color: #69d8ff;
+background: rgba(12, 43, 67, .6);
+font-size: 10px;
+}
+.pxs-task-sync button:disabled { opacity: .6; cursor: wait; }
+.pxs-task-snapshot { margin: 0 0 2px; }
+
+/* PXS live node proof-of-work visual */
+.pxs-node-work{position:relative;overflow:hidden;border-color:rgba(53,190,255,.34)!important;background:var(--pxs-bg,#061426)!important}
+.pxs-node-work:after{content:none}
+.pxs-node-work-head{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.pxs-node-work-head h2{margin:6px 0;color:#eaf7ff;font:600 22px 'Space Grotesk'}
+.pxs-node-work-head p{margin:0;color:#8daac4;font-size:11px;line-height:1.6}
+.pxs-node-state{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #4c7894;border-radius:30px;background:#102a42;color:#91aec5;font-size:8px;font-weight:800;letter-spacing:.08em}
+.pxs-node-state i,.pxs-node-activity-line i{width:7px;height:7px;border-radius:50%;background:#70879b;box-shadow:0 0 8px currentColor}
+.pxs-node-work-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(150px,.85fr);align-items:center;gap:14px;margin:12px 0}
+.pxs-cube-stage{position:relative;isolation:auto;min-height:230px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(62,180,235,.16);border-radius:15px;background:var(--pxs-bg,#061426)!important;color:#42cfff}
+.pxs-cube-stage:before{content:none}
+.pxs-cube-aura{position:absolute;width:68%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(0,166,255,.25),rgba(0,117,255,.12) 48%,transparent 72%);filter:blur(8px);opacity:.65;transition:opacity .4s,transform .4s}
+.pxs-cube-stage img{position:relative;z-index:2;width:min(78%,250px);max-height:220px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(0,165,255,.42));transform:translateY(0) scale(.98);transition:filter .4s,transform .4s;animation:pxsCubeIdle 5s ease-in-out infinite}
+.pxs-cube-orbit{position:absolute;z-index:1;width:74%;height:38%;border:1px solid rgba(45,202,255,.22);border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 14px rgba(0,157,255,.1)}
+.pxs-cube-orbit-two{width:58%;height:55%;transform:rotate(58deg);border-color:rgba(58,151,255,.16)}
+.pxs-node-network{position:absolute;z-index:2;width:90%;height:90%;opacity:.3;overflow:visible;pointer-events:none;transition:opacity .4s}
+.pxs-network-lines{stroke-dasharray:5 8;stroke-dashoffset:0}
+.pxs-network-dots{filter:drop-shadow(0 0 4px currentColor)}
+.pxs-cube-caption{position:absolute;z-index:4;bottom:10px;color:#77b8d7;font-size:8px;letter-spacing:.2em;text-shadow:0 0 8px #008dff}
+.pxs-node-readouts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pxs-node-readout{min-width:0;display:grid;gap:5px;padding:12px 10px;border:1px solid rgba(83,167,212,.18);border-radius:11px;background:rgba(6,24,42,.68)}
+.pxs-node-readout>span{color:#7799b4;font-size:8px;letter-spacing:.09em}
+.pxs-node-readout>b{overflow-wrap:anywhere;color:#e9f8ff;font:600 clamp(13px,2vw,17px) 'Space Grotesk'}
+.pxs-node-readout>small{color:#64839e;font-size:8px;line-height:1.4}
+.pxs-node-activity-line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(98,166,205,.16);border-bottom:1px solid rgba(98,166,205,.16);color:#7fa2bc;font-size:9px}
+.pxs-node-activity-line>span:first-child{display:flex;align-items:center;gap:8px}
+.pxs-node-activity-line i{display:inline-block;flex:0 0 auto}
+.pxs-node-activity-line>span:last-child{color:#c6a96b;text-align:right}
+.pxs-node-controls{display:flex;gap:9px;align-items:center;margin-top:14px}
+.pxs-node-controls>#pxsMiningToggle{flex:1;min-height:44px}
+.pxs-node-proof-copy{display:grid;gap:5px;margin-top:12px;padding:11px 12px;border:1px solid rgba(61,163,213,.16);border-radius:10px;background:rgba(4,17,31,.55)}
+.pxs-node-proof-copy>b{color:#cdeeff;font-size:10px}
+.pxs-node-proof-copy>span{color:#55cfff;font-size:9px}
+.pxs-node-proof-copy>small{color:#7d9ab2;font-size:9px;line-height:1.5}
+.pxs-node-compat{display:none}
+.pxs-cube-stage.is-running .pxs-cube-aura{opacity:1;transform:scale(1.14);animation:pxsAuraPulse 1.8s ease-in-out infinite}
+.pxs-cube-stage.is-running img{filter:drop-shadow(0 0 25px rgba(0,190,255,.85)) drop-shadow(0 0 48px rgba(0,112,255,.55));animation:pxsCubeWork 2.8s ease-in-out infinite}
+.pxs-cube-stage.is-running .pxs-node-network{opacity:.85}
+.pxs-cube-stage.is-running .pxs-network-lines{animation:pxsNetworkFlow 2.2s linear infinite}
+.pxs-cube-stage.is-running .pxs-network-dots{animation:pxsNodeBlink 1.1s ease-in-out infinite alternate}
+.pxs-node-work:has(.pxs-cube-stage.is-running) .pxs-node-state{border-color:#1bb8ed77;color:#5edcff;background:#07314a}
+.pxs-node-work:has(.pxs-cube-stage.is-running) .pxs-node-state i,.pxs-node-work:has(.pxs-cube-stage.is-running) .pxs-node-activity-line i{background:#39dcff;color:#39dcff;animation:pxsNodeBlink .8s ease-in-out infinite alternate}
+.pxs-cube-stage.is-proof-found .pxs-cube-aura,.pxs-cube-stage.is-verified .pxs-cube-aura{opacity:1;transform:scale(1.08)}
+.pxs-cube-stage.is-proof-found img,.pxs-cube-stage.is-verified img{filter:drop-shadow(0 0 28px rgba(0,210,255,.95))}
+.pxs-cube-stage.is-proof-found .pxs-node-network,.pxs-cube-stage.is-verified .pxs-node-network{opacity:.9}
+@keyframes pxsCubeIdle{0%,100%{transform:translateY(1px) scale(.98)}50%{transform:translateY(-7px) scale(1)}}
+@keyframes pxsCubeWork{0%,100%{transform:translateY(0) rotate(-1deg) scale(1)}50%{transform:translateY(-10px) rotate(1deg) scale(1.035)}}
+@keyframes pxsAuraPulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes pxsNetworkFlow{to{stroke-dashoffset:-52}}
+@keyframes pxsNodeBlink{from{opacity:.35}to{opacity:1}}
+@media(max-width:620px){.pxs-node-work-head{flex-direction:column}.pxs-node-work-grid{grid-template-columns:1fr}.pxs-cube-stage{min-height:210px}.pxs-cube-stage img{width:min(70%,215px)}.pxs-node-readouts{grid-template-columns:1fr 1fr}.pxs-node-activity-line{align-items:flex-start;flex-direction:column}.pxs-node-activity-line>span:last-child{text-align:left}.pxs-node-controls{align-items:stretch;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.pxs-cube-stage img,.pxs-cube-stage.is-running .pxs-cube-aura,.pxs-cube-stage.is-running .pxs-network-lines,.pxs-cube-stage.is-running .pxs-network-dots{animation:none!important}.pxs-cube-stage img{transform:none}}
+
+/* PXS node visual: deep navy/cyan palette matched to the Tasks interface */
+.pxs-cube-stage{background:#061426!important;background-color:#061426!important;border-color:rgba(57,190,245,.22);box-shadow:none}
+.pxs-cube-stage:before{content:none!important}
+.pxs-cube-stage .pxs-node-video{position:relative;z-index:3;display:block;width:min(96%,460px);height:250px;max-height:100%;object-fit:contain;mix-blend-mode:normal!important;background:transparent!important;filter:drop-shadow(0 0 18px rgba(0,160,255,.42));transform:translateY(0) scale(.98);transition:filter .45s,transform .45s;animation:pxsCubeIdle 5s ease-in-out infinite}
+.pxs-cube-stage.is-running .pxs-node-video{filter:drop-shadow(0 0 24px rgba(0,190,255,.75)) drop-shadow(0 0 40px rgba(0,112,255,.42));animation:pxsCubeWork 2.8s ease-in-out infinite}
+.pxs-cube-stage.is-proof-found .pxs-node-video,.pxs-cube-stage.is-verified .pxs-node-video{filter:drop-shadow(0 0 26px rgba(0,210,255,.82))}
+.pxs-cube-stage.is-running{background:#061426!important}
+@media(max-width:620px){.pxs-cube-stage .pxs-node-video{width:98%;height:250px}}
+@media(prefers-reduced-motion:reduce){.pxs-cube-stage .pxs-node-video{animation:none!important;transform:none}}
+
+/* POW node: remove decorative glow while preserving the supplied video unchanged. */
+.pxs-cube-stage{box-shadow:none!important;background:#061426!important;border-color:rgba(57,190,245,.16)!important}
+.pxs-cube-stage .pxs-cube-aura{display:none!important;opacity:0!important;filter:none!important}
+.pxs-cube-stage .pxs-cube-orbit{box-shadow:none!important}
+.pxs-cube-stage .pxs-node-video{filter:none!important}
+.pxs-cube-stage.is-running .pxs-node-video,.pxs-cube-stage.is-proof-found .pxs-node-video,.pxs-cube-stage.is-verified .pxs-node-video{filter:none!important}
+.pxs-cube-stage img,.pxs-cube-stage.is-running img,.pxs-cube-stage.is-proof-found img,.pxs-cube-stage.is-verified img{filter:none!important}
+
+/* POW node: let the supplied video fill the complete node frame. /
+.pxs-cube-stage{position:relative;overflow:hidden}
+/ Stat cards in addon pages: shared card base (dashboard artwork cards are styled in pxs-overview-reference.css). */
+.pxs-addon-stack > .stats-grid > .stat-card {
+position: relative;
+isolation: isolate;
+overflow: hidden;
+background-color: #0a1b30;
+border-color: rgba(73, 184, 239, .24);
+}
+.pxs-addon-stack > .stats-grid > .stat-card::before {
+content: "";
+position: absolute;
+inset: 0;
+z-index: -1;
+background: linear-gradient(110deg, rgba(4, 15, 29, .94) 0%, rgba(4, 15, 29, .78) 58%, rgba(4, 15, 29, .56) 100%);
+pointer-events: none;
+}
+.pxs-addon-stack > .stats-grid > .stat-card > * {
+position: relative;
+z-index: 1;
+}
+
+.pxs-cube-stage .pxs-node-video{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;margin:0!important;transform:none!important;animation:none!important}
+@media(max-width:620px){.pxs-cube-stage .pxs-node-video{width:100%!important;height:100%!important}}
+
+/* PXS additive frontend improvements.
+The original overview DOM and styles are preserved. This file adds separate
+views that reuse the original visual system and clearly label disconnected data. */
+(() => {
+'use strict';
+
+// Local HTML-escaping helper; the dashboard's copy is private to its own script.
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[ch]));
+
+const main = document.querySelector('.main-content');
+const heading = document.querySelector('.page-heading');
+if (!main || !heading) return;
+
+// Load and play the supplied POW video reliably when its panel becomes visible.
+const startPowVideo = video => {
+if (!video || video.dataset.pxsPlaybackReady === '1') return;
+video.dataset.pxsPlaybackReady = '1';
+video.muted = true;
+video.defaultMuted = true;
+video.setAttribute('muted', '');
+video.playsInline = true;
+video.setAttribute('playsinline', '');
+video.setAttribute('webkit-playsinline', '');
+video.loop = true;
+video.preload = 'auto';
+
+let playPending = false;  
+const play = () => {  
+  if (!video.closest('.pxs-cube-stage')?.classList.contains('is-running') || document.visibilityState === 'hidden' || playPending) return;  
+  playPending = true;  
+  const attempt = video.play();  
+  if (attempt && typeof attempt.then === 'function') {  
+    attempt.then(() => { playPending = false; }).catch(error => {  
+      playPending = false;  
+      // Autoplay can be deferred by mobile browsers until the panel is visible.  
+      if (error?.name !== 'NotAllowedError') {  
+        console.warn('[PXS POW] Video playback failed:', error);  
+      }  
+    });  
+  } else {  
+    playPending = false;  
+  }  
+};  
+
+video.addEventListener('loadedmetadata', play);  
+video.addEventListener('canplay', play);  
+video.addEventListener('playing', () => { video.dataset.pxsPlayback = 'playing'; });  
+video.addEventListener('error', () => {  
+  video.dataset.pxsPlayback = 'error';  
+  console.error('[PXS POW] Video asset failed to load:', video.currentSrc || video.src, video.error?.code);  
+});  
+document.addEventListener('visibilitychange', () => {  
+  if (document.visibilityState === 'visible' && !video.ended && video.paused) play();  
+});  
+const stage = video.closest('.pxs-cube-stage');  
+video.addEventListener('playing', () => {  
+  stage?.classList.add('is-video-playing');  
+  video.dataset.pxsPlayback = 'playing';  
+});  
+video.addEventListener('pause', () => {  
+  stage?.classList.remove('is-video-playing');  
+  if (video.dataset.pxsPlayback !== 'error') video.dataset.pxsPlayback = 'paused';  
+});  
+// Keep the uploaded pause artwork visible until the user starts a node task.  
+// Explicit load prepares metadata without triggering autoplay.  
+video.pause();  
+video.load();
+
+};
+main.querySelectorAll('.pxs-node-video').forEach(startPowVideo);
+new MutationObserver(records => {
+for (const record of records) {
+record.addedNodes.forEach(node => {
+if (node.nodeType !== 1) return;
+if (node.matches?.('.pxs-node-video')) startPowVideo(node);
+node.querySelectorAll?.('.pxs-node-video').forEach(startPowVideo);
+});
+}
+}).observe(main, { childList: true, subtree: true });
+
+const originalOverviewSections = Array.from(main.querySelectorAll(
+'.hero-panel, .section-head, .stats-grid, .quick-actions, .content-grid, .transactions, .footer-note'
+));
+const pageHost = document.createElement('div');
+pageHost.id = 'pxsAdditionalPage';
+pageHost.hidden = true;
+heading.insertAdjacentElement('afterend', pageHost);
+
+const pageInfo = {
+overview: ['Your innovation hub.', 'A unified view of your PXS participation and account activity.'],
+mining: ['Proof-of-work participation.', 'Complete a server-verified browser challenge; this does not mine PXS tokens.'],
+tasks: ['Tasks & earn.', 'Complete verified PXS learning and community tasks.'],
+nodes: ['PXS nodes.', 'Review node information and deployment availability.'],
+rewards: ['Reward center.', 'Review your daily base, participation and referral reward categories.'],
+affiliate: ['Invite & earn.', 'Share your invitation link and review qualified referral activity.'],
+wallet: ['PXS Innovation Wallet.', 'A dedicated premium wallet with live market references and locked transaction features.'],
+swap: ['PXS swap.', 'Review the swap interface; token exchange is not connected.'],
+market: ['Pax Silica ecosystem.', 'Explore the PXS ecosystem interface and availability status.'],
+analytics: ['Analytics dashboard.', 'Review hashrate, node activity and participation data when verified telemetry is connected.'],
+settings: ['Account settings.', 'Manage preview preferences and review account options.'],
+admin: ['Owner administration.', 'Review referral registrations and protected reward controls.']
+};
+
+const icon = (name, alt = '') => <img src="assets/icons/${name}.svg" alt="${alt}" aria-hidden="${alt ? 'false' : 'true'}">;
+const panelHead = (eyebrow, title, tag = 'PREVIEW') =>    <div class="panel-head"><div><span class="eyebrow">${eyebrow}</span><h3>${title}</h3></div><span class="tag tag-muted">${tag}</span></div>;
+const stat = (label, value, note, iconText = '◇') =>    <article class="stat-card"><div class="stat-top"><span>${label}</span><span class="stat-icon">${iconText}</span></div>   <div class="stat-value">${value}</div><div class="stat-foot"><span class="muted">${note}</span></div></article>;
+const empty = (title, description, symbol = '↔') =>    <div class="empty-state"><div class="empty-symbol">${symbol}</div><b>${title}</b><span>${description}</span></div>;
+
+const views = {
+tasks: () =>    <section class="pxs-addon-stack">   <div class="pxs-task-sync" role="status" aria-live="polite">   <span id="pxsTaskSnapshotStatus">Loading account data…</span>   <button class="text-btn" type="button" data-action="tasks-refresh">Refresh account data</button>   </div>   <section class="stats-grid pxs-task-snapshot" aria-label="Participation account snapshot">   <article class="stat-card stat-featured"><img class="pxs-art" src="assets/Credits.png" width="1024" height="1024" alt="" aria-hidden="true" draggable="false" decoding="async">   <div class="stat-top"><span>PARTICIPATION CREDITS</span><span class="stat-icon" aria-hidden="true">◇</span></div>   <div class="stat-value" id="pxsOverviewCreditBalance">0.00 <small>PXS_CREDIT</small></div>   <div class="stat-foot"><span class="muted">Off-chain participation credits · not ERC-20 tokens</span></div>   </article>   <article class="stat-card"><img class="pxs-art" src="assets/Status.png" width="1024" height="1024" alt="" aria-hidden="true" draggable="false" decoding="async">   <div class="stat-top"><span>PARTICIPATION STATUS</span><span class="stat-icon" aria-hidden="true">ϟ</span></div>   <div class="stat-value compact" id="pxsOverviewParticipationStatus">Not active</div>   <div class="stat-foot"><span class="status-warn" id="pxsOverviewParticipationNote"><i></i> Awaiting launch</span></div>   </article>   <article class="stat-card"><img class="pxs-art" src="assets/Node.png" width="1024" height="1024" alt="" aria-hidden="true" draggable="false" decoding="async">   <div class="stat-top"><span>ACCOUNT NODE</span><span class="stat-icon" aria-hidden="true">▦</span></div>   <div class="stat-value" id="pxsNodeCount">00 <small>/ 01</small></div>   <div class="stat-foot"><span class="muted" id="pxsNodeActivity">Account session</span><span class="status-node" id="pxsOverviewNodeStatus">OFFLINE</span></div>   </article>   <article class="stat-card"><img class="pxs-art" src="assets/Daily.png" width="1024" height="1024" alt="" aria-hidden="true" draggable="false" decoding="async">   <div class="stat-top"><span>DAILY CREDIT</span><span class="stat-icon" aria-hidden="true">✧</span></div>   <div class="stat-value compact" id="pxsOverviewDailyCredit">Disabled</div>   <div class="stat-foot"><span class="muted" id="pxsOverviewDailyCreditNote">Reward policy is disabled</span></div>   </article>   </section>   <article class="panel pxs-node-work" id="pxsNodeWorkPanel">   <div class="pxs-node-work-head">   <div><span class="eyebrow">PXS PROOF-OF-WORK · LIVE NODE</span><h2>Node Activity</h2><p>Start a server-issued SHA-256 challenge and watch your browser node work.</p></div>   <span class="pxs-node-state" id="pxsNodeState"><i></i> NODE STANDBY</span>   </div>   <div class="pxs-node-work-grid">   <div class="pxs-cube-stage" id="pxsCubeStage" aria-label="PXS node cube visualization">   <div class="pxs-cube-aura"></div><div class="pxs-cube-orbit pxs-cube-orbit-one"></div><div class="pxs-cube-orbit pxs-cube-orbit-two"></div>   <svg class="pxs-node-network" viewBox="0 0 320 260" role="img" aria-label="Connected node graph">   <g class="pxs-network-lines" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M26 132 76 55 135 34 194 52 278 38 294 111 270 198 204 226 126 217 51 194 26 132 135 34 160 129 204 226 76 55 126 217 278 38 160 129 294 111 51 194 194 52 270 198 76 55 294 111 26 132 204 226"/><path d="M76 55 194 52 270 198 126 217 26 132 278 38 204 226 51 194 160 129 294 111"/></g>   <g class="pxs-network-dots" fill="currentColor"><circle cx="26" cy="132" r="3"/><circle cx="76" cy="55" r="3"/><circle cx="135" cy="34" r="3"/><circle cx="194" cy="52" r="3"/><circle cx="278" cy="38" r="3"/><circle cx="294" cy="111" r="3"/><circle cx="270" cy="198" r="3"/><circle cx="204" cy="226" r="3"/><circle cx="126" cy="217" r="3"/><circle cx="51" cy="194" r="3"/><circle cx="160" cy="129" r="4"/></g>   </svg>   <img class="pxs-node-pause" src="/assets/new-node-pause.jpg?v=node-pause-20261231-1" alt="PXS node paused" loading="eager"><video class="pxs-node-video" src="/assets/video/new-node-fixed.mp4?v=pow-fixed-20261231-1" muted loop playsinline webkit-playsinline preload="metadata" aria-label="Animated PXS SHA-256 proof-of-work node"></video><span class="pxs-cube-caption">PXS NODE · SHA-256</span>   </div>   <div class="pxs-node-readouts">   <div class="pxs-node-readout"><span>HASH POWER</span><b id="pxsNodeHashrate">0 H/s</b><small>Local browser telemetry</small></div>   <div class="pxs-node-readout"><span>HASHES PROCESSED</span><b id="pxsNodeHashes">0</b><small>Current challenge search</small></div>   <div class="pxs-node-readout"><span>SESSION RUNTIME</span><b id="pxsNodeRuntime">00:00</b><small>Server session clock</small></div>   <div class="pxs-node-readout"><span>PROOF STATUS</span><b id="pxsNodeProofState">WAITING</b><small>Server verification required</small></div>   </div>   </div>   <div class="pxs-node-activity-line"><span><i></i><b id="pxsNodeActivityText">Node is idle and waiting for a task.</b></span><span id="pxsRewardRate">Program inactive</span></div>   <div class="pxs-node-controls"><button class="primary-btn" id="pxsMiningToggle" data-action="participation-start" type="button">Start Node Task</button><button class="text-btn pxs-mining-cancel" id="pxsCancelMining" data-action="participation-cancel" type="button" hidden>Cancel session</button></div>   <div class="pxs-node-proof-copy" aria-live="polite"><b id="pxsMiningStatus">Ready to participate</b><span id="pxsProofStatus">No active proof</span><small id="pxsMiningHint">Start a node task to receive a unique server challenge. A five-minute minimum session applies.</small></div>   <div class="pxs-node-compat" aria-hidden="true"><span id="pxsHashrate">—</span><span id="pxsDemoTime">—</span><span id="pxsMiningProgress">PoW</span><span id="pxsMiningRing"></span></div>   <p class="pxs-disclaimer">Real browser SHA-256 work is performed for a server-issued challenge and independently verified by PXS. Hash power is local telemetry, not network-wide mining power. This is a pre-launch participation proof, not a live blockchain consensus network. No PXS tokens are minted by this display.</p>   </article>   <article class="panel pxs-task-intro">   ${panelHead('PXS COMMUNITY PROGRAM', 'Tasks & Earn Center', 'PRE-AIRDROP')}   <p class="pxs-body-copy">Complete learning and community tasks while the PXS airdrop is pending. Verified quizzes and approved feedback can earn Community Points during the active 90-day program. Real PXS_CREDIT and PXS_TOKEN issuance remains disabled.</p>   <div class="pxs-task-shortcuts"><button class="outline-btn" type="button" data-page="mining">Open proof-of-work session</button><button class="outline-btn" type="button" data-page="affiliate">Invite friends</button></div>   </article>   <div id="pxsTasksList" class="pxs-addon-stack"><div class="empty-state"><b>Loading tasks…</b><span>Checking task availability.</span></div></div>   </section>,
+mining: () =>    <section class="pxs-addon-stack">   <article class="panel pxs-addon-feature">   ${panelHead('PXS PROOF-OF-WORK', 'Browser proof-of-work session', 'SHA-256 · PRE-LAUNCH')}   <div class="pxs-mining-status"><div><span class="eyebrow">PARTICIPATION STATUS</span><h2 id="pxsMiningStatus">Ready to participate</h2><p>A browser worker solves a server-issued SHA-256 challenge. The server independently verifies the submitted proof.</p></div><span class="status-warn"><i></i> OFF-CHAIN CREDITS</span></div>   <div class="pxs-mining-center"><div class="pxs-progress-ring" id="pxsMiningRing"><span id="pxsMiningProgress">PoW</span></div><b id="pxsProofStatus">No active proof</b><small id="pxsMiningHint">Start a participation session to receive a unique challenge. Keep the session open for at least five minutes.</small></div>   <div class="pxs-addon-metrics"><div><span>LOCAL HASHRATE</span><b id="pxsHashrate">—</b></div><div><span>SESSION TIME</span><b id="pxsDemoTime">—</b></div><div><span>POINT RATE</span><b id="pxsRewardRate">Program inactive</b></div></div>   <button class="primary-btn pxs-addon-full" id="pxsMiningToggle" data-action="participation-start" type="button">Start participation</button>   <button class="text-btn pxs-mining-cancel" id="pxsCancelMining" data-action="participation-cancel" type="button" hidden>Cancel session</button>   <button class="text-btn" type="button" data-page="rewards">Open Community Points →</button>   <p class="pxs-disclaimer">The browser computes a SHA-256 participation proof that the server verifies. Hashrate is local telemetry, not a consensus-network statistic. Community Points are separate from PXS_CREDIT and PXS_TOKEN; no real token is issued.</p>   </article>   <div class="content-grid">   <article class="panel">${panelHead('HYBRID REWARD MODEL', 'How free participation is planned', 'POLICY PENDING')}<div class="pxs-info-row"><span>Daily base credit</span><b>Rate pending</b></div><div class="pxs-info-row"><span>Participation bonus</span><b>Rules pending</b></div><div class="pxs-info-row"><span>Invite commission</span><b>Qualified referrals</b></div><button class="text-btn" data-page="rewards" type="button">Review reward model <span>→</span></button></article>   <article class="panel">${panelHead('INVITE & EARN', 'Grow the PXS community', 'REFERRAL TRACKING LIVE')}<p class="pxs-body-copy">Referral links and registration attribution are connected. Invitations enter the owner review queue; commission credits remain disabled until the PXS reward policy is approved.</p><button class="text-btn" data-page="affiliate" type="button">Open affiliate center <span>→</span></button></article>   </div>   </section>,
+
+nodes: () => `  
+  <section class="pxs-addon-stack">  
+    <div class="stats-grid">${stat('ACCOUNT NODE', '<span id="pxsNodeCount">0 / 01</span>', 'Registered node count', '◇')}${stat('NODE STATUS', '<span id="pxsNodeStatus">No active nodes</span>', 'Verified registry status', '⌁')}${stat('PARTICIPATION', '—', 'No proof-of-work metric', '◷')}${stat('NETWORK', 'Pre-launch', 'No consensus network', '◎')}</div>  
+    <article class="panel">${panelHead('PXS INFRASTRUCTURE', 'Node overview', 'PRE-LAUNCH')}<div class="pxs-node-hero"><div class="node-visual"><div class="node-ring"></div><img src="assets/logos/pxs-cube.webp" alt="PXS cube"></div><div><h3>Node deployment pending</h3><p class="pxs-body-copy">The node interface is prepared as a frontend preview. Connection, node assignment and telemetry are not configured.</p><span class="status-warn"><i></i> Not active</span></div></div><div class="pxs-addon-divider"></div><div class="pxs-info-row"><span>Node identifier</span><b>Not assigned</b></div><div class="pxs-info-row"><span>Node endpoint</span><b>Not configured</b></div><div class="pxs-info-row"><span>Last heartbeat</span><b>Unavailable</b></div></article>  
+    <article class="panel">${panelHead('NODE INTEREST', 'Register interest', 'NO NODE YET')}<p class="pxs-body-copy">Tell us you want to run a node. This records interest only; it does not assign a node or give any reward.</p><button class="primary-btn" type="button" data-action="node-interest">Register node interest</button><p id="pxsNodeInterestStatus" class="pxs-body-copy" aria-live="polite"></p></article>  
+    <article class="panel">${panelHead('NODE ACTIVITY', 'Activity history', 'REGISTRY')}<div id="pxsNodeActivity">${empty('No node activity yet', 'A trusted node agent is not deployed.', '⌁')}</div></article>  
+  </section>`,  
+
+rewards: () => `  
+  <section class="pxs-addon-stack">  
+    <div class="stats-grid">  
+      ${stat('COMMUNITY POINT BALANCE', '<span id="pxsDemoBalance">—</span>', 'Community Points', '✧')}  
+      ${stat('EARNED TODAY', '<span id="pxsDemoToday">—</span>', 'Shared 200-point daily cap', '▦')}  
+      ${stat('QUALIFIED REFERRALS', '—', 'Manually reviewed invitations', '↗')}  
+      ${stat('REAL PXS TOKENS', '0.00', 'No token distributions during this points program', '◇')}  
+    </div>  
+    <article class="panel">  
+      ${panelHead('90-DAY COMMUNITY PROGRAM', 'Community Points', 'SEPARATE FROM PXS')}  
+      <div class="pxs-info-row"><span>Program status</span><b id="pxsDemoProgramStatus">Checking status…</b></div>  
+      <div class="pxs-info-row"><span>Time remaining</span><b id="pxsDemoCountdown">—</b></div>  
+      <div class="pxs-info-row"><span>Daily claim</span><b>10 points</b></div>  
+      <div class="pxs-info-row"><span>Verified participation</span><b>1 point per full minute</b></div>  
+      <div class="pxs-info-row"><span>Qualified referral</span><b>100 points</b></div>  
+      <div class="pxs-info-row"><span>Knowledge quiz</span><b>25 points</b></div>  
+      <div class="pxs-info-row"><span>Approved feedback</span><b>50 points</b></div>  
+      <div class="pxs-info-row"><span>Daily maximum</span><b>200 points</b></div>  
+      <p class="pxs-disclaimer">Community Points have no monetary value. They are not PXS_CREDIT or PXS_TOKEN, cannot be transferred or withdrawn, and will not automatically convert at launch. Real token distribution remains disabled.</p>  
+    </article>  
+    <article class="panel">  
+      ${panelHead('DAILY POINTS CLAIM', 'Daily Community Points Claim', 'ONE CLAIM PER UTC DAY')}  
+      <p class="pxs-body-copy" id="pxsDemoClaimStatus">The 90-day Community Points program is not active yet.</p>  
+      <button class="primary-btn pxs-addon-full" data-action="demo-claim-daily" type="button" disabled id="pxsDemoClaimButton">Daily points claim unavailable</button>  
+    </article>  
+    <article class="panel transactions">  
+      ${panelHead('POINTS ACTIVITY', 'Community Points history', 'POINTS LEDGER')}  
+      <div id="pxsDemoLedger">${empty('No points earned yet', 'Verified activities will appear here when the program is active.', '✧')}</div>  
+    </article>  
+  </section>`,  
+
+affiliate: () => `  
+  <section class="pxs-addon-stack">  
+    <div class="stats-grid" data-referral-stat>  
+      ${stat('INVITED MEMBERS', '—', 'Registered invitations', '♧')}  
+      ${stat('QUALIFIED REFERRALS', '—', 'Admin-qualified only', '✓')}  
+      ${stat('POINTS PER REFERRAL', '100', 'After verified qualification', '↗')}  
+      ${stat('YOUR COMMUNITY POINTS', '<span id="pxsDemoReferralBalance">—</span>', 'Separate Community Points', '✧')}  
+    </div>  
+    <article class="panel">  
+      ${panelHead('YOUR INVITATION', 'Invite people to PXS', 'REFERRAL TRACKING')}  
+      <p class="pxs-body-copy">Share your personal invitation link with people who genuinely want to test PXS. A referral earns Community Points only after administrator qualification and only if it was created during the active program.</p>  
+      <div class="pxs-referral-link"><code id="pxsReferralLink">Sign in to load your referral link</code><button class="outline-btn" type="button" data-action="copy-referral">Copy link</button></div>  
+      <p class="pxs-disclaimer">No multi-level commissions. Self-referrals, duplicate accounts and suspicious invitations are not eligible. No PXS token is issued.</p>  
+    </article>  
+    <article class="panel">  
+      ${panelHead('REFERRAL MILESTONES', 'Community recognition', 'NON-MONETARY')}  
+      <div class="pxs-info-row"><span>1 qualified referral</span><b>100 points</b></div>  
+      <div class="pxs-info-row"><span>5 qualified referrals</span><b>Community Builder recognition planned</b></div>  
+      <div class="pxs-info-row"><span>10 qualified referrals</span><b>Founding Ambassador recognition planned</b></div>  
+      <div class="pxs-info-row"><span>25 qualified referrals</span><b>Special community status planned</b></div>  
+      <p class="pxs-disclaimer">Recognition milestones are profile acknowledgements, not token allocations or guaranteed financial benefits.</p>  
+    </article>  
+    <article class="panel">${panelHead('REFERRAL ACTIVITY', 'Your invitation history', 'SUPABASE')}<div id="pxsReferralActivity">${empty('No referrals yet', 'Invitations will appear here after registration.', '♧')}</div></article>  
+  </section>`,  
+
+wallet: () => `
+
+<section class="pxs-wallet-app pxs-wallet-assets-only" aria-label="PXS Wallet market assets">  
+<div class="pxs-wallet-view" data-wallet-panel="overview" role="tabpanel">  
+<header class="pxs-wallet-hero"><img class="pxs-wallet-hero-coin" src="assets/wallet/pxs-hero-coin.webp" alt="" aria-hidden="true" decoding="async"><div class="pxs-wallet-brand"><img src="assets/logos/pxs-cube.webp" alt=""><span><b>PXS INNOVATION</b><small>WALLET / DIGITAL ASSET SUITE</small></span><i>● MARKET DATA</i></div><div class="pxs-wallet-hero-copy"><small>YOUR ASSETS. YOUR FUTURE.</small><h2>One wallet.<br><em>Infinite possibility.</em></h2><p>A premium home for your PXS account and digital-asset market references. Transaction services are being prepared.</p></div><footer>SECURE MEMBER EXPERIENCE <span>DESIGNED BY PXS INNOVATION</span></footer><div class="pxs-wallet-quick-actions" aria-label="Wallet actions"><button type="button" data-action="send"><span>↗</span>Send</button><button type="button" data-action="receive"><span>↓</span>Receive</button><button type="button" data-action="scan-info"><span>▦</span>Scan</button><button type="button" data-action="stake-info"><span>⌁</span>Stake</button><button type="button" data-action="trade-info"><span>♧</span>Trade</button><button type="button" data-action="swap-info"><span>⇄</span>Swap</button><button type="button" data-action="buy-info"><span>＋</span>Buy</button><button type="button" data-action="card-info"><span>▤</span>Card</button></div></header>  
+<section class="pxs-wallet-coming-soon"><strong>Wallet Features Available Soon</strong><div><span>◇ Cross-Chain Bridging</span><span>♙ Hardware Security</span><span>↗ PXS Yield</span><span>▤ Multi-Asset Staking</span></div></section>  
+<section class="pxs-commodity-market" aria-label="Live commodities and precious metals">  
+<header><div><small>MARKET REFERENCES</small><h3>COMMODITIES &amp; DIGITAL ASSETS</h3><p>Live market indices &amp; benchmarks</p></div><span id="pxsCommodityStatus">Connecting feed…</span></header><h4 class="pxs-market-subheading">Commodities Futures</h4>  
+<div class="pxs-commodity-grid" id="pxsCommodityAssets">  
+<article class="pxs-commodity-card" data-commodity="CL=F"><div><b><img src="assets/wallet/pxs-oil-barrel.webp" alt="WTI Crude Oil" width="32" height="32" loading="lazy" decoding="async"></b><span><strong>WTI Crude Oil</strong><small>USD / barrel</small></span></div><strong class="pxs-commodity-price">Loading…</strong><i class="pxs-commodity-change">—</i></article>  
+<article class="pxs-commodity-card" data-commodity="BZ=F"><div><b><img src="assets/wallet/pxs-oil-platform.webp" alt="Brent Crude Oil" width="32" height="32" loading="lazy" decoding="async"></b><span><strong>Brent Crude Oil</strong><small>USD / barrel</small></span></div><strong class="pxs-commodity-price">Loading…</strong><i class="pxs-commodity-change">—</i></article>  
+<article class="pxs-commodity-card" data-commodity="GC=F"><div><b><img src="assets/wallet/pxs-gold.webp" alt="" width="32" height="32" loading="lazy" decoding="async"></b><span><strong>Gold</strong><small>USD / troy oz</small></span></div><strong class="pxs-commodity-price">Loading…</strong><i class="pxs-commodity-change">—</i></article>  
+<article class="pxs-commodity-card" data-commodity="SI=F"><div><b><img src="assets/wallet/pxs-silver-1.webp" alt="" width="32" height="32" loading="lazy" decoding="async"></b><span><strong>Silver</strong><small>USD / troy oz</small></span></div><strong class="pxs-commodity-price">Loading…</strong><i class="pxs-commodity-change">—</i></article>  
+<article class="pxs-commodity-card" data-commodity="PL=F"><div><b><img src="assets/wallet/pxs-silver-1.webp" alt="Platinum" width="32" height="32" loading="lazy" decoding="async"></b><span><strong>Platinum</strong><small>USD / troy oz</small></span></div><strong class="pxs-commodity-price">Loading…</strong><i class="pxs-commodity-change">—</i></article>  
+<article class="pxs-commodity-card" data-commodity="PA=F"><div><b><img src="assets/wallet/pxs-silver-2.webp" alt="Palladium" width="32" height="32" loading="lazy" decoding="async"></b><span><strong>Palladium</strong><small>USD / troy oz</small></span></div><strong class="pxs-commodity-price">Loading…</strong><i class="pxs-commodity-change">—</i></article>  
+<article class="pxs-commodity-card" data-commodity="RH"><div><b><img src="assets/wallet/pxs-silver-3.webp" alt="Rhodium" width="32" height="32" loading="lazy" decoding="async"></b><span><strong>Rhodium</strong><small>Last Kitco bid · Dec 20, 2026 · USD / troy oz</small><a class="pxs-commodity-source" href="https://www.kitco.com/charts/rhodium" target="_blank" rel="noopener noreferrer">Open Kitco dealer quote ↗</a></span></div><strong class="pxs-commodity-price" title="Last published Kitco bid on December 20, 2026">$7,950.00</strong><i class="pxs-commodity-change pxs-neutral">DEALER QUOTE · DEC 20</i></article>  
+</div><footer>Yahoo Finance public chart feed · exchange delays may apply. Rhodium shows the last published Kitco dealer bid, not a continuous exchange feed. <span id="pxsCommodityUpdated">Waiting for first update</span></footer>  
+</section>  
+<section class="pxs-wallet-market"><header><div><small>DIGITAL ASSET REFERENCES</small><h3>Digital Assets</h3></div><span id="pxsMarketStatus">Connecting…</span></header><div class="pxs-launch-countdown"><small>PXS LAUNCH COUNTDOWN</small><div class="pxs-countdown-grid" id="pxsLaunchCountdown"><span><b>--</b><em>Days</em></span><span><b>--</b><em>Hours</em></span><span><b>--</b><em>Min</em></span><span><b>--</b><em>Sec</em></span></div><p id="pxsLaunchNote">Launch date to be announced</p></div><div id="pxsWalletMarketAssets"><div class="pxs-market-row pxs-token-row"><b><img src="assets/logos/pxs-token-coin.webp" alt="" width="32" height="32" loading="lazy" decoding="async"></b><span><strong>PXS Token</strong><small>PXS · Pre-launch</small></span><strong>$0.00</strong><i class="pxs-neutral">LAUNCH SOON</i></div><div id="pxsCryptoRows"><div class="pxs-market-row"><b><img src="assets/wallet/pxs-usdt.webp" alt="" width="32" height="32" loading="lazy" decoding="async"></b><span><strong>Tether</strong><small>USDT · Stablecoin</small></span><strong>$1.00</strong><i>PEG REF.</i></div></div></div><footer>Crypto: public exchange spot tickers · <span id="pxsMarketUpdated">Waiting for first update</span></footer></section>  
+<div class="pxs-wallet-bottom"><article><small>ASSET SECURITY</small><h3>Ownership &amp; connection</h3><p>Your linked wallet is associated with your signed-in PXS account after an EIP-191 signature verifies control of the address. This signature does not authorize transactions or move funds. It does not establish token ownership or airdrop eligibility.</p><div>Detected EVM address <b id="pxsEvmWalletAddressSummary">Not linked</b></div></article><article><small>ACTIVITY</small><h3>Recent transactions</h3><div class="pxs-wallet-empty">◇<b>No transactions yet</b><span>On-chain transaction history is not connected.</span></div></article></div>  
+<section class="pxs-antimatter" aria-labelledby="pxsAntimatterTitle"><header><small>REFERENCE ESTIMATE · NOT A MARKET QUOTE</small><h3 id="pxsAntimatterTitle">ANTI-MATTER</h3></header><div class="pxs-anti-price"><b>$62.5 trillion</b><span>per gram · 1999 estimate</span></div><p>Antimatter is not traded on any exchange, so it has no live price. Estimates depend on assumptions about production cost and are revised as technology changes.</p><div class="pxs-anti-grid"><div><h4>What it is</h4><p>Antimatter is the mirror image of ordinary matter. Antiparticles have the same mass as their partners but opposite charge.</p></div><div><h4>Why it costs so much</h4><p>Only tiny amounts are made, mainly at particle accelerators such as CERN. Producing a gram would take an enormous amount of energy and time.</p></div><div><h4>Research purpose</h4><p>Experiments test whether matter and antimatter behave identically, which helps explain why the universe is made mostly of matter.</p></div><div><h4>Mission</h4><p>Share accurate science about antimatter and separate facts from hype.</p></div></div><p class="pxs-anti-note"><b>AI:</b> no proven link between antimatter and artificial intelligence exists. Any future benefit would be speculative, so treat it as research interest only. This is not a PXS asset, token or investment.</p></section>  
+      <p class="pxs-wallet-disclaimer">Market prices are public exchange reference data, not balances, offers, investment advice, or executable quotes. USDT is shown at its $1.00 peg reference and may trade above or below that value. PXS_CREDIT is separate from PXS tokens. No transfers, swaps, trades, or staking are currently enabled.</p>  
+</div>  
+</section>`,  
+    swap: () => `  
+      <section class="pxs-addon-stack">  
+        <article class="panel">${panelHead('TOKEN EXCHANGE', 'Swap preview', 'NOT CONNECTED')}<div class="pxs-swap-form"><label>From<div class="pxs-swap-field"><input type="number" min="0" step="any" placeholder="0.00" aria-label="Amount to swap"><b>PXS</b></div></label><button class="pxs-swap-switch" type="button" aria-label="Swap direction" data-action="swap-direction">⇅</button><label>To<div class="pxs-swap-field"><input type="text" value="—" aria-label="Receiving token" disabled><b>Unavailable</b></div></label><div class="pxs-info-row"><span>Exchange rate</span><b>Not available</b></div><div class="pxs-info-row"><span>Network fee</span><b>Not available</b></div><button class="primary-btn pxs-addon-full" data-action="swap-info" type="button">Preview swap</button><p class="pxs-disclaimer">This is a visual preview only. No exchange quote, liquidity pool, wallet or transaction service is connected.</p></div></article>  
+      </section>`,  market: () => `  
+  <section class="pxs-addon-stack">  
+    <article class="hero-panel pxs-ecosystem-hero"><div class="hero-copy"><div class="hero-label"><span class="pulse"></span> PAX SILICA ECOSYSTEM</div><h2>PXS Innovation.<br><span>Connected ideas.</span></h2><p>Explore the PXS interface concept and its planned areas of participation.</p></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="planet"></div><img src="assets/logos/pxs-cube.webp" class="hero-cube" alt="PXS cube"></div><div class="hero-bottom"><span>PXS INNOVATION TOKEN</span><span>ECOSYSTEM PREVIEW</span></div></article>  
+    <div class="content-grid">  
+      <article class="panel">${panelHead('TOKEN INFORMATION', 'PXS token', 'PREVIEW')}<div class="pxs-info-row"><span>Token balance</span><b>Not connected</b></div><div class="pxs-info-row"><span>Market price</span><b>Unavailable</b></div><div class="pxs-info-row"><span>Market data</span><b>Not connected</b></div></article>  
+      <article class="panel">${panelHead('NETWORK INFORMATION', 'Network status', 'NOT DEPLOYED')}<p class="pxs-body-copy">Blockchain network details, token contract information and market data have not been connected to this prototype.</p></article>  
+    </div>  
+    <article class="panel">${panelHead('ECOSYSTEM AREAS', 'Explore PXS', 'INTERFACE PREVIEW')}<div class="pxs-ecosystem-grid"><button data-page="mining" type="button">${icon('pickaxe')}<b>Proof of work</b><small>Server-verified participation</small></button><button data-page="wallet" type="button">${icon('wallet')}<b>Wallet</b><small>Token interface</small></button><button data-page="rewards" type="button">${icon('gift')}<b>Rewards</b><small>Reward history</small></button><button data-page="analytics" type="button">${icon('analytics')}<b>Analytics</b><small>Network metrics</small></button></div></article>  
+    <article class="panel">${panelHead('STRATEGY & RESEARCH', 'PAX SILICA concept paper', 'CONCEPT DOCUMENT')}<p class="pxs-body-copy">Read the supplied proposal covering strategic resources, advanced manufacturing, digital trade, financial infrastructure, governance, and risk.</p><a class="primary-btn pxs-modal-link" href="whitepaper.html">Read ecosystem concept paper <span aria-hidden="true">→</span></a><p class="pxs-disclaimer">The concept paper is a proposal only. It does not imply endorsement or authorization by the international Pax Silica initiative, governments, regulators, or institutions.</p></article>  
+  </section>`,  
+
+analytics: () => `  
+  <section class="pxs-addon-stack">  
+    <div class="stats-grid">${stat('NETWORK HASHRATE', '—', 'No live node telemetry', '▥')}${stat('PERSONAL HASHRATE', '—', 'No verified user data', '◇')}${stat('ACTIVE NODES', '—', 'Not connected', '◎')}${stat('ACCUMULATED HASH DATA', '—', 'No verified contribution data', '✧')}</div>  
+    <article class="panel">${panelHead('NETWORK OVERVIEW', 'Participation analytics', 'NO LIVE DATA')}<div class="pxs-chart-placeholder">${empty('Analytics not connected', 'Charts will populate when verified network metrics are available.', '▥')}</div><p class="pxs-disclaimer">Charts and network metrics from the original overview are illustrative and must not be interpreted as live activity.</p></article>  
+    <article class="panel">${panelHead('REPORTS', 'Activity reports', 'EMPTY')}${empty('No reports available', 'Account and network reports will appear here when a data source is connected.', '▤')}</article>  
+  </section>`,  
+
+settings: () => {  
+  const authConfigured = Boolean(window.PXSAuth?.configured);  
+  const accountEmail = window.PXSApp?.email || "";  
+  return `  
+  <section class="pxs-addon-stack">  
+    <article class="panel">${panelHead('ACCOUNT', authConfigured ? 'Account access' : 'Sign-in setup', authConfigured ? 'SUPABASE AUTH' : 'NOT CONFIGURED')}<div class="pxs-profile-row"><div class="pxs-avatar">P</div><div><b>${escapeHtml(accountEmail || (authConfigured ? 'PXS account' : 'PXS preview account'))}</b><small>${authConfigured ? 'Supabase email/password authentication is configured.' : 'Supabase authentication is not configured.'}</small></div><a class="outline-btn pxs-small-btn" href="login.html">${authConfigured ? 'Account access' : 'Open sign in'}</a></div></article>  
+    <article class="panel">${panelHead('PREFERENCES', 'Interface settings', 'LOCAL ONLY')}<div class="pxs-setting-row"><div><b>Compact information</b><small>Use a tighter display for dashboard cards.</small></div><button class="pxs-switch" type="button" data-toggle="compact" aria-pressed="false" aria-label="Toggle compact information"><span></span></button></div><div class="pxs-setting-row"><div><b>Reduce visual motion</b><small>Reduce decorative transitions in this browser.</small></div><button class="pxs-switch" type="button" data-toggle="motion" aria-pressed="false" aria-label="Toggle reduced motion"><span></span></button></div><div class="pxs-setting-row"><div><b>Notification previews</b><small>Show local preview messages in this interface.</small></div><button class="pxs-switch is-on" type="button" data-toggle="notifications" aria-pressed="true" aria-label="Toggle notification previews"><span></span></button></div><p class="pxs-disclaimer">These preferences affect only this page preview; no account settings are saved to a server.</p></article>  
+    <article class="panel">${panelHead('SECURITY', 'Account security', authConfigured ? 'AUTH CONFIGURED' : 'NOT CONFIGURED')}<div class="pxs-info-row"><span>Sign-in provider</span><b>${authConfigured ? 'Supabase email/password' : 'Not configured'}</b></div><div class="pxs-info-row"><span>Two-factor authentication</span><b>Not configured</b></div><div class="pxs-info-row"><span>Wallet security</span><b>No wallet connected</b></div></article>  
+    <article class="panel">${panelHead('MORE PXS SECTIONS', 'Explore workspace', 'NAVIGATION')}<div class="pxs-ecosystem-grid"><button data-page="nodes" type="button">${icon('nodes')}<b>Nodes</b><small>Node overview</small></button><button data-page="rewards" type="button">${icon('gift')}<b>Rewards</b><small>Reward center</small></button><button data-page="affiliate" type="button">${icon('receive')}<b>Invite & earn</b><small>Referral center</small></button><button data-page="analytics" type="button">${icon('analytics')}<b>Analytics</b><small>Network metrics</small></button><button data-page="swap" type="button">${icon('swap')}<b>Swap</b><small>Exchange preview</small></button></div></article>  
+  </section>`;  
+}
+
+};
+views.admin = () =>    <section class="pxs-addon-stack pxs-admin-page">   <article class="panel pxs-admin-hero">   ${panelHead('RESTRICTED WORKSPACE', 'Owner administration', 'SERVER VERIFIED')}   <p class="pxs-body-copy">Referral review and reward-policy visibility. Every decision is authenticated and recorded by the rewards service.</p>   <div class="pxs-admin-warning"><b>Reward safety lock</b><span>PXS_CREDIT rewards are disabled. This screen cannot activate rates or send PXS_TOKEN.</span></div>   <div class="pxs-admin-toolbar"><span id="pxsAdminStatus" role="status">Verifying administrator access…</span><button class="outline-btn" type="button" data-action="admin-refresh">Refresh data</button></div>   </article>   <section class="stats-grid" id="pxsAdminCounts">${stat('SYNCED PROFILES','—','Loading','◇')}${stat('REFERRALS','—','Loading','♧')}${stat('QUALIFIED','—','Loading','✓')}${stat('TOKEN LEDGER','—','Read-only count','◇')}</section>   <article class="panel">${panelHead('REWARD POLICY', 'Current server settings', 'READ ONLY')}<div id="pxsAdminPolicy">${empty('Loading policy','Waiting for the protected rewards API.','◷')}</div></article>   <article class="panel">${panelHead('MEMBER DIRECTORY', 'Member identity & badges', 'OWNER / ADMIN')}   <p class="pxs-body-copy">Search the canonical member directory and manage Copper, Bronze, Silver, Gold and Diamond badges. Every badge change requires a reason and is recorded in the identity project audit log.</p>   <label class="pxs-admin-member-search"><span>Search nickname, PXS UID or country</span><input class="pxs-input" id="pxsAdminMemberSearch" type="search" autocomplete="off" placeholder="Find a member…"></label>   <div id="pxsAdminMembers">${empty('Loading members', 'The protected service is loading canonical member profiles.', '♙')}</div>   </article>   <article class="panel">${panelHead('REFERRAL REVIEW', 'Registered invitations', 'MANUAL REVIEW')}   <div class="pxs-admin-filter"><label for="pxsAdminReferralFilter">Status filter</label><select id="pxsAdminReferralFilter"><option value="all">All referrals</option><option value="registered">Registered</option><option value="qualified">Qualified</option><option value="rejected">Rejected</option></select></div>   <div id="pxsAdminReferrals">${empty('Loading referrals','The service will return records visible to authorized administrators.','♧')}</div>   </article>   <article class="panel">${panelHead('TASK OPERATIONS', 'Member task submissions', 'MANUAL REVIEW')}<div id="pxsAdminTaskSubmissions">${empty('Loading task submissions','Member feedback and manual tasks will appear here.','▤')}</div></article>   <article class="panel">${panelHead('JOB FAIR', 'Member applications', 'PRIVATE DOCUMENTS')}   <p class="pxs-body-copy">Review submitted member applications. CVs and supporting files are private and are opened through short-lived signed links. Every status change requires a reason and is recorded in the review audit log.</p>   <div class="pxs-admin-toolbar"><span>Owner / admin access only</span><button class="outline-btn" type="button" data-action="admin-job-fair-refresh">Refresh applications</button></div>   <div id="pxsJobFairApplications">${empty('Loading applications','Waiting for the protected Job Fair review service.','▤')}</div>   </article>   <article class="panel">${panelHead('ACCOUNTABILITY', 'Recent admin audit', 'LATEST 20')}<div id="pxsAdminAudit">${empty('Loading audit history','Recent administrative decisions will appear here.','▤')}</div></article>   <p class="pxs-disclaimer">Manual qualification changes referral status only. It does not issue PXS_CREDIT or PXS_TOKEN. Rejected and qualified records cannot be changed again through this panel.</p>   </section>;
+function syncNavigation(page) {
+const desktopTarget = {
+nodes: 'nodes',
+rewards: 'rewards',
+affiliate: 'rewards',
+swap: 'wallet',
+analytics: 'overview',
+settings: 'overview'
+}[page] || page;
+
+const mobileTarget = {  
+  nodes: 'mining',  
+  swap: 'wallet',  
+  rewards: 'rewards',  
+  affiliate: 'settings',  
+  analytics: 'settings',  
+  settings: 'settings'  
+}[page] || page;  
+
+document.querySelectorAll('[data-page]').forEach(el => {  
+  let targetPage = page;  
+
+  if (el.classList.contains('mobile-link')) {  
+    targetPage = mobileTarget;  
+  } else if (el.classList.contains('top-link')) {  
+    targetPage = desktopTarget;  
+  }  
+
+  const active = el.dataset.page === targetPage;  
+  el.classList.toggle('active', active);  
+  el.classList.toggle('selected', active);  
+
+  if (el.classList.contains('side-link') ||  
+      el.classList.contains('mobile-link') ||  
+      el.classList.contains('top-link')) {  
+    if (active) {  
+      el.setAttribute('aria-current', 'page');  
+    } else {  
+      el.removeAttribute('aria-current');  
+    }  
+  }  
+});
+
+}
+
+let evmWalletState = { account: null, chainId: null, bound: false };
+window.PXSEvmWallet = evmWalletState;
+window.addEventListener('pxs-wallet-binding-status', event => {
+evmWalletState.bound = Boolean(event.detail?.current);
+updateEvmWalletPanel();
+});
+let evmWalletListenersBound = false;
+
+function updateEvmWalletPanel() {
+const status = document.getElementById('pxsEvmWalletStatus');
+const address = document.getElementById('pxsEvmWalletAddress');
+const chain = document.getElementById('pxsEvmWalletChain');
+const button = document.getElementById('pxsConnectWallet');
+if (!status || !address || !chain) return;
+status.textContent = evmWalletState.bound ? 'Ownership verified' : (evmWalletState.account ? 'Connected · not linked' : 'Not connected');
+address.textContent = evmWalletState.account || '—';
+chain.textContent = evmWalletState.chainId ? evmWalletState.chainId : '—';
+const addressSummary = document.getElementById('pxsEvmWalletAddressSummary');
+if (addressSummary) addressSummary.textContent = evmWalletState.bound ? evmWalletState.account : 'Not linked';
+if (button) button.textContent = evmWalletState.bound ? 'Wallet verified' : (evmWalletState.account ? 'Verify wallet ownership' : 'Connect EVM wallet');
+}
+
+function bindEvmWalletEvents(provider) {
+if (evmWalletListenersBound || typeof provider.on !== 'function') return;
+evmWalletListenersBound = true;
+provider.on('accountsChanged', accounts => {
+const account = Array.isArray(accounts) ? accounts[0] : null;
+evmWalletState.account = /^0x[a-fA-F0-9]{40}$/.test(account || '') ? account : null;
+evmWalletState.bound = false;
+window.PXSEvmWallet = evmWalletState;
+window.PXSApp?.loadWalletBindings?.().catch(() => {});
+updateEvmWalletPanel();
+});
+provider.on('chainChanged', chainId => {
+evmWalletState.chainId = /^0x[0-9a-fA-F]+$/.test(chainId || '') ? chainId : null;
+evmWalletState.bound = false;
+window.PXSEvmWallet = evmWalletState;
+window.PXSApp?.loadWalletBindings?.().catch(() => {});
+updateEvmWalletPanel();
+});
+}
+
+async function connectEvmWallet(button) {
+const provider = window.ethereum;
+if (!provider || typeof provider.request !== 'function') {
+informationModal('EVM wallet unavailable', 'No EIP-1193 wallet provider was detected in this browser. Install or open a compatible wallet browser, then try again.');
+return;
+}
+if (button) { button.disabled = true; button.textContent = 'Connecting…'; }
+try {
+const accounts = await provider.request({ method: 'eth_requestAccounts' });
+const chainId = await provider.request({ method: 'eth_chainId' });
+const account = Array.isArray(accounts) ? accounts[0] : null;
+if (!/^0x[a-fA-F0-9]{40}$/.test(account || '')) {
+throw new Error('The wallet did not return a valid EVM account address.');
+}
+if (!/^0x[0-9a-fA-F]+$/.test(chainId || '')) {
+throw new Error('The wallet did not return a valid EVM chain ID.');
+}
+evmWalletState = { account, chainId, bound: false };
+window.PXSEvmWallet = evmWalletState;
+bindEvmWalletEvents(provider);
+updateEvmWalletPanel();
+if (!window.PXSApp?.bindWallet) throw new Error('PXS wallet verification service is not ready. Reload and try again.');
+if (button) button.textContent = 'Sign ownership message…';
+await window.PXSApp.bindWallet(account, Number.parseInt(chainId, 16), provider);
+evmWalletState.bound = true;
+updateEvmWalletPanel();
+window.notify?.('Wallet ownership verified and linked to your PXS account. No transaction or gas fee was requested.');
+} catch (error) {
+const message = error?.code === 4001
+? 'Wallet signature was declined. No wallet was linked.'
+: (error?.message || 'Wallet connection failed.');
+window.notify?.(message);
+} finally {
+if (button?.isConnected) button.disabled = false;
+updateEvmWalletPanel();
+}
+}
+
+let walletMarketTimer=null,walletMarketLoading=false;
+const walletMarketAssets=[{symbol:'BTC',pair:'BTCUSDT',name:'Bitcoin',icon:'assets/wallet/pxs-btc.webp'},{symbol:'BNB',pair:'BNBUSDT',name:'BNB',icon:'assets/wallet/pxs-bnb.webp'},{symbol:'SOL',pair:'SOLUSDT',name:'Solana',icon:'assets/wallet/pxs-sol.webp'},{symbol:'ETH',pair:'ETHUSDT',name:'Ethereum',icon:'assets/wallet/pxs-eth.webp'},{symbol:'CRO',pair:'CROUSDT',name:'Cronos',icon:'assets/wallet/pxs-cro.webp'}];
+const walletCommodityAssets=[{symbol:'CL=F',name:'WTI Crude Oil',unit:'USD / barrel'},{symbol:'BZ=F',name:'Brent Crude Oil',unit:'USD / barrel'},{symbol:'GC=F',name:'Gold',unit:'USD / troy oz'},{symbol:'SI=F',name:'Silver',unit:'USD / troy oz'},{symbol:'PL=F',name:'Platinum',unit:'USD / troy oz'},{symbol:'PA=F',name:'Palladium',unit:'USD / troy oz'}];
+function walletMoney(v){const n=Number(v);return Number.isFinite(n)?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:n>=100?2:6}).format(n):'—';}
+async function loadWalletMarket(){
+if(walletMarketLoading||!document.querySelector('.pxs-wallet-app'))return;
+walletMarketLoading=true;
+const endpoint='https://pxs-market.android-eighteen-2026.workers.dev/market';
+try{
+const response=await fetch(endpoint,{headers:{Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(15000)});
+if(!response.ok)throw new Error('Market service returned '+response.status);
+const payload=await response.json();
+
+const cryptoHost=document.getElementById('pxsCryptoRows');  
+  const cryptoQuotes=new Map((payload.cryptoAssets||[]).map(q=>[q.symbol,q]));  
+  if(cryptoHost){  
+    const tether='<div class="pxs-market-row"><b><img src="assets/wallet/pxs-usdt.webp" alt="" width="32" height="32" loading="lazy" decoding="async"></b><span><strong>Tether</strong><small>USDT · Stablecoin</small></span><strong>$1.00</strong><i class="pxs-neutral">PEG REF.</i></div>';  
+    cryptoHost.innerHTML=tether+walletMarketAssets.map(asset=>{  
+      const quote=cryptoQuotes.get(asset.symbol);  
+      const price=Number(quote?.price);  
+      const change=Number(quote?.changePercent);  
+      const previous=cryptoHost.querySelector('[data-market-symbol="'+asset.symbol+'"]');  
+      const previousPrice=Number(previous?.dataset.lastPrice);  
+      if(!quote||!Number.isFinite(price)||price<=0){  
+        if(Number.isFinite(previousPrice)&&previousPrice>0){  
+          return '<div class="pxs-market-row" data-market-symbol="'+asset.symbol+'" data-last-price="'+previousPrice+'"><b><img src="'+asset.icon+'" alt="" width="32" height="32"></b><span><strong>'+asset.name+'</strong><small>'+asset.symbol+' · Last verified quote</small></span><strong>'+walletMoney(previousPrice)+'</strong><i class="pxs-neutral">STALE · NO FEED</i></div>';  
+        }  
+        return '<div class="pxs-market-row" data-market-symbol="'+asset.symbol+'"><b><img src="'+asset.icon+'" alt="" width="32" height="32"></b><span><strong>'+asset.name+'</strong><small>'+asset.symbol+' · Quote unavailable</small></span><strong>Unavailable</strong><i class="pxs-neutral">NO FEED</i></div>';  
+      }  
+      const up=Number.isFinite(change)&&change>=0;  
+      const stale=Boolean(quote.stale);  
+      return '<div class="pxs-market-row" data-market-symbol="'+asset.symbol+'" data-last-price="'+price+'"><b><img src="'+asset.icon+'" alt="" width="32" height="32"></b><span><strong>'+asset.name+'</strong><small>'+asset.symbol+' · '+(quote.source||'Exchange')+' spot reference'+(stale?' · last verified':'')+'</small></span><strong>'+walletMoney(price)+'</strong><i class="'+(stale?'pxs-neutral':up?'pxs-up':'pxs-down')+'">'+(stale?'STALE · LAST VERIFIED':Number.isFinite(change)?(up?'+':'')+change.toFixed(2)+'%':'CHANGE N/A')+'</i></div>';  
+    }).join('');  
+  }  
+  const cryptoCount=(payload.cryptoAssets||[]).filter(q=>Number.isFinite(Number(q.price))&&Number(q.price)>0).length;  
+  const cryptoStatus=document.getElementById('pxsMarketStatus');  
+  if(cryptoStatus)cryptoStatus.textContent=(payload.cryptoAssets||[]).some(q=>q.stale)?'LAST VERIFIED · PARTIAL FEED':cryptoCount===walletMarketAssets.length?'LIVE · EXCHANGE FEED':'PARTIAL · '+cryptoCount+'/'+walletMarketAssets.length+' QUOTES';  
+  const cryptoUpdated=document.getElementById('pxsMarketUpdated');  
+  if(cryptoUpdated)cryptoUpdated.textContent='Checked '+new Date(payload.updatedAt||Date.now()).toLocaleTimeString();  
+  const commodityQuotes=new Map((payload.assets||[]).map(q=>[q.symbol,q]));  
+  let commodityCount=0;  
+  walletCommodityAssets.forEach(asset=>{  
+    const card=document.querySelector('[data-commodity="'+asset.symbol+'"]');  
+    if(!card)return;  
+    const quote=commodityQuotes.get(asset.symbol);  
+    const price=Number(quote?.price);  
+    const change=Number(quote?.changePercent);  
+    const priceEl=card.querySelector('.pxs-commodity-price');  
+    const changeEl=card.querySelector('.pxs-commodity-change');  
+    const unitEl=card.querySelector('small');  
+    if(quote&&Number.isFinite(price)&&price>0){  
+      commodityCount++;  
+      priceEl.textContent=walletMoney(price);  
+      if(Number.isFinite(change)){  
+        changeEl.textContent=(change>=0?'+':'')+change.toFixed(2)+'%';  
+        changeEl.className='pxs-commodity-change '+(change>=0?'pxs-up':'pxs-down');  
+      }else{  
+        changeEl.textContent='CHANGE N/A';  
+        changeEl.className='pxs-commodity-change pxs-neutral';  
+      }  
+      unitEl.textContent=asset.unit+' · '+(quote.exchange||'Yahoo Finance');  
+      if(quote.marketTime)card.dataset.marketTime=String(quote.marketTime);  
+    }else if(priceEl&&priceEl.textContent!=='Loading…'&&priceEl.textContent!=='Unavailable'){  
+      changeEl.textContent='STALE · NO FEED';  
+      changeEl.className='pxs-commodity-change pxs-neutral';  
+      unitEl.textContent=asset.unit+' · Last verified quote';  
+    }else{  
+      priceEl.textContent='Unavailable';  
+      changeEl.textContent='NO QUOTE';  
+      changeEl.className='pxs-commodity-change pxs-neutral';  
+      unitEl.textContent=asset.unit+' · No verified quote';  
+    }  
+  });  
+  const commodityStatus=document.getElementById('pxsCommodityStatus');  
+  if(commodityStatus)commodityStatus.textContent=commodityCount===walletCommodityAssets.length?'FEED CONNECTED · MAY BE DELAYED':commodityCount?'PARTIAL FEED · '+commodityCount+'/'+walletCommodityAssets.length:'COMMODITY FEED UNAVAILABLE';  
+  const commodityUpdated=document.getElementById('pxsCommodityUpdated');  
+  if(commodityUpdated)commodityUpdated.textContent='Checked '+new Date(payload.updatedAt||Date.now()).toLocaleTimeString();  
+}catch(error){  
+  const cryptoRows=Array.from(document.querySelectorAll('#pxsCryptoRows [data-market-symbol]'));  
+  const hasCryptoQuote=cryptoRows.some(row=>Number(row.dataset.lastPrice)>0);  
+  const cryptoStatus=document.getElementById('pxsMarketStatus');  
+  if(cryptoStatus)cryptoStatus.textContent=hasCryptoQuote?'LAST VERIFIED QUOTES · REFRESH FAILED':'MARKET FEED UNAVAILABLE';  
+  const commodityStatus=document.getElementById('pxsCommodityStatus');  
+  const hasCommodityQuote=Array.from(document.querySelectorAll('.pxs-commodity-card:not([data-commodity="RH"]) .pxs-commodity-price')).some(el=>el.textContent!=='Loading…'&&el.textContent!=='Unavailable');  
+  if(commodityStatus)commodityStatus.textContent=hasCommodityQuote?'LAST VERIFIED QUOTES · REFRESH FAILED':'MARKET FEED UNAVAILABLE';  
+  // Keep the last verified values visible during a transient provider or network failure.  
+  document.querySelectorAll('#pxsCryptoRows [data-market-symbol] i').forEach(el=>{el.textContent='STALE · REFRESH FAILED';el.className='pxs-neutral';});  
+  document.querySelectorAll('.pxs-commodity-card:not([data-commodity="RH"])').forEach(card=>{  
+    const price=card.querySelector('.pxs-commodity-price');  
+    const change=card.querySelector('.pxs-commodity-change');  
+    if(price&&price.textContent!=='Loading…'&&price.textContent!=='Unavailable'&&change){change.textContent='STALE · REFRESH FAILED';change.className='pxs-commodity-change pxs-neutral';}  
+  });  
+  const cryptoUpdated=document.getElementById('pxsMarketUpdated');  
+  if(cryptoUpdated)cryptoUpdated.textContent='Refresh failed · keeping last verified prices';  
+  const commodityUpdated=document.getElementById('pxsCommodityUpdated');  
+  if(commodityUpdated)commodityUpdated.textContent='Refresh failed · keeping last verified prices';  
+}finally{  
+  walletMarketLoading=false;  
+}
+
+}
+function setWalletTab(tab){const app=document.querySelector('.pxs-wallet-app');if(!app)return;const selected=app.querySelector('[data-wallet-panel="'+tab+'"]')?tab:'overview';app.querySelectorAll('[data-wallet-tab]').forEach(b=>{const active=b.dataset.walletTab===selected;b.classList.toggle('is-active',active);if(b.getAttribute('role')==='tab')b.setAttribute('aria-selected',String(active));});app.querySelectorAll('[data-wallet-panel]').forEach(p=>p.hidden=p.dataset.walletPanel!==selected);if(selected==='overview')loadWalletMarket();}
+// Set to the launch moment as an ISO string with timezone, e.g. '2027-03-01T00:00:00+08:00'. null = date to be announced.
+const PXS_LAUNCH_AT='2027-03-21T20:10:00+08:00';
+let launchCountdownTimer=null;
+function startLaunchCountdown(){
+if(launchCountdownTimer)clearInterval(launchCountdownTimer);
+const grid=document.getElementById('pxsLaunchCountdown');
+const note=document.getElementById('pxsLaunchNote');
+if(!grid)return;
+const target=PXS_LAUNCH_AT?Date.parse(PXS_LAUNCH_AT):NaN;
+if(!Number.isFinite(target)){if(note)note.textContent='Launch date to be announced';return;}
+const parts=grid.querySelectorAll('b');
+const tick=()=>{
+const left=Math.max(0,target-Date.now());
+const d=Math.floor(left/86400000),h=Math.floor(left/3600000)%24,m=Math.floor(left/60000)%60,sec=Math.floor(left/1000)%60;
+[d,h,m,sec].forEach((v,i)=>{if(parts[i])parts[i].textContent=String(v).padStart(2,'0');});
+if(note)note.textContent=left>0?'Countdown to PXS launch':'PXS launch window reached';
+if(left<=0&&launchCountdownTimer){clearInterval(launchCountdownTimer);launchCountdownTimer=null;}
+};
+tick();
+launchCountdownTimer=setInterval(tick,1000);
+}
+function startWalletMarket(){if(walletMarketTimer)clearInterval(walletMarketTimer);loadWalletMarket();startLaunchCountdown();walletMarketTimer=setInterval(()=>{if(document.querySelector(".pxs-wallet-app"))loadWalletMarket();else{clearInterval(walletMarketTimer);walletMarketTimer=null;}},12000);}
+// Plays the wallet intro clip each time the Wallet page is opened.
+// Muted, full-screen and self-closing at the end or after a short timeout.
+function playWalletIntro() {
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+if (document.querySelector('.pxs-wallet-intro')) return;
+const overlay = document.createElement('div');
+overlay.className = 'pxs-wallet-intro';
+overlay.setAttribute('role', 'dialog');
+overlay.setAttribute('aria-label', 'PXS Wallet introduction');
+const video = document.createElement('video');
+video.src = '/assets/video/pxs-wallet-intro.mp4';
+video.muted = true;
+video.defaultMuted = true;
+video.playsInline = true;
+video.setAttribute('playsinline', '');
+video.setAttribute('preload', 'auto');
+let timer = null;
+const close = () => {
+clearTimeout(timer);
+overlay.classList.add('is-closing');
+setTimeout(() => overlay.remove(), 350);
+};
+video.addEventListener('ended', close);
+video.addEventListener('error', close);
+overlay.append(video);
+document.body.append(overlay);
+timer = setTimeout(close, 9000);
+video.play().catch(close);
+}
+
+function renderPage(page) {
+const selected = pageInfo[page] ? page : 'overview';
+if (selected === 'admin' && !window.PXSApp?.isAdmin?.()) { if (typeof window.notify === 'function') window.notify('Owner administration access required.'); return; }
+const info = pageInfo[selected];
+document.getElementById('page-title').textContent = info[0];
+document.getElementById('page-subtitle').textContent = info[1];
+syncNavigation(selected);
+const overview = selected === 'overview';
+originalOverviewSections.forEach(section => { section.hidden = !overview; });
+pageHost.hidden = overview;
+pageHost.innerHTML = overview ? '' : (views[selected] ? viewsselected : '');
+pageHost.dataset.page = selected;
+if (selected === 'wallet') { playWalletIntro(); updateEvmWalletPanel(); setWalletTab('overview'); startWalletMarket(); }
+window.PXSApp?.onPageRender(selected);
+main.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function showModal(title, body, footer = '') {
+closeModal();
+const wrap = document.createElement('div');
+wrap.className = 'pxs-modal-backdrop';
+wrap.id = 'pxsModalBackdrop';
+wrap.innerHTML = <section class="pxs-modal" role="dialog" aria-modal="true" aria-labelledby="pxsModalTitle"><button class="pxs-modal-close" type="button" data-action="close-modal" aria-label="Close dialog">×</button><span class="eyebrow">PXS INNOVATION TOKEN</span><h2 id="pxsModalTitle">${title}</h2><div class="pxs-modal-body">${body}</div>${footer ? <div class="pxs-modal-footer">${footer}</div> : ''}</section>;
+document.body.appendChild(wrap);
+wrap.querySelector('.pxs-modal-close').focus();
+}
+function closeModal() { document.getElementById('pxsModalBackdrop')?.remove(); }
+function informationModal(title, message) {
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
+showModal(esc(title), <p>${esc(message)}</p><p class="pxs-modal-note">Frontend preview only. No transaction or account operation has been performed.</p>, '<button class="primary-btn" data-action="close-modal" type="button">Understood</button>');
+}
+
+function handleAction(action, actionEl = null) {
+switch (action) {
+case 'node-interest': window.PXSApp?.registerNodeInterest?.(); break;
+case 'send': informationModal('Send PXS', 'A wallet connection and verified transaction service are not configured. Sending tokens is unavailable.'); break;
+case 'receive': informationModal('Receive PXS', 'No wallet is connected, so there is no receiving address or QR code to display.'); break;
+case 'swap-info': informationModal('Swap unavailable', 'A token exchange service, price quote and connected wallet are not configured. No swap can be previewed or executed.'); break;
+case 'scan-info': informationModal('Scan', 'QR scanning is not enabled in this wallet preview.'); break;
+case 'stake-info': informationModal('Stake', 'Staking is not enabled. No yield or rewards are being offered through this wallet.'); break;
+case 'trade-info': informationModal('Trade', 'Trading services and execution are not enabled. Market references are for information only.'); break;
+case 'buy-info': informationModal('Buy', 'Buying digital assets is not enabled in this wallet.'); break;
+case 'card-info': informationModal('PXS Card', 'PXS card services are not available yet.'); break;
+case 'swap-direction': if (typeof window.notify === 'function') window.notify('Swap direction preview only — no tokens are connected.'); break;
+case 'connect':
+case 'connect-wallet': connectEvmWallet(actionEl || document.getElementById('pxsConnectWallet')); break;
+case 'mining-info': informationModal('PXS proof-of-work participation', 'The browser solves a server-issued SHA-256 challenge. This is a participation task, not consensus-network mining or transferable token issuance.'); break;
+case 'participation-start': window.PXSApp?.startParticipation(); break;
+case 'participation-complete': window.PXSApp?.completeParticipation(); break;
+case 'task-submit': window.PXSApp?.submitTask(actionEl?.dataset.taskCode, actionEl); break;
+case 'admin-badge-save': {
+const card = actionEl?.closest('[data-member-id]');
+const id = actionEl?.dataset.memberId;
+const badge = card?.querySelector('[data-member-badge]')?.value;
+const reason = card?.querySelector('[data-member-reason]')?.value?.trim() || '';
+if (!id || !['Copper','Bronze','Silver','Gold','Diamond'].includes(badge) || !window.PXSApp?.isAdmin?.()) break;
+if (reason.length < 5 || reason.length > 500) { window.notify?.('Enter a badge decision reason between 5 and 500 characters.'); card?.querySelector('[data-member-reason]')?.focus(); break; }
+actionEl.disabled = true; actionEl.textContent = 'Saving…';
+window.PXSApp.adminSetMemberBadge(id, badge, reason).then(async () => {
+if (card?.querySelector('[data-member-reason]')) card.querySelector('[data-member-reason]').value = '';
+await window.PXSApp.adminRefresh();
+window.notify?.('Member badge updated and audit record saved.');
+}).catch(error => {
+if (actionEl?.isConnected) { actionEl.disabled = false; actionEl.textContent = 'Save badge'; }
+window.notify?.('Badge update failed: ' + (error?.message || 'Administration service error'));
+});
+break;
+}
+case 'admin-task-review': {
+const id = actionEl?.dataset.submissionId;
+const status = actionEl?.dataset.reviewStatus;
+if (!id || !['approved','rejected'].includes(status) || !window.PXSApp?.isAdmin?.()) break;
+actionEl.disabled = true; actionEl.textContent = 'Saving…';
+window.PXSApp.adminReviewTaskSubmission(id, status).then(async () => {
+await window.PXSApp.adminRefresh();
+window.notify?.(status === 'approved' ? 'Task approved. Credits remain subject to policy.' : 'Task rejected and recorded.');
+}).catch(error => {
+if (actionEl?.isConnected) { actionEl.disabled = false; actionEl.textContent = status === 'approved' ? 'Approve' : 'Reject'; }
+window.notify?.('Task review failed: ' + (error?.message || 'Rewards service error'));
+});
+break;
+}
+case 'claim-daily': window.PXSApp?.claimDaily(); break;
+case 'pxs-signout': window.PXSApp?.signOut(); break;
+case 'copy-referral': window.PXSApp?.copyReferral(); break;
+case 'tasks-refresh': {
+if (actionEl) { actionEl.disabled = true; actionEl.textContent = 'Refreshing…'; }
+window.PXSApp?.refreshTasksPage?.().then(ok => {
+if (!ok) window.notify?.('Some task or account data is still unavailable. Please retry shortly.');
+}).catch(error => window.notify?.(error.message || 'Task refresh failed.')).finally(() => {
+if (actionEl?.isConnected) { actionEl.disabled = false; actionEl.textContent = 'Refresh account data'; }
+});
+break;
+}
+case 'admin-refresh': window.PXSApp?.adminRefresh().catch(error => window.notify?.(error.message)); break;
+case 'admin-job-fair-refresh': window.PXSJobFairAdmin?.refresh(); break;
+case 'admin-qualify': {
+const id = actionEl?.dataset.referralId;
+if (!id || !window.PXSApp?.isAdmin?.()) break;
+// The explicit Qualify button click is the confirmation. Avoid the native
+// confirm() dialog, which can be suppressed by embedded/mobile browsers.
+// Keep the button locked while the server records the decision.
+if (actionEl) {
+actionEl.disabled = true;
+actionEl.textContent = 'Saving…';
+}
+window.PXSApp.adminSetReferralStatus(id, 'qualified')
+.then(async result => {
+try {
+await window.PXSApp.adminRefresh();
+window.notify?.(result?.unchanged
+? 'This referral was already qualified.'
+: 'Referral qualified. No credits or tokens were issued.');
+} catch (refreshError) {
+window.notify?.('Referral decision was saved, but the panel could not refresh. Use Refresh data.');
+}
+})
+.catch(error => {
+if (actionEl?.isConnected) {
+actionEl.disabled = false;
+actionEl.textContent = 'Qualify';
+}
+window.notify?.(Qualification failed: ${error?.message || 'Rewards service error'});
+});
+break;
+}
+case 'admin-reject': {
+const id = actionEl?.dataset.referralId;
+if (!id || !window.PXSApp?.isAdmin?.()) break;
+showModal(
+'Reject referral',
+'<p>Enter a reason for rejecting this referral. The decision will be recorded in the administration audit log.</p><label class="pxs-field" for="pxsRejectReason">Reason (5–500 characters)<textarea class="pxs-input" id="pxsRejectReason" rows="4" maxlength="500" placeholder="Explain why this referral is rejected"></textarea></label><p id="pxsRejectError" class="pxs-disclaimer" role="alert" hidden></p>',
+<button class="outline-btn" type="button" data-action="close-modal">Cancel</button><button class="primary-btn" type="button" data-action="admin-reject-submit" data-referral-id="${escapeHtml(id)}">Reject referral</button>
+);
+break;
+}
+case 'admin-reject-submit': {
+const id = actionEl?.dataset.referralId;
+const reason = document.getElementById('pxsRejectReason')?.value?.trim() || '';
+if (!id || !window.PXSApp?.isAdmin?.()) break;
+if (reason.length < 5 || reason.length > 500) {
+const error = document.getElementById('pxsRejectError');
+if (error) {
+error.textContent = 'Enter a reason between 5 and 500 characters.';
+error.hidden = false;
+}
+document.getElementById('pxsRejectReason')?.focus();
+break;
+}
+actionEl.disabled = true;
+actionEl.textContent = 'Saving…';
+window.PXSApp.adminSetReferralStatus(id, 'rejected', reason)
+.then(async result => {
+closeModal();
+try {
+await window.PXSApp.adminRefresh();
+window.notify?.(result?.unchanged
+? 'This referral was already rejected.'
+: 'Referral rejected and recorded. No credits or tokens were issued.');
+} catch (_) {
+window.notify?.('Referral rejection was saved, but the panel could not refresh. Use Refresh data.');
+}
+})
+.catch(error => {
+if (actionEl?.isConnected) {
+actionEl.disabled = false;
+actionEl.textContent = 'Reject referral';
+}
+window.notify?.(Rejection failed: ${error?.message || 'Rewards service error'});
+});
+break;
+}
+case 'notifications': renderPage('settings'); break;
+case 'profile': if (window.PXSApp?.showProfile) window.PXSApp.showProfile(showModal); else showModal('PXS account', '<p>Checking account connection…</p>', '<a class="primary-btn pxs-modal-link" href="login.html">Sign in</a>'); break;
+case 'close-modal': closeModal(); break;
+}
+}
+
+document.addEventListener('click', event => {
+const walletTab=event.target.closest('[data-wallet-tab]');
+if(walletTab){event.preventDefault();event.stopImmediatePropagation();setWalletTab(walletTab.dataset.walletTab);return;}
+const nav = event.target.closest('[data-page], [data-go]');
+if (nav) {
+event.preventDefault();
+event.stopImmediatePropagation();
+renderPage(nav.dataset.page || nav.dataset.go);
+return;
+}
+const actionEl = event.target.closest('[data-action]');
+if (actionEl) {
+event.preventDefault();
+event.stopImmediatePropagation();
+handleAction(actionEl.dataset.action, actionEl);
+return;
+}
+if (event.target.closest('#connectBtn')) {
+event.preventDefault(); event.stopImmediatePropagation(); handleAction('connect'); return;
+}
+if (event.target.closest('.icon-btn')) {
+event.preventDefault(); event.stopImmediatePropagation(); handleAction('notifications'); return;
+}
+if (event.target.closest('.profile-btn')) {
+event.preventDefault(); event.stopImmediatePropagation(); handleAction('profile'); return;
+}
+if (event.target.id === 'pxsModalBackdrop') closeModal();
+const toggle = event.target.closest('[data-toggle]');
+if (toggle) {
+const isOn = toggle.getAttribute('aria-pressed') !== 'true';
+toggle.setAttribute('aria-pressed', String(isOn));
+toggle.classList.toggle('is-on', isOn);
+if (toggle.dataset.toggle === 'compact') document.body.classList.toggle('pxs-compact-mode', isOn);
+if (toggle.dataset.toggle === 'motion') document.body.classList.toggle('pxs-reduced-motion', isOn);
+if (typeof window.notify === 'function') window.notify(${toggle.dataset.toggle} preference ${isOn ? 'enabled' : 'disabled'} locally.);
+}
+}, true);
+
+document.addEventListener('input', event => {
+if (event.target.id !== 'pxsAdminMemberSearch') return;
+const query = event.target.value.trim().toLowerCase();
+document.querySelectorAll('#pxsAdminMembers [data-member-id]').forEach(card => {
+card.hidden = query && !card.textContent.toLowerCase().includes(query);
+});
+});
+
+document.addEventListener('change', event => {
+if (event.target.id === 'pxsAdminReferralFilter') {
+if (window.PXSApp?.isAdmin?.()) {
+window.PXSApp.adminSetFilter?.(event.target.value);
+window.PXSApp.adminRefresh?.().catch(error => window.notify?.(error.message));
+}
+}
+});
+
+document.addEventListener('keydown', event => {
+if (event.key === 'Escape') closeModal();
+});
+
+// The original app.js keeps its overview as the default. These additions do not
+// replace or redraw it; they only enable separate destinations when selected.
+syncNavigation('overview');
+const requestedPage = new URLSearchParams(location.search).get('page');
+if (requestedPage && pageInfo[requestedPage]) renderPage(requestedPage);
+})();
+
+<!doctype html>  <html lang="en">  
+<head>  
+  <meta charset="utf-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">  
+  <meta name="theme-color" content="#061426">  
+  <meta name="description" content="PXS Innovation member dashboard for verified participation and Community Points. PXS token transfers are not enabled.">  
+  <title>PXS Innovation Token | Pax Silica</title>  
+  <link rel="preconnect" href="https://fonts.googleapis.com">  
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">  
+  <link rel="stylesheet" href="css/pxs-design-system.css">  
+  <link rel="stylesheet" href="css/app.css">  
+  <link rel="stylesheet" href="css/pxs-addons.css?v=participation-art-20261231-3">  
+  <link rel="stylesheet" href="css/pxs-wallet.css">    <link rel="manifest" href="/manifest.webmanifest">  
+  <link rel="icon" href="/assets/icons/pxs-app-icon.svg" type="image/svg+xml">  
+  <link rel="apple-touch-icon" href="/assets/icons/png/pxs-icon-180.png">  
+  <meta name="apple-mobile-web-app-capable" content="yes">  
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">  
+  <meta name="mobile-web-app-capable" content="yes">  
+  <link rel="stylesheet" href="/css/pwa.css">  
+  <link rel="stylesheet" href="/css/pxs-responsive-fix.css">  
+  <link rel="stylesheet" href="/css/pxs-productivity.css">  
+  <link rel="stylesheet" href="/css/pxs-premium.css">  
+  <link rel="stylesheet" href="/css/pxs-overview-reference.css?v=art-card-safe-zone-20261231-5">  
+<meta name="pxs-assistant" content="cloudflare-workers-ai"><script src="/js/pxs-ai-assistant.js" defer></script>  
+</head>  
+<body>  
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>  
+<div class="app-shell">  
+  <header class="topbar">  
+    <button class="mobile-sidebar-toggle" id="pxsMobileSidebarToggle" type="button" aria-controls="pxsSidebar" aria-expanded="false" aria-label="Open navigation menu"><span aria-hidden="true">☰</span><span>Menu</span></button>  
+    <a class="brand" href="#" aria-label="PXS home">  
+      <img src="assets/logos/pxs-cube.webp" alt="PXS cube">  
+      <span><b>PXS <em>INNOVATION</em></b><small> P A X&nbsp; S I L I C A</small></span>  
+    </a>  
+    <nav class="desktop-links" aria-label="Main navigation">  
+      <button class="top-link active" data-page="overview">Overview</button>  
+      <button class="top-link" data-page="mining">Proof of work</button>  
+      <button class="top-link" data-page="tasks">Tasks &amp; Earn</button>  
+      <button class="top-link" data-page="nodes">Nodes</button>  
+      <button class="top-link" data-page="rewards">Rewards</button>  
+      <button class="top-link" data-page="wallet">PXS Wallet</button>  
+      <button class="top-link" data-page="market">Ecosystem</button>  
+      <a class="top-link" href="ecosystem.html">Explore PXS</a>  
+      <a class="top-link" href="community.html">Community</a>  
+      <a class="top-link" href="community-programs.html">Programs &amp; Policy</a>  
+      <a class="top-link" href="job-fair.html">Job Fair</a>  
+<span class="top-link" aria-disabled="true">Private X Storage <small>(Soon)</small></span>  
+    </nav>  
+    <div class="top-actions">  
+      <span class="network-chip"><i></i> PRE-LAUNCH</span>  
+      <button class="icon-btn" aria-label="Notification settings" title="Notification settings"><img src="assets/icons/bell.svg" alt=""></button>  
+      <a class="profile-btn" href="member-profile.html" aria-label="Open member profile">P</a>  
+    </div>  
+  </header>  <button class="sidebar-backdrop" id="pxsSidebarBackdrop" type="button" aria-label="Close navigation menu" hidden></button>
+
+  <div class="workspace">  
+    <aside class="sidebar" id="pxsSidebar" aria-label="PXS workspace sidebar">  
+      <div class="sidebar-brandline">  
+        <span class="sidebar-brand-mark"><img src="assets/logos/pxs-cube.webp" alt=""></span>  
+        <span class="sidebar-brand-copy"><b>PXS WORKSPACE</b><small>INNOVATION CONSOLE</small></span>  
+        <button class="sidebar-collapse" id="pxsSidebarToggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"><span aria-hidden="true">‹</span></button>  
+      </div>  
+      <button class="sidebar-back" id="pxsSidebarBack" type="button"><span aria-hidden="true">←</span> Back</button>  
+      <label class="sidebar-search-wrap" for="pxsSidebarSearch">  
+        <img src="assets/icons/analytics.svg" alt="">  
+        <input id="pxsSidebarSearch" type="search" placeholder="Find a destination…" autocomplete="off">  
+        <kbd>/</kbd>  
+      </label>  
+      <div class="sidebar-scroll">  
+        <span class="side-link" aria-disabled="true"><img src="assets/icons/shield.svg" alt=""><span>Private X Storage <small>(Soon)</small></span></span>  
+        <div class="sidebar-group">  
+          <div class="side-caption">YOUR WORKSPACE</div>  
+          <button class="side-link selected" data-page="overview"><img src="assets/icons/home.svg" alt=""><span>Overview</span><i class="nav-active-dot"></i></button>  
+          <button class="side-link" data-page="mining"><img src="assets/icons/pickaxe.svg" alt=""><span>Proof-of-work participation</span></button>  
+          <button class="side-link" data-page="tasks"><img src="assets/icons/gift.svg" alt=""><span>Tasks &amp; Earn</span></button>  
+          <button class="side-link" data-page="nodes"><img src="assets/icons/nodes.svg" alt=""><span>Nodes</span></button>  
+          <button class="side-link" data-page="rewards"><img src="assets/icons/gift.svg" alt=""><span>Rewards</span></button>  
+          <button class="side-link" data-page="affiliate"><img src="assets/icons/receive.svg" alt=""><span>Invite &amp; earn</span></button>  
+          <button class="side-link" data-page="wallet"><img src="assets/icons/wallet.svg" alt=""><span>PXS Innovation Wallet</span></button>  <button class="side-link" data-page="market"><img src="assets/icons/market.svg" alt=""><span>Ecosystem</span></button>  
+      <button class="side-link" data-page="analytics"><img src="assets/icons/analytics.svg" alt=""><span>Analytics</span></button>  
+      <button class="side-link pxs-admin-nav" data-page="admin" hidden><img src="assets/icons/shield.svg" alt=""><span>Owner admin</span></button>  
+    </div>  
+    <div class="sidebar-group">  
+      <div class="side-caption">DISCOVER &amp; LEARN</div>  
+      <a class="side-link" href="/ecosystem.html"><img src="assets/icons/market.svg" alt=""><span>Explore PXS</span></a>  
+      <a class="side-link" href="/knowledge.html"><img src="assets/icons/analytics.svg" alt=""><span>Knowledge Center</span></a>  
+      <a class="side-link" href="/academy.html"><img src="assets/icons/nodes.svg" alt=""><span>Learning Academy</span></a>  
+      <a class="side-link" href="/whitepaper.html"><img src="assets/icons/market.svg" alt=""><span>Whitepaper</span></a>  
+      <a class="side-link" href="community.html"><img src="assets/icons/nodes.svg" alt=""><span>Community Hub</span></a>  
+      <a class="side-link" href="/community-programs.html"><img src="assets/icons/shield.svg" alt=""><span>Community Programs</span></a>  
+      <a class="side-link" data-page="job-fair" href="/job-fair.html"><img src="assets/icons/worker-hat.svg" alt=""><span>Member Job Fair</span></a>
+
+<span class="side-link" aria-disabled="true"><img src="assets/icons/shield.svg" alt=""><span>Private X Storage <small>(Soon)</small></span></span>
+</div>
+<div class="sidebar-group sidebar-preferences">
+<div class="side-caption">PREFERENCES</div>
+<button class="side-link" data-page="settings"><img src="assets/icons/bell.svg" alt=""><span>Notifications & reminders</span></button>
+<button class="side-link" data-page="settings"><img src="assets/icons/settings.svg" alt=""><span>Settings</span></button>
+<a class="side-link" href="/member-profile.html"><img src="assets/icons/home.svg" alt=""><span>Member profile</span></a>
+</div>
+<p class="sidebar-empty" id="pxsSidebarEmpty" hidden>No matching destinations.</p>
+</div>
+<div class="sidebar-foot">
+<div class="secure-mark"><img src="assets/icons/shield.svg" alt=""><span>Secure member space<br><b>Supabase account</b></span><span class="secure-check" aria-hidden="true">✓</span></div>
+<small>© 2026 PXS Innovation</small>
+</div>
+</aside>
+
+<main class="main-content">  
+  <section class="page-heading">  
+    <div>  
+      <div class="eyebrow"><span class="eyebrow-line"></span> PAX SILICA ECOSYSTEM</div>  
+      <h1 id="page-title">Your innovation hub.</h1>  
+      <p id="page-subtitle">A unified view of your PXS participation and account activity.</p>  
+    </div>  
+    <button class="outline-btn" id="connectBtn"><span class="connect-dot"></span><span id="connectLabel">Connect wallet</span></button>  
+  </section>  
+
+  <section class="hero-panel">  
+    <div class="hero-copy">  
+      <div class="hero-label"><span class="pulse"></span> THE PXS NETWORK <span class="hero-label-muted">/ PRE-LAUNCH</span></div>  
+      <h2>Participate. Build.<br><span>Grow together.</span></h2>  
+      <p>Explore the PXS pre-launch ecosystem. Server-timed participation is available for testing; PXS_CREDIT rewards and PXS_TOKEN distribution remain disabled pending approval.</p>  
+      <div class="hero-actions">  
+        <button class="primary-btn" data-go="mining">Explore participation <span>↗</span></button>  
+        <a class="text-btn" href="/ecosystem.html">Explore the PXS vision <span>→</span></a>  
+        <button class="text-btn" data-go="wallet">View wallet <span>→</span></button>  
+      </div>  
+    </div>  
+    <div class="hero-art">  
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>  
+      <div class="planet"></div>  
+      <img src="assets/logos/pxs-cube.webp" alt="PXS cube emblem" class="hero-cube">  
+      <div class="art-caption"><span>01 / PXS NODE</span><b>POWERING IDEAS</b></div>  
+    </div>  
+    <div class="hero-bottom"><span>DESIGNED FOR A CONNECTED FUTURE</span><span>01 — 04&nbsp;&nbsp; / &nbsp;&nbsp;PAX SILICA</span></div>  
+  </section>  
+
+  <div data-pxs-news></div>  
+
+  <section class="section-head">  
+    <div><div class="eyebrow">ACCOUNT SNAPSHOT</div><h2>Overview</h2></div>  
+    <span class="updated-label"><i></i> Loading account data</span>  
+  </section>  
+
+
+  <section class="value-strip" aria-label="Why PXS">  
+    <p><b>Help build PXS before launch.</b> Test the platform, contribute useful feedback and explore career tracks in the Pax Silica ecosystem.</p>  
+    <div class="value-actions"><a class="primary-btn" href="job-fair.html">Explore the Job Fair</a><a class="outline-btn" href="security.html">How we protect your account</a></div>  
+  </section>  
+
+  <section class="start-guide" aria-labelledby="startGuideTitle">  
+    <div class="start-guide-head"><small>NEW HERE? START IN 3 STEPS</small><h2 id="startGuideTitle">How to participate</h2><p>Help test PXS before final launch. Community Points are internal pre-launch records with no monetary value.</p></div>  
+    <div class="start-guide-steps">  
+      <button type="button" data-go="mining"><span class="sg-num">01</span><b>Participate</b><small>Complete a proof-of-work session and report anything unclear.</small></button>  
+      <button type="button" data-go="tasks"><span class="sg-num">02</span><b>Contribute</b><small>Finish community tasks and send useful feedback. Tasks are admin-reviewed.</small></button>  
+      <button type="button" data-go="affiliate"><span class="sg-num">03</span><b>Invite</b><small>Share your referral link with people who understand this is a pre-launch test.</small></button>  
+    </div>  
+  </section>  
+
+  <section class="quick-actions">  
+    <button data-go="mining"><span class="quick-icon">⌁</span><b>Proof of work</b><small>Server-timed participation</small></button>  
+    <button data-go="rewards"><span class="quick-icon">✧</span><b>Rewards</b><small>Reward history</small></button>  
+    <button data-go="wallet"><span class="quick-icon">▣</span><b>Wallet</b><small>Manage tokens</small></button>  
+    <button data-go="market"><span class="quick-icon">↗</span><b>Ecosystem</b><small>Explore PXS</small></button>  
+  </section>  
+
+  <section class="content-grid">  
+    <article class="panel activity-panel">  
+      <div class="panel-head"><div><span class="eyebrow">NETWORK OVERVIEW</span><h3>Participation activity</h3></div><span class="tag">ILLUSTRATIVE</span></div>  
+      <div class="chart-wrap">  
+        <div class="chart-y"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>  
+        <svg class="chart" viewBox="0 0 700 190" preserveAspectRatio="none" role="img" aria-label="Illustrative activity chart">  
+          <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#20bfff" stop-opacity=".25"/><stop offset="1" stop-color="#20bfff" stop-opacity="0"/></linearGradient></defs>  
+          <path d="M0 146 C45 137 52 115 100 124 S170 94 210 110 S275 75 320 92 S380 118 425 78 S495 99 540 58 S610 85 700 28 L700 190 L0 190Z" fill="url(#area)"/>  
+          <path d="M0 146 C45 137 52 115 100 124 S170 94 210 110 S275 75 320 92 S380 118 425 78 S495 99 540 58 S610 85 700 28" fill="none" stroke="#38caff" stroke-width="3"/>  
+          <g fill="#d7f7ff" stroke="#19baff" stroke-width="3"><circle cx="100" cy="124" r="4"/><circle cx="210" cy="110" r="4"/><circle cx="320" cy="92" r="4"/><circle cx="425" cy="78" r="4"/><circle cx="540" cy="58" r="4"/><circle cx="700" cy="28" r="4"/></g>  
+        </svg>  
+      </div>  
+      <div class="chart-labels"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>  
+      <div class="chart-note">Illustrative visualization — no live network telemetry connected.</div>  
+    </article>  
+    <article class="panel node-panel">  
+      <div class="panel-head"><div><span class="eyebrow">PXS INFRASTRUCTURE</span><h3>Node core</h3></div><span class="tag tag-muted">CONCEPT</span></div>  
+      <div class="node-visual"><div class="node-ring"></div><img src="assets/logos/pxs-cube.webp" alt="PXS node cube"></div>  
+      <div class="node-meta"><span>NODE IDENTIFIER</span><b>Not connected</b></div>  
+      <div class="node-meta"><span>NETWORK</span><b>Not deployed</b></div>  
+    </article>  
+  </section>  
+
+  <section class="panel transactions">  
+    <div class="panel-head"><div><span class="eyebrow">ACCOUNT HISTORY</span><h3>Recent activity</h3></div><button class="view-all" data-go="wallet">View all&nbsp; →</button></div>  
+    <div class="table-head"><span>ACTIVITY</span><span>REFERENCE</span><span>AMOUNT</span><span>STATUS</span></div>  
+    <div class="empty-state"><div class="empty-symbol">↔</div><b>No activity to display</b><span>Your account activity will appear here when available.</span></div>  
+  </section>  
+  <footer class="footer-note"><span> PXS INNOVATION TOKEN · PAX SILICA</span><span>Community Points are not tokens · Live blockchain data is not connected</span></footer>  
+</main>
+
+  </div>  
+  <nav class="mobile-nav" aria-label="Mobile navigation">  
+    <button class="mobile-link active" data-page="overview"><img src="assets/icons/home.svg" alt=""><span>Home</span></button>  
+    <button class="mobile-link" data-page="tasks"><img src="assets/icons/gift.svg" alt=""><span>Tasks</span></button>  
+    <button class="mobile-link is-featured" data-page="wallet"><img src="assets/icons/wallet.svg" alt=""><span>Wallet</span></button>  
+    <a class="mobile-link" href="community.html"><img src="assets/icons/nodes.svg" alt=""><span>Community</span></a>  
+    <a class="mobile-link" href="job-fair.html"><img src="assets/icons/worker-hat.svg" alt=""><span>Job Fair</span></a>  
+  </nav>  
+</div>  
+<div class="toast" id="toast" role="status" aria-live="polite"></div>  
+<script src="js/app.js"></script>  
+<script src="/js/pxs-sidebar.js" defer></script>  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>  
+<script src="js/pxs-config.js"></script>  
+<script src="js/pxs-auth.js"></script>  
+<script src="js/pxs-dashboard.js?v=node-pause-20261231-1"></script>  
+<script src="js/pxs-addons.js?v=art-card-20261231-1"></script>  
+<script src="js/pxs-job-fair-admin.js"></script>  
+<script src="/js/pxs-productivity.js" defer></script>  
+  <script src="/js/pwa.js"></script>  
+<script src="/js/pxs-official-news.js" defer></script>  
+</body></html>  const CACHE_NAME = "pxs-shell-v69";
+const CORE_FILES = [
+"/index.html",
+"/intro.html",
+"/dashboard.html",
+"/ecosystem.html",
+"/community-programs.html",
+"/member-profile.html",
+"/community.html",
+"/login.html",
+"/whitepaper.html",
+"/knowledge.html",
+"/academy.html",
+"/manifest.webmanifest",
+"/assets/icons/pxs-app-icon.svg",
+"/assets/icons/png/pxs-icon-180.png",
+"/assets/icons/png/pxs-icon-192.png",
+"/assets/icons/png/pxs-icon-512.png",
+"/job-fair.html",
+"/js/job-fair.js",
+"/js/job-fair-talent.js",
+"/css/talent-portal.css",
+"/robots.txt",
+"/404.html",
+"/css/pwa.css",
+"/css/pxs-premium.css",
+"/css/pxs-cinematic-intro.css",
+"/css/pxs-intro-gallery.css",
+"/css/pxs-design-system.css",
+"/css/app.css",
+"/css/member-profile.css",
+"/css/pxs-addons.css",
+"/css/pxs-wallet.css",
+"/css/pxs-responsive-fix.css",
+"/css/community-hub.css",
+"/css/auth-preview.css",
+"/js/pwa.js",
+"/js/pxs-productivity.js",
+"/css/pxs-productivity.css",
+"/js/pxs-ai-assistant.js",
+"/js/pxs-official-news.js",
+"/js/academy-progress.js",
+"/js/ecosystem-journey.js",
+"/assets/pxs-ai-bot-avatar.webp",
+"/assets/wallet/pxs-hero-coin.webp",
+"/assets/wallet/pxs-btc.webp",
+"/assets/wallet/pxs-bnb.webp",
+"/assets/wallet/pxs-sol.webp",
+"/assets/wallet/pxs-eth.webp",
+"/assets/wallet/pxs-cro.webp",
+"/assets/wallet/pxs-usdt.webp",
+"/assets/wallet/pxs-gold.webp",
+"/assets/wallet/pxs-silver-1.webp",
+"/assets/wallet/pxs-silver-2.webp",
+"/assets/wallet/pxs-silver-3.webp",
+"/assets/wallet/pxs-silver-4.webp",
+"/assets/wallet/pxs-oil-barrel.webp",
+"/assets/wallet/pxs-oil-platform.webp",
+"/js/pxs-cinematic-intro.js",
+"/js/pxs-intro-gallery.js",
+"/js/app.js",
+"/js/pxs-sidebar.js",
+"/js/pxs-config.js",
+"/js/pxs-auth.js",
+"/js/member-profile.js",
+"/js/community-hub.js",
+"/js/community-polls.js",
+"/js/community-recognitions.js",
+"/js/community-contributions.js",
+"/js/pxs-dashboard.js",
+"/js/pxs-pow-worker.js",
+"/js/pxs-addons.js",
+"/js/auth-preview.js"
+];
+
+self.addEventListener("install", event => {
+event.waitUntil(
+caches.open(CACHE_NAME)
+.then(cache => cache.addAll(CORE_FILES.map(path => new Request(path, { cache: "reload" }))))
+.catch(() => undefined)
+.then(() => self.skipWaiting())
+);
+});
+
+self.addEventListener("activate", event => {
+event.waitUntil(
+caches.keys()
+.then(keys => Promise.all(keys.filter(key => key.startsWith("pxs-shell-") && key !== CACHE_NAME).map(key => caches.delete(key))))
+.then(() => self.clients.claim())
+);
+});
+
+self.addEventListener("fetch", event => {
+const request = event.request;
+if (request.method !== "GET") return;
+
+const url = new URL(request.url);
+if (url.origin !== self.location.origin) return;
+if (//(auth|rest|functions)/v1//i.test(url.pathname)) return;
+if (url.pathname.startsWith("/_")) return;
+
+if (request.mode === "navigate") {
+event.respondWith(
+fetch(request)
+.then(response => {
+if (response.ok && response.type === "basic") {
+const copy = response.clone();
+caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+}
+return response;
+})
+.catch(async () => (await caches.match(request)) || (await caches.match("/dashboard.html")) || Response.error())
+);
+return;
+}
+
+if (/.(?:css|js|svg|webp|png|jpe?g|woff2?)$/i.test(url.pathname)) {
+event.respondWith(
+caches.match(request).then(cached => {
+const update = fetch(request).then(response => {
+if (response.ok && response.type === "basic") {
+caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
+}
+return response;
+}).catch(() => cached);
+return cached || update;
+})
+);
+}
+});
+
+claude audited fixed diles.
