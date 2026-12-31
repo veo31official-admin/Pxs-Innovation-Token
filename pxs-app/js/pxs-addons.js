@@ -117,25 +117,25 @@
           <button class="text-btn" type="button" data-action="tasks-refresh">Refresh account data</button>
         </div>
         <section class="stats-grid pxs-task-snapshot" aria-label="Participation account snapshot">
-          <article class="stat-card stat-featured ov-card ov-credits">
-            <div class="ov-head"><h3 class="ov-title">PARTICIPATION CREDITS <span class="ov-diamond" aria-hidden="true"></span></h3><span class="ov-emblem" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="ov-ring"/><circle cx="50" cy="50" r="34" class="ov-inner"/><path d="M50 30 66 50 50 70 34 50Z" class="ov-gem"/><path d="M50 22 56 44M50 78 44 56M22 50 44 44M78 50 56 56" class="ov-spoke"/></svg></span></div>
-            <div class="stat-value" id="pxsOverviewCreditBalance">0.00 <small>PXS_CREDIT</small></div><div class="stat-foot"><span class="muted">Off-chain participation credits</span></div>
-            <svg class="ov-chart" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 92 L50 62 L100 74 L140 42 L190 52 L240 20 L298 6 L298 100 L2 100Z" class="ov-area"/><path d="M2 92 L50 62 L100 74 L140 42 L190 52 L240 20 L298 6" class="ov-line"/><line x1="2" y1="52" x2="298" y2="52" class="ov-dash"/></svg><span class="ov-tag ov-tag-pool" aria-hidden="true">ACTIVE POOL</span><span class="ov-gem-small" aria-hidden="true"></span>
+          <article class="stat-card stat-featured">
+            <div class="stat-top"><span>PARTICIPATION CREDITS</span><span class="stat-icon" aria-hidden="true">◇</span></div>
+            <div class="stat-value" id="pxsOverviewCreditBalance">0.00 <small>PXS_CREDIT</small></div>
+            <div class="stat-foot"><span class="muted">Off-chain participation credits</span></div>
           </article>
-          <article class="stat-card ov-card ov-status">
-            <div class="ov-head"><h3 class="ov-title">PARTICIPATION<br>STATUS</h3><span class="ov-emblem" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 4 88 25 88 75 50 96 12 75 12 25Z" class="ov-hex"/><path d="M56 22 36 54h14l-4 24 22-32H54Z" class="ov-bolt"/></svg></span></div>
-            <div class="stat-value compact" id="pxsOverviewParticipationStatus">Not active</div><div class="stat-foot"><span class="status-warn" id="pxsOverviewParticipationNote"><i></i> Awaiting launch</span></div>
-            <svg class="ov-ring-gauge" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" class="ov-gauge-track"/><path d="M50 10 A40 40 0 1 1 12 42" class="ov-gauge-arc"/></svg>
+          <article class="stat-card">
+            <div class="stat-top"><span>PARTICIPATION STATUS</span><span class="stat-icon" aria-hidden="true">ϟ</span></div>
+            <div class="stat-value compact" id="pxsOverviewParticipationStatus">Not active</div>
+            <div class="stat-foot"><span class="status-warn" id="pxsOverviewParticipationNote"><i></i> Awaiting launch</span></div>
           </article>
-          <article class="stat-card ov-card ov-node">
-            <div class="ov-head"><h3 class="ov-title">ACCOUNT NODE</h3><span class="ov-emblem ov-chip" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="26" y="26" width="48" height="48" rx="6" class="ov-chip-body"/><rect x="38" y="38" width="24" height="24" rx="3" class="ov-chip-core"/><path d="M36 12v14M50 12v14M64 12v14M36 74v14M50 74v14M64 74v14M12 36h14M12 50h14M12 64h14M74 36h14M74 50h14M74 64h14" class="ov-pins"/></svg></span></div>
-            <div class="stat-value" id="pxsNodeCount">00 <small>/ 01</small><span class="ov-mini-pill" aria-hidden="true"><i></i></span></div><div class="stat-foot"><span class="muted" id="pxsNodeActivity">Account session</span></div>
-            <div class="ov-nodebox"><span class="ov-nodebox-line" id="pxsOverviewNodesLine">0 / 1 NODES</span><span class="status-node" id="pxsOverviewNodeStatus">OFFLINE</span><span class="ov-track"><i></i></span></div>
+          <article class="stat-card">
+            <div class="stat-top"><span>ACCOUNT NODE</span><span class="stat-icon" aria-hidden="true">▦</span></div>
+            <div class="stat-value" id="pxsNodeCount">00 <small>/ 01</small></div>
+            <div class="stat-foot"><span class="muted" id="pxsNodeActivity">Account session</span><span class="status-node" id="pxsOverviewNodeStatus">OFFLINE</span></div>
           </article>
-          <article class="stat-card ov-card ov-daily">
-            <div class="ov-head"><h3 class="ov-title">DAILY CREDIT</h3><span class="ov-emblem" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="ov-coin"/><path d="M50 22 56 44 78 50 56 56 50 78 44 56 22 50 44 44Z" class="ov-star"/></svg></span></div>
-            <div class="stat-value compact" id="pxsOverviewDailyCredit">Disabled</div><div class="stat-foot"><span class="muted" id="pxsOverviewDailyCreditNote">Reward policy is disabled</span></div>
-            <span class="ov-claim" id="pxsOverviewClaimPill"><span class="ov-lock" aria-hidden="true"></span>CLAIM REWARD [DISABLED]</span><span class="ov-spark ov-spark-1" aria-hidden="true"></span><span class="ov-spark ov-spark-2" aria-hidden="true"></span><span class="ov-spark ov-spark-3" aria-hidden="true"></span>
+          <article class="stat-card">
+            <div class="stat-top"><span>DAILY CREDIT</span><span class="stat-icon" aria-hidden="true">✧</span></div>
+            <div class="stat-value compact" id="pxsOverviewDailyCredit">Disabled</div>
+            <div class="stat-foot"><span class="muted" id="pxsOverviewDailyCreditNote">Reward policy is disabled</span></div>
           </article>
         </section>
         <article class="panel pxs-node-work" id="pxsNodeWorkPanel">
