@@ -148,4 +148,12 @@ if (!addonsSource.includes("/assets/video/new-node-fixed.mp4")) {
 if (addonsSource.includes("/assets/video/new-node.mp4")) {
   throw new Error("POW node view still references the retired new-node.mp4 asset.");
 }
-console.log("Production homepage metadata and POW video source checks passed");
+const robotsSource = await readFile(new URL("robots.txt", root), "utf8");
+const sitemapSource = await readFile(new URL("sitemap.xml", root), "utf8");
+if (!robotsSource.includes("Sitemap: https://pxs-innovation-token.pages.dev/sitemap.xml")) {
+  throw new Error("robots.txt sitemap URL is not using the canonical production host.");
+}
+if (!sitemapSource.includes("https://pxs-innovation-token.pages.dev/") || sitemapSource.includes("pxs-innovation-frontend-git.pages.dev")) {
+  throw new Error("sitemap.xml is not using only the canonical production host.");
+}
+console.log("Production host, sitemap, robots, and POW video source checks passed");
