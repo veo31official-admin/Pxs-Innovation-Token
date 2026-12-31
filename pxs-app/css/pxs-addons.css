@@ -540,3 +540,46 @@ a:focus-visible {
 .pxs-cube-stage{position:relative;overflow:hidden}
 .pxs-cube-stage .pxs-node-video{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;margin:0!important;transform:none!important;animation:none!important}
 @media(max-width:620px){.pxs-cube-stage .pxs-node-video{width:100%!important;height:100%!important}}
+
+/* Owner-supplied dashboard card artwork — keep text readable over each image. */
+.pxs-task-snapshot > .stat-card,
+.pxs-addon-stack > .stats-grid > .stat-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #0a1b30;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-color: rgba(73, 184, 239, .24);
+}
+.pxs-task-snapshot > .stat-card::before,
+.pxs-addon-stack > .stats-grid > .stat-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, rgba(4, 15, 29, .94) 0%, rgba(4, 15, 29, .78) 58%, rgba(4, 15, 29, .56) 100%);
+  pointer-events: none;
+}
+.pxs-task-snapshot > .stat-card:nth-child(1),
+.pxs-addon-stack > .stats-grid > .stat-card:nth-child(1) {
+  background-image: url("../assets/Credits.jpg");
+}
+.pxs-task-snapshot > .stat-card:nth-child(2),
+.pxs-addon-stack > .stats-grid > .stat-card:nth-child(2) {
+  background-image: url("../assets/Status.jpg");
+}
+.pxs-task-snapshot > .stat-card:nth-child(3),
+.pxs-addon-stack > .stats-grid > .stat-card:nth-child(3) {
+  background-image: url("../assets/node.jpg");
+}
+.pxs-task-snapshot > .stat-card:nth-child(4),
+.pxs-addon-stack > .stats-grid > .stat-card:nth-child(4) {
+  background-image: url("../assets/daily.jpg");
+}
+.pxs-task-snapshot > .stat-card > *,
+.pxs-addon-stack > .stats-grid > .stat-card > * {
+  position: relative;
+  z-index: 1;
+}
