@@ -77,6 +77,9 @@
         powHashrate = 0;
       }
       activeSessionId = nextSessionId;
+      const nodeStage = document.getElementById('pxsCubeStage');
+      const nodeVideo = nodeStage?.querySelector('.pxs-node-video');
+      if (nodeStage) nodeStage.classList.toggle('is-video-playing', Boolean(activeSessionId && nodeVideo && !nodeVideo.paused));
       sessionStartedAt = active?.started_at ? Date.parse(active.started_at) : null;
       powChallenge = nextChallenge;
       if (active?.pow_required && powChallenge) startPowWorker(powChallenge, active.pow_difficulty_bits || 16);
@@ -504,10 +507,13 @@
     if (button?.disabled) return;
     // Start the uploaded 14-second PXS node clip directly from the user's tap.
     const nodeVideo = document.querySelector('#pxsCubeStage .pxs-node-video');
+    document.getElementById('pxsCubeStage')?.classList.remove('is-proof-found', 'is-verified');
+    document.getElementById('pxsCubeStage')?.classList.add('is-running');
     if (nodeVideo) {
       nodeVideo.muted = true;
       nodeVideo.playsInline = true;
       nodeVideo.loop = true;
+      nodeVideo.currentTime = 0;
       const playback = nodeVideo.play();
       if (playback && typeof playback.catch === 'function') {
         playback.catch(() => {
@@ -517,8 +523,6 @@
       }
     }
     if (button) { button.disabled = true; button.textContent = 'Connecting to PXS…'; }
-    document.getElementById('pxsCubeStage')?.classList.remove('is-proof-found', 'is-verified');
-    document.getElementById('pxsCubeStage')?.classList.add('is-running');
     setText('pxsNodeState', 'CONNECTING');
     setText('pxsNodeActivityText', 'Connecting to the PXS rewards service…');
     setText('pxsNodeProofState', 'CONNECTING');
@@ -527,7 +531,8 @@
     setText('pxsMiningHint', 'Checking your signed-in account and requesting a secure session.');
     try {
       if (!await requireUser()) {
-        document.getElementById('pxsCubeStage')?.classList.remove('is-running');
+        document.getElementById('pxsCubeStage')?.classList.remove('is-running', 'is-video-playing');
+        nodeVideo?.pause();
         setText('pxsNodeState', 'SIGN-IN REQUIRED');
         setText('pxsNodeActivityText', 'Sign in before starting a node session.');
         setText('pxsNodeProofState', 'WAITING');
@@ -562,7 +567,8 @@
       toast('Proof-of-work session started.');
     } catch (e) {
       if (button?.isConnected) { button.disabled = false; button.dataset.action = 'participation-start'; button.textContent = 'Retry participation'; }
-      document.getElementById('pxsCubeStage')?.classList.remove('is-running', 'is-proof-found');
+      document.getElementById('pxsCubeStage')?.classList.remove('is-running', 'is-proof-found', 'is-video-playing');
+      nodeVideo?.pause();
       setText('pxsNodeState', 'NODE STANDBY');
       setText('pxsNodeActivityText', 'Node is idle. Start again when ready.');
       setText('pxsNodeProofState', 'WAITING');
@@ -593,8 +599,9 @@
       activeSessionId = null; sessionStartedAt = null;
       if (miningUiTimer) { clearInterval(miningUiTimer); miningUiTimer = null; }
       powChallenge = null; powNonce = null; powHash = null;
-      document.getElementById('pxsCubeStage')?.classList.remove('is-running', 'is-proof-found');
+      document.getElementById('pxsCubeStage')?.classList.remove('is-running', 'is-proof-found', 'is-video-playing');
       document.getElementById('pxsCubeStage')?.classList.add('is-verified');
+      document.querySelector('#pxsCubeStage .pxs-node-video')?.pause();
       setText('pxsNodeState', 'SERVER VERIFIED');
       setText('pxsNodeProofState', 'VERIFIED');
       setText('pxsNodeActivityText', 'Server verified the proof for this completed session.');
@@ -650,7 +657,8 @@
       if (powWorker) { powWorker.terminate(); powWorker = null; }
       if (miningUiTimer) { clearInterval(miningUiTimer); miningUiTimer = null; }
       activeSessionId = null; sessionStartedAt = null; powChallenge = null; powNonce = null; powHash = null; powHashrate = 0;
-      document.getElementById('pxsCubeStage')?.classList.remove('is-running', 'is-proof-found', 'is-verified');
+      document.getElementById('pxsCubeStage')?.classList.remove('is-running', 'is-proof-found', 'is-verified', 'is-video-playing');
+      document.querySelector('#pxsCubeStage .pxs-node-video')?.pause();
       setText('pxsNodeState', 'NODE STANDBY');
       setText('pxsNodeProofState', 'CANCELLED');
       setText('pxsNodeActivityText', 'Node session cancelled. No reward was issued.');
