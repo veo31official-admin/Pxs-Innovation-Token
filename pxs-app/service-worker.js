@@ -1,4 +1,4 @@
-const CACHE_NAME = "pxs-shell-v64";
+const CACHE_NAME = "pxs-shell-v65";
 const CORE_FILES = [
   "/index.html",
   "/intro.html",
