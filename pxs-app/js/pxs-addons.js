@@ -52,9 +52,19 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && !video.ended && video.paused) play();
     });
-    // Explicit load is important for videos inserted after the page has loaded.
+    const stage = video.closest('.pxs-cube-stage');
+    video.addEventListener('playing', () => {
+      stage?.classList.add('is-video-playing');
+      video.dataset.pxsPlayback = 'playing';
+    });
+    video.addEventListener('pause', () => {
+      stage?.classList.remove('is-video-playing');
+      if (video.dataset.pxsPlayback !== 'error') video.dataset.pxsPlayback = 'paused';
+    });
+    // Keep the uploaded pause artwork visible until the user starts a node task.
+    // Explicit load prepares metadata without triggering autoplay.
+    video.pause();
     video.load();
-    play();
   };
   main.querySelectorAll('.pxs-node-video').forEach(startPowVideo);
   new MutationObserver(records => {
@@ -140,7 +150,7 @@
                 <g class="pxs-network-lines" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M26 132 76 55 135 34 194 52 278 38 294 111 270 198 204 226 126 217 51 194 26 132 135 34 160 129 204 226 76 55 126 217 278 38 160 129 294 111 51 194 194 52 270 198 76 55 294 111 26 132 204 226"/><path d="M76 55 194 52 270 198 126 217 26 132 278 38 204 226 51 194 160 129 294 111"/></g>
                 <g class="pxs-network-dots" fill="currentColor"><circle cx="26" cy="132" r="3"/><circle cx="76" cy="55" r="3"/><circle cx="135" cy="34" r="3"/><circle cx="194" cy="52" r="3"/><circle cx="278" cy="38" r="3"/><circle cx="294" cy="111" r="3"/><circle cx="270" cy="198" r="3"/><circle cx="204" cy="226" r="3"/><circle cx="126" cy="217" r="3"/><circle cx="51" cy="194" r="3"/><circle cx="160" cy="129" r="4"/></g>
               </svg>
-              <video class="pxs-node-video" src="/assets/video/new-node-fixed.mp4?v=pow-fixed-20261231-1" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-label="Animated PXS SHA-256 proof-of-work node"></video><span class="pxs-cube-caption">PXS NODE · SHA-256</span>
+              <img class="pxs-node-pause" src="/assets/new-node-pause.jpg?v=node-pause-20261231-1" alt="PXS node paused" loading="eager"><video class="pxs-node-video" src="/assets/video/new-node-fixed.mp4?v=pow-fixed-20261231-1" muted loop playsinline webkit-playsinline preload="metadata" aria-label="Animated PXS SHA-256 proof-of-work node"></video><span class="pxs-cube-caption">PXS NODE · SHA-256</span>
             </div>
             <div class="pxs-node-readouts">
               <div class="pxs-node-readout"><span>HASH POWER</span><b id="pxsNodeHashrate">0 H/s</b><small>Local browser telemetry</small></div>
