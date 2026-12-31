@@ -88,3 +88,21 @@ Project ref: `marhvonpjcovnfhhvisk`
 2. Some live ledger names/versions do not have an identically named SQL file in this repository snapshot. Do not assume this ZIP contains every historical SQL statement that was applied.
 3. Do not blindly re-run these migrations against either live project. Both projects already have migration history; use a backup and compare the schema first.
 4. This package intentionally excludes Supabase service-role keys, database passwords, Cloudflare secrets, and other deployment credentials.
+
+## Verified production changes — 2026-12-31
+
+Project A — Pxs-Users (`erwampzcvcsmftfqjwyi`):
+
+| Version | Applied migration name | Result |
+|---|---|---|
+| 20261231073210 | optimize_node_interest_rls_auth_uid | Applied and verified; owner-only INSERT/SELECT policies now use statement-stable `(SELECT auth.uid())`. |
+| 20261231073244 | index_job_application_review_audit_actor | Applied and verified; added the `actor_id` foreign-key index. |
+
+The SQL source files for both changes are committed under `supabase/migrations/`.
+The post-change advisor scan no longer reports the two `node_interest_registrations`
+RLS initialization-plan warnings. The remaining security warnings are the disabled
+leaked-password check and the intentionally authenticated job-application SECURITY
+DEFINER RPC; the latter was reviewed and retained because it enforces member identity,
+private upload ownership, attachment validation, and rate limits before inserting.
+Audit tables with RLS enabled and no policies remain inaccessible to anon/authenticated
+direct SELECT, which was verified; this is intentional deny-by-default behavior.
