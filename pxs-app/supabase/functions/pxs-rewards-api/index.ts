@@ -10,7 +10,6 @@ if (!REWARDS_URL || !SERVICE_KEY) throw new Error("Rewards service environment i
 
 const DEFAULT_ORIGINS = [
   "https://pxs-innovation-token.pages.dev",
-  "https://pxs-innovation-token.pages.dev",
   "https://integration-a-b-hardening-cl.pxs-innovation-token.pages.dev"
 ];
 const ALLOWED_ORIGINS = (Deno.env.get("PXS_ALLOWED_ORIGINS") || DEFAULT_ORIGINS.join(","))
@@ -29,7 +28,6 @@ function isAllowedOrigin(origin: string | null): boolean {
     const parsed = new URL(origin);
     return parsed.protocol === "https:" &&
       (parsed.hostname === "pxs-innovation-token.pages.dev" ||
-       parsed.hostname === "pxs-innovation-token.pages.dev" ||
        /^[a-z0-9-]+\.pxs-innovation-token\.pages\.dev$/.test(parsed.hostname) ||
        /^[a-z0-9-]+\.pxs-innovation-token\.pages\.dev$/.test(parsed.hostname));
   } catch {
