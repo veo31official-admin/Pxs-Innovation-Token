@@ -503,12 +503,21 @@
     const button = document.getElementById('pxsMiningToggle');
     if (button?.disabled) return;
     if (button) { button.disabled = true; button.textContent = 'Connecting to PXS…'; }
+    document.getElementById('pxsCubeStage')?.classList.remove('is-proof-found', 'is-verified');
+    document.getElementById('pxsCubeStage')?.classList.add('is-running');
+    setText('pxsNodeState', 'CONNECTING');
+    setText('pxsNodeActivityText', 'Connecting to the PXS rewards service…');
+    setText('pxsNodeProofState', 'CONNECTING');
     setText('pxsMiningStatus', 'Contacting rewards service…');
     setText('pxsProofStatus', 'Requesting a server challenge…');
     setText('pxsMiningHint', 'Checking your signed-in account and requesting a secure session.');
     try {
       if (!await requireUser()) {
-        if (button?.isConnected) { button.disabled = false; button.textContent = 'Start participation'; }
+        document.getElementById('pxsCubeStage')?.classList.remove('is-running');
+        setText('pxsNodeState', 'SIGN-IN REQUIRED');
+        setText('pxsNodeActivityText', 'Sign in before starting a node session.');
+        setText('pxsNodeProofState', 'WAITING');
+        if (button?.isConnected) { button.disabled = false; button.textContent = 'Start Node Task'; }
         return;
       }
       const response = await rewardsApi('start');
