@@ -145,7 +145,7 @@ const addonsSource = await readFile(new URL("js/pxs-addons.js", root), "utf8");
 if (!addonsSource.includes("/assets/video/new-node-fixed.mp4")) {
   throw new Error("POW node view is not referencing the supplied new-node-fixed.mp4 asset.");
 }
-if (addonsSource.includes("/assets/video/new-node-fixed.mp4")) {
+if (addonsSource.includes("/assets/video/new-node.mp4")) {
   throw new Error("POW node view still references the retired new-node.mp4 asset.");
 }
 const robotsSource = await readFile(new URL("robots.txt", root), "utf8");
