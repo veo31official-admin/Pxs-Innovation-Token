@@ -73,7 +73,7 @@ export default {
    const partial=assets.length!==commodityAssets.length||cryptoResult.length!==cryptoAssets.length;
    return new Response(JSON.stringify({cryptoAssets:cryptoResult,assets,source:"Crypto.com/Gate.io public spot tickers + Yahoo Finance public chart",sourceType:"Public exchange spot tickers; commodity quotes unofficial and may be delayed",updatedAt:new Date().toISOString(),partial}),{headers:{...headers,"Cache-Control":"public, max-age=20"}});
   }
-  const allowed=/^https:\/\/[a-z0-9-]+\.pxs-innovation-frontend-git\.pages\.dev$/.test(origin)||origin==="https://pxs-innovation-frontend-git.pages.dev";
+  const allowed=/^https:\/\/[a-z0-9-]+\.pxs-innovation-token\.pages\.dev$/.test(origin)||origin==="https://pxs-innovation-token.pages.dev";
   if(allowed)headers["Access-Control-Allow-Origin"]=origin;
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{...headers,"Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Access-Control-Max-Age":"86400"}});
   if(!allowed)return new Response(JSON.stringify({error:"Origin not allowed"}),{status:403,headers});
