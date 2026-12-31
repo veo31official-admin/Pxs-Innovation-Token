@@ -86,19 +86,19 @@
 .pxs-addon-stack > .stats-grid > .stat-card::before { display:none !important; }
 .pxs-addon-stack .pxs-task-snapshot > .stat-card:nth-child(1),
 .pxs-addon-stack > .stats-grid > .stat-card:nth-child(1) {
-  background-image: linear-gradient(105deg,rgba(4,15,29,.78),rgba(4,15,29,.34)),url("../assets/Credits.jpg") !important;
+  background-image: linear-gradient(105deg,rgba(4,15,29,.78),rgba(4,15,29,.34)),url("../assets/Credits.png") !important;
 }
 .pxs-addon-stack .pxs-task-snapshot > .stat-card:nth-child(2),
 .pxs-addon-stack > .stats-grid > .stat-card:nth-child(2) {
-  background-image: linear-gradient(105deg,rgba(4,15,29,.78),rgba(4,15,29,.34)),url("../assets/Status.jpg") !important;
+  background-image: linear-gradient(105deg,rgba(4,15,29,.78),rgba(4,15,29,.34)),url("../assets/Status.png") !important;
 }
 .pxs-addon-stack .pxs-task-snapshot > .stat-card:nth-child(3),
 .pxs-addon-stack > .stats-grid > .stat-card:nth-child(3) {
-  background-image: linear-gradient(105deg,rgba(4,15,29,.78),rgba(4,15,29,.34)),url("../assets/node.jpg") !important;
+  background-image: linear-gradient(105deg,rgba(4,15,29,.78),rgba(4,15,29,.34)),url("../assets/Node.png") !important;
 }
 .pxs-addon-stack .pxs-task-snapshot > .stat-card:nth-child(4),
 .pxs-addon-stack > .stats-grid > .stat-card:nth-child(4) {
-  background-image: linear-gradient(105deg,rgba(4,15,29,.78),rgba(4,15,29,.34)),url("../assets/daily.jpg") !important;
+  background-image: linear-gradient(105deg,rgba(4,15,29,.78),rgba(4,15,29,.34)),url("../assets/Daily.png") !important;
 }
 
 /* Idle node artwork is the uploaded still; the MP4 fades in only after playback starts. */
@@ -135,16 +135,16 @@
 }
 .stats-grid.pxs-task-snapshot > .stat-card::before { display: none !important; }
 .stats-grid.pxs-task-snapshot > .stat-card:nth-child(1) {
-  background-image: linear-gradient(115deg,rgba(4,15,29,.84),rgba(4,15,29,.48)),url("../assets/Credits.jpg") !important;
+  background-image: linear-gradient(115deg,rgba(4,15,29,.84),rgba(4,15,29,.48)),url("../assets/Credits.png") !important;
 }
 .stats-grid.pxs-task-snapshot > .stat-card:nth-child(2) {
-  background-image: linear-gradient(115deg,rgba(4,15,29,.84),rgba(4,15,29,.48)),url("../assets/Status.jpg") !important;
+  background-image: linear-gradient(115deg,rgba(4,15,29,.84),rgba(4,15,29,.48)),url("../assets/Status.png") !important;
 }
 .stats-grid.pxs-task-snapshot > .stat-card:nth-child(3) {
-  background-image: linear-gradient(115deg,rgba(4,15,29,.84),rgba(4,15,29,.48)),url("../assets/node.jpg") !important;
+  background-image: linear-gradient(115deg,rgba(4,15,29,.84),rgba(4,15,29,.48)),url("../assets/Node.png") !important;
 }
 .stats-grid.pxs-task-snapshot > .stat-card:nth-child(4) {
-  background-image: linear-gradient(115deg,rgba(4,15,29,.84),rgba(4,15,29,.48)),url("../assets/daily.jpg") !important;
+  background-image: linear-gradient(115deg,rgba(4,15,29,.84),rgba(4,15,29,.48)),url("../assets/Daily.png") !important;
 }
 .stats-grid.pxs-task-snapshot > .stat-card .stat-top,
 .stats-grid.pxs-task-snapshot > .stat-card .stat-value,
@@ -225,16 +225,16 @@
   background:linear-gradient(90deg,rgba(3,13,27,.78),rgba(3,13,27,.24)) !important;
 }
 .stats-grid.pxs-task-snapshot > .stat-card:nth-child(1) {
-  background-image:url("../assets/Credits.jpg") !important;
+  background-image:url("../assets/Credits.png") !important;
 }
 .stats-grid.pxs-task-snapshot > .stat-card:nth-child(2) {
-  background-image:url("../assets/Status.jpg") !important;
+  background-image:url("../assets/Status.png") !important;
 }
 .stats-grid.pxs-task-snapshot > .stat-card:nth-child(3) {
-  background-image:url("../assets/node.jpg") !important;
+  background-image:url("../assets/Node.png") !important;
 }
 .stats-grid.pxs-task-snapshot > .stat-card:nth-child(4) {
-  background-image:url("../assets/daily.jpg") !important;
+  background-image:url("../assets/Daily.png") !important;
 }
 .stats-grid.pxs-task-snapshot > .stat-card .stat-icon { display:none !important; }
 .stats-grid.pxs-task-snapshot > .stat-card .stat-top {
@@ -272,3 +272,75 @@
 }
 
 /* Cloudflare Pages production build refresh: image-only overview tiles are current. */
+
+
+/* Refined text layout for the four new PNG overview artworks. */
+.stats-grid.pxs-task-snapshot > .stat-card {
+  min-width:0 !important;
+  min-height:238px !important;
+  padding:clamp(16px,2vw,26px) !important;
+  background-size:cover !important;
+  background-position:center center !important;
+}
+.stats-grid.pxs-task-snapshot > .stat-card::before {
+  background:linear-gradient(90deg,rgba(3,13,27,.88) 0%,rgba(3,13,27,.58) 58%,rgba(3,13,27,.20) 100%),
+             linear-gradient(0deg,rgba(3,13,27,.52),transparent 62%) !important;
+}
+.stats-grid.pxs-task-snapshot > .stat-card .stat-top {
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:flex-start !important;
+  min-width:0 !important;
+  font-size:clamp(10px,1vw,13px) !important;
+  line-height:1.35 !important;
+  letter-spacing:.09em !important;
+  overflow-wrap:anywhere !important;
+}
+.stats-grid.pxs-task-snapshot > .stat-card .stat-top > span:first-child {
+  max-width:100% !important;
+  white-space:normal !important;
+}
+.stats-grid.pxs-task-snapshot > .stat-card .stat-value {
+  max-width:100% !important;
+  margin:clamp(14px,2vw,22px) 0 10px !important;
+  font-size:clamp(22px,2.6vw,38px) !important;
+  line-height:1.08 !important;
+  letter-spacing:-.035em !important;
+  overflow-wrap:anywhere !important;
+  word-break:normal !important;
+}
+.stats-grid.pxs-task-snapshot > .stat-card .stat-value small {
+  display:block !important;
+  margin-top:5px !important;
+  font-size:clamp(10px,1.05vw,14px) !important;
+  line-height:1.35 !important;
+}
+.stats-grid.pxs-task-snapshot > .stat-card .stat-foot {
+  max-width:100% !important;
+  margin-top:auto !important;
+  font-size:clamp(10px,1.05vw,14px) !important;
+  line-height:1.4 !important;
+  overflow-wrap:anywhere !important;
+}
+@media(max-width:640px) {
+  .stats-grid.pxs-task-snapshot > .stat-card {
+    min-height:190px !important;
+    padding:15px 13px !important;
+  }
+  .stats-grid.pxs-task-snapshot > .stat-card .stat-value {
+    margin:14px 0 8px !important;
+    font-size:clamp(20px,5.7vw,29px) !important;
+  }
+  .stats-grid.pxs-task-snapshot > .stat-card .stat-foot {
+    font-size:10px !important;
+  }
+}
+@media(max-width:390px) {
+  .stats-grid.pxs-task-snapshot > .stat-card {
+    min-height:174px !important;
+    padding:12px 10px !important;
+  }
+  .stats-grid.pxs-task-snapshot > .stat-card .stat-value {
+    font-size:20px !important;
+  }
+}
