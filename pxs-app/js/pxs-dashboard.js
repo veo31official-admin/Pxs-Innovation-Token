@@ -409,6 +409,7 @@
     const elapsed = Math.max(0, Math.floor((Date.now() - sessionStartedAt) / 1000));
     const remaining = Math.max(0, 300 - elapsed);
     setText('pxsDemoTime', `${Math.floor(elapsed / 60)} min ${elapsed % 60} sec`);
+    setText('pxsNodeRuntime', `${String(Math.floor(elapsed / 60)).padStart(2, '0')}:${String(elapsed % 60).padStart(2, '0')}`);
     if (!powNonce) return;
     const button = document.getElementById('pxsMiningToggle');
     if (remaining > 0) {
@@ -455,11 +456,21 @@
       const message = event.data || {};
       if (message.type === 'progress') {
         powHashrate = Number(message.hashrate || 0);
+        setText('pxsNodeHashrate', `${powHashrate.toLocaleString()} H/s`);
+        setText('pxsNodeHashes', Number(message.hashes || 0).toLocaleString());
+        setText('pxsNodeState', 'HASHING');
+        setText('pxsNodeProofState', 'SEARCHING');
+        setText('pxsNodeActivityText', 'Node is processing SHA-256 challenge hashes.');
         setText('pxsHashrate', `${powHashrate.toLocaleString()} H/s`);
         setText('pxsProofStatus', 'Searching for valid proof…');
       } else if (message.type === 'solution') {
         powNonce = String(message.nonce);
         powHash = String(message.hash);
+        document.getElementById('pxsCubeStage')?.classList.remove('is-running');
+        document.getElementById('pxsCubeStage')?.classList.add('is-proof-found');
+        setText('pxsNodeState', 'PROOF FOUND');
+        setText('pxsNodeProofState', 'FOUND');
+        setText('pxsNodeActivityText', 'Candidate proof found; waiting for server verification.');
         powHashrate = Number(message.hashrate || 0);
         setText('pxsHashrate', `${powHashrate.toLocaleString()} H/s`);
         setText('pxsProofStatus', 'Proof found · awaiting server verification');
@@ -509,6 +520,11 @@
       powNonce = null;
       powHash = null;
       powHashrate = 0;
+      document.getElementById('pxsCubeStage')?.classList.add('is-running');
+      setText('pxsNodeState', 'HASHING');
+      setText('pxsNodeActivityText', 'Browser node is searching for a valid SHA-256 proof.');
+      setText('pxsNodeHashes', '0');
+      setText('pxsNodeProofState', 'SEARCHING');
       setText('pxsMiningStatus', response.resumed ? 'Existing proof-of-work session recovered' : 'Proof-of-work session active');
       setText('pxsMiningHint', response.resumed
         ? 'Your previous active session was safely recovered. The browser is continuing its original server-issued challenge; keep this page open for at least five minutes total.'
@@ -523,6 +539,10 @@
       toast('Proof-of-work session started.');
     } catch (e) {
       if (button?.isConnected) { button.disabled = false; button.dataset.action = 'participation-start'; button.textContent = 'Retry participation'; }
+      document.getElementById('pxsCubeStage')?.classList.remove('is-running', 'is-proof-found');
+      setText('pxsNodeState', 'NODE STANDBY');
+      setText('pxsNodeActivityText', 'Node is idle. Start again when ready.');
+      setText('pxsNodeProofState', 'WAITING');
       setText('pxsMiningStatus', 'Participation session not started');
       setText('pxsProofStatus', 'Server request failed');
       setText('pxsMiningHint', e.message || 'Could not contact the PXS rewards service. Please retry.');
@@ -550,6 +570,11 @@
       activeSessionId = null; sessionStartedAt = null;
       if (miningUiTimer) { clearInterval(miningUiTimer); miningUiTimer = null; }
       powChallenge = null; powNonce = null; powHash = null;
+      document.getElementById('pxsCubeStage')?.classList.remove('is-running', 'is-proof-found');
+      document.getElementById('pxsCubeStage')?.classList.add('is-verified');
+      setText('pxsNodeState', 'SERVER VERIFIED');
+      setText('pxsNodeProofState', 'VERIFIED');
+      setText('pxsNodeActivityText', 'Server verified the proof for this completed session.');
       const awarded = Number(result?.credits_awarded || 0);
       const credited = result?.credit_status === 'credited' && awarded > 0;
       setText('pxsMiningStatus', credited ? 'Proof verified · credits awarded' : 'Proof verified · session completed');
@@ -584,6 +609,11 @@
     powNonce = null;
     powHash = null;
     powHashrate = 0;
+    document.getElementById('pxsCubeStage')?.classList.remove('is-proof-found', 'is-verified');
+    document.getElementById('pxsCubeStage')?.classList.add('is-running');
+    setText('pxsNodeState', 'HASHING');
+    setText('pxsNodeProofState', 'SEARCHING');
+    setText('pxsNodeActivityText', 'Node restarted its proof search.');
     setText('pxsProofStatus', 'Restarting proof search…');
     startPowWorker(powChallenge, 16);
   }
@@ -597,6 +627,10 @@
       if (powWorker) { powWorker.terminate(); powWorker = null; }
       if (miningUiTimer) { clearInterval(miningUiTimer); miningUiTimer = null; }
       activeSessionId = null; sessionStartedAt = null; powChallenge = null; powNonce = null; powHash = null; powHashrate = 0;
+      document.getElementById('pxsCubeStage')?.classList.remove('is-running', 'is-proof-found', 'is-verified');
+      setText('pxsNodeState', 'NODE STANDBY');
+      setText('pxsNodeProofState', 'CANCELLED');
+      setText('pxsNodeActivityText', 'Node session cancelled. No reward was issued.');
       const button = document.getElementById('pxsMiningToggle');
       if (button) { button.dataset.action = 'participation-start'; button.disabled = false; button.textContent = 'Start participation'; }
       if (cancelButton) { cancelButton.hidden = true; cancelButton.disabled = false; cancelButton.textContent = 'Cancel session'; }
