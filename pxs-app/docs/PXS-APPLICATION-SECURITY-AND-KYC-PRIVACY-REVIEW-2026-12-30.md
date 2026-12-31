@@ -186,3 +186,10 @@ Do not invent retention durations or collect real identity documents for testing
 - This strengthens the case for retaining the authenticated SECURITY DEFINER submission RPC while testing it as a controlled boundary. It does not prove every function branch is safe; continue focused tests for profile ownership, attachment path validation, file size/type controls, duplicate submissions, and abuse limits.
 - Leaked-password protection is still disabled. No Auth setting update action is exposed by the connected Supabase tools, so I did not change it. Dashboard: https://supabase.com/dashboard/project/erwampzcvcsmftfqjwyi/auth/users (open Authentication settings / password security). Enable the leaked-password protection control if the project plan supports it, then test signup, password update/reset, and existing-user login. Do not share passwords or recovery codes in chat.
 - No production database, Auth configuration, Edge Function, or applicant data was modified during this follow-up.
+
+
+## Production hostname correction — 2026-12-31
+
+The earlier finding in this review that the KYC function allowed the retired `pxs-innovation-frontend-git.pages.dev` hostname is historical and has been resolved in the current repository source. The current `pxs-kyc` function allows the canonical `https://pxs-innovation-token.pages.dev` origin and preview hostnames belonging to that same Pages project. The rewards API and the other active service origin checks also use the canonical project hostname. The CI contract in `scripts/check.mjs` checks the active service sources for the retired hostname. The old hostname references above are retained only to preserve the audit history; they are not instructions to configure production.
+
+The current production deployment is Cloudflare Pages project `pxs-innovation-token`, canonical hostname `https://pxs-innovation-token.pages.dev`, deployed from GitHub `main`. POW video playback still requires a real browser/device smoke test; successful build and deployment alone do not prove playback.
