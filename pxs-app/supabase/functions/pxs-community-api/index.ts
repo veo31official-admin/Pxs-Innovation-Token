@@ -5,8 +5,8 @@ const AUTH_KEY="sb_publishable_XWUgkual5jHLJGZ9XJQEDA_TJSAbxjs";
 const REWARDS_URL=Deno.env.get("SUPABASE_URL"), KEY=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 if(!REWARDS_URL||!KEY) throw new Error("Community API environment is incomplete.");
 const db=createClient(REWARDS_URL,KEY,{auth:{persistSession:false,autoRefreshToken:false}});
-const origins=["https://pxs-innovation-token.pages.dev","https://pxs-innovation-token.pages.dev","https://integration-a-b-hardening-cl.pxs-innovation-token.pages.dev"];
-function allowed(o:string|null){if(!o)return true;if(o==="https://pxs-innovation-token.pages.dev")return true;if(origins.includes(o))return true;try{const u=new URL(o);return u.protocol==="https:"&&(u.hostname==="pxs-innovation-token.pages.dev"||u.hostname==="pxs-innovation-token.pages.dev"||(/^[a-z0-9-]+\.pxs-innovation-token\.pages\.dev$/.test(u.hostname)||/^[a-z0-9-]+\.pxs-innovation-token\.pages\.dev$/.test(u.hostname)));}catch{return false;}}
+const origins=["https://pxs-innovation-token.pages.dev","https://integration-a-b-hardening-cl.pxs-innovation-token.pages.dev"];
+function allowed(o:string|null){if(!o)return true;if(origins.includes(o))return true;try{const u=new URL(o);return u.protocol==="https:"&&(u.hostname==="pxs-innovation-token.pages.dev"||(/^[a-z0-9-]+\.pxs-innovation-token\.pages\.dev$/.test(u.hostname)||/^[a-z0-9-]+\.pxs-innovation-token\.pages\.dev$/.test(u.hostname)));}catch{return false;}}
 function cors(o:string|null):HeadersInit{const h:Record<string,string>={"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"};if(o&&allowed(o))h["Access-Control-Allow-Origin"]=o;return h;}
 function out(v:unknown,s=200,o:string|null=null){return new Response(JSON.stringify(v),{status:s,headers:{...cors(o),"Content-Type":"application/json","Cache-Control":"no-store"}});}
 const COMMUNITY_BLOCK_PATTERNS:RegExp[]=[
