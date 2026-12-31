@@ -26,7 +26,7 @@
 
     let playPending = false;
     const play = () => {
-      if (document.visibilityState === 'hidden' || playPending) return;
+      if (!video.closest('.pxs-cube-stage')?.classList.contains('is-running') || document.visibilityState === 'hidden' || playPending) return;
       playPending = true;
       const attempt = video.play();
       if (attempt && typeof attempt.then === 'function') {
