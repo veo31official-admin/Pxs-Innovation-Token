@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061426">
+  <meta name="description" content="PXS Innovation member dashboard for verified participation and Community Points. PXS token transfers are not enabled.">
+  <title>PXS Innovation Token | Pax Silica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/pxs-design-system.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pxs-addons.css?v=participation-art-20261231-3">
+  <link rel="stylesheet" href="css/pxs-wallet.css">
+
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/icons/pxs-app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icons/png/pxs-icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/css/pwa.css">
+  <link rel="stylesheet" href="/css/pxs-responsive-fix.css">
+  <link rel="stylesheet" href="/css/pxs-productivity.css">
+  <link rel="stylesheet" href="/css/pxs-premium.css">
+  <link rel="stylesheet" href="/css/pxs-overview-reference.css?v=art-card-safe-zone-20261231-5">
+<meta name="pxs-assistant" content="cloudflare-workers-ai"><script src="/js/pxs-ai-assistant.js" defer></script>
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<div class="app-shell">
+  <header class="topbar">
+    <button class="mobile-sidebar-toggle" id="pxsMobileSidebarToggle" type="button" aria-controls="pxsSidebar" aria-expanded="false" aria-label="Open navigation menu"><span aria-hidden="true">☰</span><span>Menu</span></button>
+    <a class="brand" href="#" aria-label="PXS home">
+      <img src="assets/logos/pxs-cube.webp" alt="PXS cube">
+      <span><b>PXS <em>INNOVATION</em></b><small> P A X&nbsp; S I L I C A</small></span>
+    </a>
+    <nav class="desktop-links" aria-label="Main navigation">
+      <button class="top-link active" data-page="overview">Overview</button>
+      <button class="top-link" data-page="mining">Proof of work</button>
+      <button class="top-link" data-page="tasks">Tasks &amp; Earn</button>
+      <button class="top-link" data-page="nodes">Nodes</button>
+      <button class="top-link" data-page="rewards">Rewards</button>
+      <button class="top-link" data-page="wallet">PXS Wallet</button>
+      <button class="top-link" data-page="market">Ecosystem</button>
+      <a class="top-link" href="ecosystem.html">Explore PXS</a>
+      <a class="top-link" href="community.html">Community</a>
+      <a class="top-link" href="community-programs.html">Programs &amp; Policy</a>
+      <a class="top-link" href="job-fair.html">Job Fair</a>
+<span class="top-link" aria-disabled="true">Private X Storage <small>(Soon)</small></span>
+    </nav>
+    <div class="top-actions">
+      <span class="network-chip"><i></i> PRE-LAUNCH</span>
+      <button class="icon-btn" aria-label="Notification settings" title="Notification settings"><img src="assets/icons/bell.svg" alt=""></button>
+      <a class="profile-btn" href="member-profile.html" aria-label="Open member profile">P</a>
+    </div>
+  </header>
+
+  <button class="sidebar-backdrop" id="pxsSidebarBackdrop" type="button" aria-label="Close navigation menu" hidden></button>
+  <div class="workspace">
+    <aside class="sidebar" id="pxsSidebar" aria-label="PXS workspace sidebar">
+      <div class="sidebar-brandline">
+        <span class="sidebar-brand-mark"><img src="assets/logos/pxs-cube.webp" alt=""></span>
+        <span class="sidebar-brand-copy"><b>PXS WORKSPACE</b><small>INNOVATION CONSOLE</small></span>
+        <button class="sidebar-collapse" id="pxsSidebarToggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"><span aria-hidden="true">‹</span></button>
+      </div>
+      <button class="sidebar-back" id="pxsSidebarBack" type="button"><span aria-hidden="true">←</span> Back</button>
+      <label class="sidebar-search-wrap" for="pxsSidebarSearch">
+        <img src="assets/icons/analytics.svg" alt="">
+        <input id="pxsSidebarSearch" type="search" placeholder="Find a destination…" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="sidebar-scroll">
+        <span class="side-link" aria-disabled="true"><img src="assets/icons/shield.svg" alt=""><span>Private X Storage <small>(Soon)</small></span></span>
+        <div class="sidebar-group">
+          <div class="side-caption">YOUR WORKSPACE</div>
+          <button class="side-link selected" data-page="overview"><img src="assets/icons/home.svg" alt=""><span>Overview</span><i class="nav-active-dot"></i></button>
+          <button class="side-link" data-page="mining"><img src="assets/icons/pickaxe.svg" alt=""><span>Proof-of-work participation</span></button>
+          <button class="side-link" data-page="tasks"><img src="assets/icons/gift.svg" alt=""><span>Tasks &amp; Earn</span></button>
+          <button class="side-link" data-page="nodes"><img src="assets/icons/nodes.svg" alt=""><span>Nodes</span></button>
+          <button class="side-link" data-page="rewards"><img src="assets/icons/gift.svg" alt=""><span>Rewards</span></button>
+          <button class="side-link" data-page="affiliate"><img src="assets/icons/receive.svg" alt=""><span>Invite &amp; earn</span></button>
+          <button class="side-link" data-page="wallet"><img src="assets/icons/wallet.svg" alt=""><span>PXS Innovation Wallet</span></button>
+          
+          <button class="side-link" data-page="market"><img src="assets/icons/market.svg" alt=""><span>Ecosystem</span></button>
+          <button class="side-link" data-page="analytics"><img src="assets/icons/analytics.svg" alt=""><span>Analytics</span></button>
+          <button class="side-link pxs-admin-nav" data-page="admin" hidden><img src="assets/icons/shield.svg" alt=""><span>Owner admin</span></button>
+        </div>
+        <div class="sidebar-group">
+          <div class="side-caption">DISCOVER &amp; LEARN</div>
+          <a class="side-link" href="/ecosystem.html"><img src="assets/icons/market.svg" alt=""><span>Explore PXS</span></a>
+          <a class="side-link" href="/knowledge.html"><img src="assets/icons/analytics.svg" alt=""><span>Knowledge Center</span></a>
+          <a class="side-link" href="/academy.html"><img src="assets/icons/nodes.svg" alt=""><span>Learning Academy</span></a>
+          <a class="side-link" href="/whitepaper.html"><img src="assets/icons/market.svg" alt=""><span>Whitepaper</span></a>
+          <a class="side-link" href="community.html"><img src="assets/icons/nodes.svg" alt=""><span>Community Hub</span></a>
+          <a class="side-link" href="/community-programs.html"><img src="assets/icons/shield.svg" alt=""><span>Community Programs</span></a>
+          <a class="side-link" data-page="job-fair" href="/job-fair.html"><img src="assets/icons/worker-hat.svg" alt=""><span>Member Job Fair</span></a>
+<span class="side-link" aria-disabled="true"><img src="assets/icons/shield.svg" alt=""><span>Private X Storage <small>(Soon)</small></span></span>
+        </div>
+        <div class="sidebar-group sidebar-preferences">
+          <div class="side-caption">PREFERENCES</div>
+          <button class="side-link" data-page="settings"><img src="assets/icons/bell.svg" alt=""><span>Notifications &amp; reminders</span></button>
+          <button class="side-link" data-page="settings"><img src="assets/icons/settings.svg" alt=""><span>Settings</span></button>
+          <a class="side-link" href="/member-profile.html"><img src="assets/icons/home.svg" alt=""><span>Member profile</span></a>
+        </div>
+        <p class="sidebar-empty" id="pxsSidebarEmpty" hidden>No matching destinations.</p>
+      </div>
+      <div class="sidebar-foot">
+        <div class="secure-mark"><img src="assets/icons/shield.svg" alt=""><span>Secure member space<br><b>Supabase account</b></span><span class="secure-check" aria-hidden="true">✓</span></div>
+        <small>© 2026 PXS Innovation</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> PAX SILICA ECOSYSTEM</div>
+          <h1 id="page-title">Your innovation hub.</h1>
+          <p id="page-subtitle">A unified view of your PXS participation and account activity.</p>
+        </div>
+        <button class="outline-btn" id="connectBtn"><span class="connect-dot"></span><span id="connectLabel">Connect wallet</span></button>
+      </section>
+
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <div class="hero-label"><span class="pulse"></span> THE PXS NETWORK <span class="hero-label-muted">/ PRE-LAUNCH</span></div>
+          <h2>Participate. Build.<br><span>Grow together.</span></h2>
+          <p>Explore the PXS pre-launch ecosystem. Server-timed participation is available for testing; PXS_CREDIT rewards and PXS_TOKEN distribution remain disabled pending approval.</p>
+          <div class="hero-actions">
+            <button class="primary-btn" data-go="mining">Explore participation <span>↗</span></button>
+            <a class="text-btn" href="/ecosystem.html">Explore the PXS vision <span>→</span></a>
+            <button class="text-btn" data-go="wallet">View wallet <span>→</span></button>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="planet"></div>
+          <img src="assets/logos/pxs-cube.webp" alt="PXS cube emblem" class="hero-cube">
+          <div class="art-caption"><span>01 / PXS NODE</span><b>POWERING IDEAS</b></div>
+        </div>
+        <div class="hero-bottom"><span>DESIGNED FOR A CONNECTED FUTURE</span><span>01 — 04&nbsp;&nbsp; / &nbsp;&nbsp;PAX SILICA</span></div>
+      </section>
+
+      <div data-pxs-news></div>
+
+      <section class="section-head">
+        <div><div class="eyebrow">ACCOUNT SNAPSHOT</div><h2>Overview</h2></div>
+        <span class="updated-label"><i></i> Loading account data</span>
+      </section>
+
+
+      <section class="value-strip" aria-label="Why PXS">
+        <p><b>Help build PXS before launch.</b> Test the platform, contribute useful feedback and explore career tracks in the Pax Silica ecosystem.</p>
+        <div class="value-actions"><a class="primary-btn" href="job-fair.html">Explore the Job Fair</a><a class="outline-btn" href="security.html">How we protect your account</a></div>
+      </section>
+
+      <section class="start-guide" aria-labelledby="startGuideTitle">
+        <div class="start-guide-head"><small>NEW HERE? START IN 3 STEPS</small><h2 id="startGuideTitle">How to participate</h2><p>Help test PXS before final launch. Community Points are internal pre-launch records with no monetary value.</p></div>
+        <div class="start-guide-steps">
+          <button type="button" data-go="mining"><span class="sg-num">01</span><b>Participate</b><small>Complete a proof-of-work session and report anything unclear.</small></button>
+          <button type="button" data-go="tasks"><span class="sg-num">02</span><b>Contribute</b><small>Finish community tasks and send useful feedback. Tasks are admin-reviewed.</small></button>
+          <button type="button" data-go="affiliate"><span class="sg-num">03</span><b>Invite</b><small>Share your referral link with people who understand this is a pre-launch test.</small></button>
+        </div>
+      </section>
+
+      <section class="quick-actions">
+        <button data-go="mining"><span class="quick-icon">⌁</span><b>Proof of work</b><small>Server-timed participation</small></button>
+        <button data-go="rewards"><span class="quick-icon">✧</span><b>Rewards</b><small>Reward history</small></button>
+        <button data-go="wallet"><span class="quick-icon">▣</span><b>Wallet</b><small>Manage tokens</small></button>
+        <button data-go="market"><span class="quick-icon">↗</span><b>Ecosystem</b><small>Explore PXS</small></button>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel activity-panel">
+          <div class="panel-head"><div><span class="eyebrow">NETWORK OVERVIEW</span><h3>Participation activity</h3></div><span class="tag">ILLUSTRATIVE</span></div>
+          <div class="chart-wrap">
+            <div class="chart-y"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+            <svg class="chart" viewBox="0 0 700 190" preserveAspectRatio="none" role="img" aria-label="Illustrative activity chart">
+              <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#20bfff" stop-opacity=".25"/><stop offset="1" stop-color="#20bfff" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 146 C45 137 52 115 100 124 S170 94 210 110 S275 75 320 92 S380 118 425 78 S495 99 540 58 S610 85 700 28 L700 190 L0 190Z" fill="url(#area)"/>
+              <path d="M0 146 C45 137 52 115 100 124 S170 94 210 110 S275 75 320 92 S380 118 425 78 S495 99 540 58 S610 85 700 28" fill="none" stroke="#38caff" stroke-width="3"/>
+              <g fill="#d7f7ff" stroke="#19baff" stroke-width="3"><circle cx="100" cy="124" r="4"/><circle cx="210" cy="110" r="4"/><circle cx="320" cy="92" r="4"/><circle cx="425" cy="78" r="4"/><circle cx="540" cy="58" r="4"/><circle cx="700" cy="28" r="4"/></g>
+            </svg>
+          </div>
+          <div class="chart-labels"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+          <div class="chart-note">Illustrative visualization — no live network telemetry connected.</div>
+        </article>
+        <article class="panel node-panel">
+          <div class="panel-head"><div><span class="eyebrow">PXS INFRASTRUCTURE</span><h3>Node core</h3></div><span class="tag tag-muted">CONCEPT</span></div>
+          <div class="node-visual"><div class="node-ring"></div><img src="assets/logos/pxs-cube.webp" alt="PXS node cube"></div>
+          <div class="node-meta"><span>NODE IDENTIFIER</span><b>Not connected</b></div>
+          <div class="node-meta"><span>NETWORK</span><b>Not deployed</b></div>
+        </article>
+      </section>
+
+      <section class="panel transactions">
+        <div class="panel-head"><div><span class="eyebrow">ACCOUNT HISTORY</span><h3>Recent activity</h3></div><button class="view-all" data-go="wallet">View all&nbsp; →</button></div>
+        <div class="table-head"><span>ACTIVITY</span><span>REFERENCE</span><span>AMOUNT</span><span>STATUS</span></div>
+        <div class="empty-state"><div class="empty-symbol">↔</div><b>No activity to display</b><span>Your account activity will appear here when available.</span></div>
+      </section>
+      <footer class="footer-note"><span> PXS INNOVATION TOKEN · PAX SILICA</span><span>Community Points are not tokens · Live blockchain data is not connected</span></footer>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-link active" data-page="overview"><img src="assets/icons/home.svg" alt=""><span>Home</span></button>
+    <button class="mobile-link" data-page="tasks"><img src="assets/icons/gift.svg" alt=""><span>Tasks</span></button>
+    <button class="mobile-link is-featured" data-page="wallet"><img src="assets/icons/wallet.svg" alt=""><span>Wallet</span></button>
+    <a class="mobile-link" href="community.html"><img src="assets/icons/nodes.svg" alt=""><span>Community</span></a>
+    <a class="mobile-link" href="job-fair.html"><img src="assets/icons/worker-hat.svg" alt=""><span>Job Fair</span></a>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+<script src="/js/pxs-sidebar.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+<script src="js/pxs-config.js"></script>
+<script src="js/pxs-auth.js"></script>
+<script src="js/pxs-dashboard.js?v=node-pause-20261231-1"></script>
+<script src="js/pxs-addons.js?v=art-card-20261231-1"></script>
+<script src="js/pxs-job-fair-admin.js"></script>
+<script src="/js/pxs-productivity.js" defer></script>
+  <script src="/js/pwa.js"></script>
+<script src="/js/pxs-official-news.js" defer></script>
+</body></html>
