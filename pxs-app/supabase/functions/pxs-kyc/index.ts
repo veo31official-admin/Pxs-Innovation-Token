@@ -13,14 +13,14 @@ const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png",
 const ID_TYPES = ["passport", "national_id", "driver_license", "other"];
 const origins = [
   "https://pxs-innovation-token.pages.dev",
-  "https://pxs-innovation-frontend-git.pages.dev",
+  "https://pxs-innovation-token.pages.dev",
 ];
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function allowed(o: string | null) {
   if (!o) return true;
   if (origins.includes(o)) return true;
-  return /^https:\/\/([a-z0-9-]+\.)?pxs-innovation-frontend-git\.pages\.dev$/.test(o);
+  return /^https:\/\/([a-z0-9-]+\.)?pxs-innovation-token\.pages\.dev$/.test(o);
 }
 function cors(o: string | null): HeadersInit {
   const h: Record<string, string> = {
