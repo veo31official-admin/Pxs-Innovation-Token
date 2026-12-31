@@ -65,6 +65,7 @@ const requiredOutputFiles = [
   "service-worker.js",
   "PAX_SILICA_WHITEPAPER.md",
   "PXS_GUIDE_KNOWLEDGE.md",
+  "assets/video/new-node-fixed.mp4",
   "js/pwa.js",
   "js/pxs-ai-assistant.js",
   "js/pxs-official-news.js",
