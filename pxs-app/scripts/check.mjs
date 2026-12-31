@@ -156,4 +156,25 @@ if (!robotsSource.includes("Sitemap: https://pxs-innovation-token.pages.dev/site
 if (!sitemapSource.includes("https://pxs-innovation-token.pages.dev/") || sitemapSource.includes("pxs-innovation-frontend-git.pages.dev")) {
   throw new Error("sitemap.xml is not using only the canonical production host.");
 }
-console.log("Production host, sitemap, robots, and POW video source checks passed");
+const activeOriginFiles = [
+  "supabase/functions/start-participation/index.ts",
+  "supabase/functions/complete-participation/index.ts",
+  "supabase/functions/cancel-participation/index.ts",
+  "supabase/functions/claim-daily-base/index.ts",
+  "supabase/functions/pxs-community-api/index.ts",
+  "supabase/functions/pxs-community-media/index.ts",
+  "supabase/functions/pxs-community-r2-upload/index.ts",
+  "supabase/functions/pxs-kyc/index.ts",
+  "supabase/functions/pxs-rewards-api/index.ts",
+  "workers/pxs-guide-ai/worker.js"
+];
+for (const file of activeOriginFiles) {
+  const source = await readFile(new URL(file, root), "utf8");
+  if (source.includes("pxs-innovation-frontend-git.pages.dev")) {
+    throw new Error(`Retired Pages hostname remains in active service source: ${file}`);
+  }
+  if (!source.includes("pxs-innovation-token")) {
+    throw new Error(`Canonical PXS Pages hostname or project pattern is missing from: ${file}`);
+  }
+}
+console.log("Active service origin allowlists use the canonical PXS Pages project");
