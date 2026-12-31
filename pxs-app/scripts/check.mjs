@@ -124,3 +124,25 @@ if (jobFairSource.includes("return{path,name:f.name,size:f.size,type:")) {
   throw new Error("Job Fair uploads must not send extra attachment metadata to the strict RPC.");
 }
 console.log("Job Fair upload MIME and RPC payload checks passed");
+
+// Keep production SEO metadata and the supplied POW media source aligned
+// with the active Cloudflare Pages origin and asset name.
+const homeSource = await readFile(new URL("index.html", root), "utf8");
+const productionOrigin = "https://pxs-innovation-token.pages.dev/";
+for (const required of [
+  `<link rel="canonical" href="${productionOrigin}">`,
+  `<meta property="og:url" content="${productionOrigin}">`,
+  `<meta property="og:image" content="${productionOrigin}assets/intro-gallery/01-global-economic-ecosystem.jpg">`
+]) {
+  if (!homeSource.includes(required)) {
+    throw new Error(`Homepage production metadata is missing or stale: ${required}`);
+  }
+}
+if (homeSource.includes("pxs-innovation-frontend-git.pages.dev")) {
+  throw new Error("Homepage still references the retired Cloudflare Pages hostname.");
+}
+const addonsSource = await readFile(new URL("js/pxs-addons.js", root), "utf8");
+if (!addonsSource.includes("/assets/video/new-node.mp4")) {
+  throw new Error("POW node view is not referencing the supplied new-node.mp4 asset.");
+}
+console.log("Production homepage metadata and POW video source checks passed");
