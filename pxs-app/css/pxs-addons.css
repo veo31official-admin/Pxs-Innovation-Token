@@ -471,7 +471,7 @@ a:focus-visible {
 .pxs-node-state{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #4c7894;border-radius:30px;background:#102a42;color:#91aec5;font-size:8px;font-weight:800;letter-spacing:.08em}
 .pxs-node-state i,.pxs-node-activity-line i{width:7px;height:7px;border-radius:50%;background:#70879b;box-shadow:0 0 8px currentColor}
 .pxs-node-work-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(150px,.85fr);align-items:center;gap:14px;margin:12px 0}
-.pxs-cube-stage{position:relative;isolation:isolate;min-height:230px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(62,180,235,.16);border-radius:15px;background:radial-gradient(ellipse at 50% 50%,rgba(0,116,204,.2),rgba(3,19,36,.38) 66%);color:#42cfff}
+.pxs-cube-stage{position:relative;isolation:auto;min-height:230px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(62,180,235,.16);border-radius:15px;background:radial-gradient(ellipse at 50% 50%,rgba(0,116,204,.2),rgba(3,19,36,.38) 66%);color:#42cfff}
 .pxs-cube-stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(72,164,210,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(72,164,210,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(ellipse,black,transparent 78%);opacity:.55}
 .pxs-cube-aura{position:absolute;width:68%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(0,166,255,.25),rgba(0,117,255,.12) 48%,transparent 72%);filter:blur(8px);opacity:.65;transition:opacity .4s,transform .4s}
 .pxs-cube-stage img{position:relative;z-index:2;width:min(78%,250px);max-height:220px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(0,165,255,.42));transform:translateY(0) scale(.98);transition:filter .4s,transform .4s;animation:pxsCubeIdle 5s ease-in-out infinite}
@@ -518,7 +518,7 @@ a:focus-visible {
 
 /* Animated source video replaces the static node artwork */
 .pxs-cube-stage{background:radial-gradient(ellipse at 50% 52%,rgba(0,151,255,.22),rgba(3,19,36,.42) 70%)!important}
-.pxs-cube-stage .pxs-node-video{position:relative;z-index:2;display:block;width:min(88%,390px);height:230px;max-height:100%;object-fit:contain;mix-blend-mode:screen;background:transparent;filter:drop-shadow(0 0 12px rgba(0,160,255,.42));transform:translateY(0) scale(.98);transition:filter .45s,transform .45s;animation:pxsCubeIdle 5s ease-in-out infinite}
+.pxs-cube-stage .pxs-node-video{position:relative;z-index:2;display:block;width:min(88%,390px);height:230px;max-height:100%;object-fit:contain;mix-blend-mode:screen!important;background:transparent!important;filter:drop-shadow(0 0 12px rgba(0,160,255,.42));transform:translateY(0) scale(.98);transition:filter .45s,transform .45s;animation:pxsCubeIdle 5s ease-in-out infinite}
 .pxs-cube-stage.is-running .pxs-node-video{filter:drop-shadow(0 0 20px rgba(0,190,255,.9)) drop-shadow(0 0 40px rgba(0,112,255,.55));animation:pxsCubeWork 2.8s ease-in-out infinite}
 .pxs-cube-stage.is-proof-found .pxs-node-video,.pxs-cube-stage.is-verified .pxs-node-video{filter:drop-shadow(0 0 24px rgba(0,210,255,.95))}
 @media(max-width:620px){.pxs-cube-stage .pxs-node-video{width:min(96%,360px);height:210px}}
