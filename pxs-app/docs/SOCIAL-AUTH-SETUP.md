@@ -10,7 +10,7 @@ Add this callback URL to both provider consoles:
 
 In Supabase Dashboard → Authentication → URL Configuration, allow the production return URL:
 
-`https://pxs-innovation-frontend-git.pages.dev/dashboard.html`
+`https://pxs-innovation-token.pages.dev/dashboard.html`
 
 Add the Pages preview URL pattern only if you intend to test OAuth from previews.
 
