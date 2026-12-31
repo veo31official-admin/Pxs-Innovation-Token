@@ -79,7 +79,8 @@
       activeSessionId = nextSessionId;
       const nodeStage = document.getElementById('pxsCubeStage');
       const nodeVideo = nodeStage?.querySelector('.pxs-node-video');
-      if (nodeStage) nodeStage.classList.toggle('is-video-playing', Boolean(activeSessionId && nodeVideo && !nodeVideo.paused));
+      if (nodeStage) nodeStage.classList.toggle('is-running', Boolean(activeSessionId));
+      if (activeSessionId && nodeVideo) nodeVideo.play().catch(() => {});
       sessionStartedAt = active?.started_at ? Date.parse(active.started_at) : null;
       powChallenge = nextChallenge;
       if (active?.pow_required && powChallenge) startPowWorker(powChallenge, active.pow_difficulty_bits || 16);
