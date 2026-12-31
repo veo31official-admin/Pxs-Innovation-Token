@@ -4,4 +4,4 @@ Disallow: /dashboard.html
 Disallow: /member-profile.html
 Disallow: /login.html
 
-Sitemap: https://pxs-innovation-frontend-git.pages.dev/sitemap.xml
+Sitemap: https://pxs-innovation-token.pages.dev/sitemap.xml
