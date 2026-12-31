@@ -502,6 +502,20 @@
   async function startParticipation() {
     const button = document.getElementById('pxsMiningToggle');
     if (button?.disabled) return;
+    // Start the uploaded 14-second PXS node clip directly from the user's tap.
+    const nodeVideo = document.querySelector('#pxsCubeStage .pxs-node-video');
+    if (nodeVideo) {
+      nodeVideo.muted = true;
+      nodeVideo.playsInline = true;
+      nodeVideo.loop = true;
+      const playback = nodeVideo.play();
+      if (playback && typeof playback.catch === 'function') {
+        playback.catch(() => {
+          nodeVideo.load();
+          nodeVideo.play().catch(() => {});
+        });
+      }
+    }
     if (button) { button.disabled = true; button.textContent = 'Connecting to PXS…'; }
     document.getElementById('pxsCubeStage')?.classList.remove('is-proof-found', 'is-verified');
     document.getElementById('pxsCubeStage')?.classList.add('is-running');
