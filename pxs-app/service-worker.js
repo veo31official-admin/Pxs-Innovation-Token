@@ -42,8 +42,6 @@ const CORE_FILES = [
   "/js/academy-progress.js",
   "/js/ecosystem-journey.js",
   "/assets/pxs-ai-bot-avatar.webp",
-  "/assets/pxs-node-cube.webp",
-  "/assets/pxs-node-cube-transparent.gif",
   "/assets/wallet/pxs-hero-coin.webp",
   "/assets/wallet/pxs-btc.webp",
   "/assets/wallet/pxs-bnb.webp",
