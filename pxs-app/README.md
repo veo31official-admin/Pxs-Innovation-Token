@@ -125,7 +125,7 @@ The already-applied A/B database schema and Edge Function are not to be replaced
 
 This section supersedes older preview-only and "configuration intentionally blank" statements above.
 
-- The production site is deployed at https://pxs-innovation-frontend-git.pages.dev. The Cloudflare Pages build uses `npm run build` and publishes `dist/`.
+- The production site is deployed at https://pxs-innovation-token.pages.dev. The Cloudflare Pages build uses `npm run build` and publishes `dist/`.
 - Authentication is integrated with Supabase Project A (`erwampzcvcsmftfqjwyi`). Project B (`marhvonpjcovnfhhvisk`) provides the server-side rewards API. The browser contains publishable keys only.
 - The production frontend and PR preview were visually checked on mobile. Public routes, login/register/forgot-password modes, and dashboard navigation rendered. This does not replace a signed-in end-to-end test with a real account.
 - Project B's `pxs-rewards-api` has custom verification of Project A access tokens, exact-origin CORS, referral synchronization and per-user/action rate limiting. The function is deployed separately from this repository's Cloudflare Pages build.
