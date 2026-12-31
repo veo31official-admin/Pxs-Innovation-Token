@@ -17,12 +17,12 @@ const TYPES: Record<string, { ext: string; max: number }> = {
   "image/png": { ext: "png", max: 2 * 1024 * 1024 },
   "image/webp": { ext: "webp", max: 2 * 1024 * 1024 },
 };
-const origins = ["https://pxs-innovation-frontend-git.pages.dev"];
+const origins = ["https://pxs-innovation-token.pages.dev"];
 
 function allowed(o: string | null) {
   if (!o) return true;
   if (origins.includes(o)) return true;
-  return /^https:\/\/([a-z0-9-]+\.)?pxs-innovation-frontend-git\.pages\.dev$/.test(o);
+  return /^https:\/\/([a-z0-9-]+\.)?pxs-innovation-token\.pages\.dev$/.test(o);
 }
 function cors(o: string | null): HeadersInit {
   const h: Record<string, string> = {
