@@ -914,3 +914,95 @@
 @media (prefers-reduced-motion:reduce) {
   .pxs-addon-stack .pxs-task-snapshot > article.ov-card { transition:none !important; }
 }
+
+
+/* FINAL REFERENCE ALIGNMENT — January 1, 2027.
+   This block is intentionally last so legacy artwork-card rules cannot override
+   the native .ov-card dashboard composition. */
+.pxs-addon-stack .pxs-task-snapshot {
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:20px !important;
+  align-items:stretch !important;
+}
+.pxs-addon-stack .pxs-task-snapshot > article.ov-card {
+  min-height:0 !important;
+  aspect-ratio:1.2 / 1 !important;
+  padding:25px 27px 22px !important;
+  border-radius:25px !important;
+}
+.pxs-task-snapshot .ov-head { min-height:62px !important; }
+.pxs-task-snapshot .ov-title {
+  max-width:calc(100% - 78px) !important;
+  font-size:clamp(12px,1.15vw,15px) !important;
+  line-height:1.38 !important;
+  letter-spacing:.105em !important;
+}
+.pxs-task-snapshot .ov-emblem {
+  top:-3px !important;
+  width:70px !important;
+  height:70px !important;
+}
+.pxs-task-snapshot .ov-card .stat-value {
+  margin-top:25px !important;
+  font-size:clamp(29px,2.75vw,41px) !important;
+  line-height:1.12 !important;
+}
+.pxs-task-snapshot .ov-card .stat-value.compact {
+  font-size:clamp(26px,2.45vw,36px) !important;
+}
+.pxs-task-snapshot .ov-card .stat-foot {
+  margin-top:13px !important;
+  font-size:clamp(12px,1.05vw,14px) !important;
+}
+.pxs-task-snapshot .ov-chart {
+  left:9% !important;
+  bottom:8% !important;
+  width:78% !important;
+  height:24% !important;
+}
+.pxs-task-snapshot .ov-tag {
+  right:8% !important;
+  bottom:8% !important;
+  font-size:clamp(8px,.8vw,10px) !important;
+}
+.pxs-task-snapshot .ov-ring-gauge {
+  right:7% !important;
+  bottom:7% !important;
+  width:31% !important;
+  height:31% !important;
+}
+.pxs-task-snapshot .ov-node {
+  background:
+    radial-gradient(circle at 51% 47%,rgba(73,190,239,.12) 0 2px,transparent 3px),
+    repeating-linear-gradient(0deg,transparent 0 31px,rgba(72,173,220,.055) 32px 33px,transparent 34px 48px),
+    repeating-linear-gradient(90deg,transparent 0 37px,rgba(72,173,220,.05) 38px 39px,transparent 40px 55px),
+    radial-gradient(ellipse at 85% 18%,rgba(32,144,216,.20),transparent 44%),
+    linear-gradient(145deg,#0c3455 0%,#092743 56%,#061a30 100%) !important;
+}
+.pxs-task-snapshot .ov-daily .ov-spark {
+  width:11px !important;
+  height:11px !important;
+  border-radius:0 !important;
+  clip-path:polygon(50% 0%,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0% 50%,38% 38%) !important;
+}
+.pxs-task-snapshot .ov-daily .ov-spark-1 { width:13px !important; height:13px !important; }
+.pxs-task-snapshot .ov-daily .ov-spark-2 { width:8px !important; height:8px !important; }
+.pxs-task-snapshot .ov-daily .ov-spark-3 { width:7px !important; height:7px !important; }
+@media (max-width:520px) {
+  .pxs-addon-stack .pxs-task-snapshot {
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:14px !important;
+  }
+  .pxs-addon-stack .pxs-task-snapshot > article.ov-card {
+    aspect-ratio:1.25 / 1 !important;
+    min-height:245px !important;
+    padding:22px 21px 19px !important;
+    border-radius:22px !important;
+  }
+  .pxs-task-snapshot .ov-head { min-height:58px !important; }
+  .pxs-task-snapshot .ov-title { font-size:12px !important; }
+  .pxs-task-snapshot .ov-emblem { width:62px !important; height:62px !important; }
+  .pxs-task-snapshot .ov-card .stat-value { font-size:31px !important; }
+  .pxs-task-snapshot .ov-card .stat-value.compact { font-size:27px !important; }
+  .pxs-task-snapshot .ov-ring-gauge { width:30% !important; height:30% !important; }
+}
