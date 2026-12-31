@@ -519,7 +519,7 @@ a:focus-visible {
 /* PXS node visual: deep navy/cyan palette matched to the Tasks interface */
 .pxs-cube-stage{background:#061426!important;background-color:#061426!important;border-color:rgba(57,190,245,.22);box-shadow:none}
 .pxs-cube-stage:before{content:none!important}
-.pxs-cube-stage .pxs-node-video{position:relative;z-index:3;display:block;width:min(96%,460px);height:250px;max-height:100%;object-fit:contain;mix-blend-mode:screen!important;background:#061426!important;filter:drop-shadow(0 0 18px rgba(0,160,255,.42));transform:translateY(0) scale(.98);transition:filter .45s,transform .45s;animation:pxsCubeIdle 5s ease-in-out infinite}
+.pxs-cube-stage .pxs-node-video{position:relative;z-index:3;display:block;width:min(96%,460px);height:250px;max-height:100%;object-fit:contain;mix-blend-mode:normal!important;background:transparent!important;filter:drop-shadow(0 0 18px rgba(0,160,255,.42));transform:translateY(0) scale(.98);transition:filter .45s,transform .45s;animation:pxsCubeIdle 5s ease-in-out infinite}
 .pxs-cube-stage.is-running .pxs-node-video{filter:drop-shadow(0 0 24px rgba(0,190,255,.75)) drop-shadow(0 0 40px rgba(0,112,255,.42));animation:pxsCubeWork 2.8s ease-in-out infinite}
 .pxs-cube-stage.is-proof-found .pxs-node-video,.pxs-cube-stage.is-verified .pxs-node-video{filter:drop-shadow(0 0 26px rgba(0,210,255,.82))}
 .pxs-cube-stage.is-running{background:#061426!important}
