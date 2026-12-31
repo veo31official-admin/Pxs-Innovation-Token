@@ -142,7 +142,10 @@ if (homeSource.includes("pxs-innovation-frontend-git.pages.dev")) {
   throw new Error("Homepage still references the retired Cloudflare Pages hostname.");
 }
 const addonsSource = await readFile(new URL("js/pxs-addons.js", root), "utf8");
-if (!addonsSource.includes("/assets/video/new-node.mp4")) {
-  throw new Error("POW node view is not referencing the supplied new-node.mp4 asset.");
+if (!addonsSource.includes("/assets/video/new-node-fixed.mp4")) {
+  throw new Error("POW node view is not referencing the supplied new-node-fixed.mp4 asset.");
+}
+if (addonsSource.includes("/assets/video/new-node.mp4")) {
+  throw new Error("POW node view still references the retired new-node.mp4 asset.");
 }
 console.log("Production homepage metadata and POW video source checks passed");
