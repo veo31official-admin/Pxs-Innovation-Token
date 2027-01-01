@@ -804,6 +804,20 @@
     say('Your interest is recorded. Nodes are not live yet; this does not assign a node or give any reward.');
   }
   window.PXSApp = {refresh,refreshTasksPage,onPageRender,startParticipation,registerNodeInterest,completeParticipation,retryProofSearch,cancelParticipation,claimDaily,claimDemoDaily,copyReferral,showProfile,signOut,adminRefresh,adminSetReferralStatus,adminSetFilter,initializeAdminAccess,loadTasks,submitTask,adminReviewTaskSubmission,adminSetMemberBadge,walletChallenge,verifyWallet,loadWalletBindings,bindWallet,isAdmin:()=>adminAccess,get email(){return window.PXSAppEmail || ''}};
+  // Delegated capture-phase handler survives Tasks markup being re-rendered.
+  // It prevents the browser's native form navigation even if per-form binding
+  // was skipped during an earlier asynchronous render.
+  document.addEventListener('submit', event => {
+    const form = event.target?.closest?.('form[data-task-form]');
+    if (!form) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (form.dataset.submitting === 'true') return;
+    form.dataset.submitting = 'true';
+    const button = form.querySelector('button[type="submit"]');
+    Promise.resolve(submitTask(form.dataset.taskCode, button, form))
+      .finally(() => { if (form.isConnected) form.dataset.submitting = 'false'; });
+  }, true);
   if (!client()) {
     const status = document.querySelector('.footer-note span:last-child');
     if (status) status.textContent = 'Supabase not configured · account actions unavailable';
