@@ -107,8 +107,8 @@ assert.ok(addons.includes("SYNCED PROFILES"), "admin loading state uses accurate
 assert.ok(dashboard.includes("No PXS_CREDIT was issued (policy disabled or session ineligible)"), "zero-credit completion is reported accurately");
 assert.ok(dashboard.includes("credited."), "positive participation credits use credited wording");
 const dashboardHtml = await read("dashboard.html");
-assert.ok(addons.includes("PXS_CREDIT</small>"), "Tasks & Earn snapshot labels the balance as off-chain PXS_CREDIT");
-assert.ok(addons.includes("not ERC-20 tokens"), "Tasks & Earn snapshot distinguishes credits from ERC-20 tokens");
+assert.ok(addons.includes("Community Points have no monetary value"), "Tasks & Earn explains that Community Points have no monetary value");
+assert.ok(addons.includes("cannot be transferred or withdrawn"), "Tasks & Earn explains that Community Points are non-transferable and cannot be withdrawn");
 const appCss = await read("css/app.css");
 assert.match(appCss, /\.chart-wrap\{[^}]*min-width:0[^}]*overflow:hidden\}/, "network chart wrapper must constrain horizontal overflow");
 assert.ok(appCss.includes("flex:1 1 0;min-width:0;width:auto;height:100%;overflow:hidden;"), "network chart must fit the remaining panel width beside its axis");
