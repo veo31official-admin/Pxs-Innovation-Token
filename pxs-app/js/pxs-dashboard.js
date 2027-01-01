@@ -323,7 +323,6 @@
       setText('pxsTaskSnapshotStatus', 'Community activities');
       return true;
     }
-    const host = document.getElementById('pxsTasksList');
     if (!host) return false;
     host.innerHTML = '<div class="empty-state"><b>Loading tasks…</b><span>Checking verified task availability.</span></div>';
     try {
