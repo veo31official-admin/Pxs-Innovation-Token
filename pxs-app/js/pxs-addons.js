@@ -134,6 +134,36 @@
           <p class="pxs-disclaimer">Real browser SHA-256 work is performed for a server-issued challenge and independently verified by PXS. Hash power is local telemetry, not network-wide mining power. This is a pre-launch participation proof, not a live blockchain consensus network. No PXS tokens are minted by this display.</p>
         </article>
 
+        <section class="pxs-task-reward-summary" aria-label="Community rewards summary">
+          <div class="stats-grid">
+            ${stat('COMMUNITY POINT BALANCE', '<span id="pxsDemoBalance">—</span>', 'Community Points', '✧')}
+            ${stat('EARNED TODAY', '<span id="pxsDemoToday">—</span>', 'Shared 200-point daily cap', '▦')}
+            ${stat('QUALIFIED REFERRALS', '—', 'Manually reviewed invitations', '↗')}
+            ${stat('REAL PXS TOKENS', '0.00', 'No token distributions during this points program', '◇')}
+          </div>
+          <article class="panel">
+            ${panelHead('90-DAY COMMUNITY PROGRAM', 'Community Points', 'SEPARATE FROM PXS')}
+            <div class="pxs-info-row"><span>Program status</span><b id="pxsDemoProgramStatus">Checking status…</b></div>
+            <div class="pxs-info-row"><span>Time remaining</span><b id="pxsDemoCountdown">—</b></div>
+            <div class="pxs-info-row"><span>Daily claim</span><b>10 points</b></div>
+            <div class="pxs-info-row"><span>Verified participation</span><b>1 point per full minute</b></div>
+            <div class="pxs-info-row"><span>Qualified referral</span><b>100 points</b></div>
+            <div class="pxs-info-row"><span>Knowledge quiz</span><b>25 points</b></div>
+            <div class="pxs-info-row"><span>Approved feedback</span><b>50 points</b></div>
+            <div class="pxs-info-row"><span>Daily maximum</span><b>200 points</b></div>
+            <p class="pxs-disclaimer">Community Points have no monetary value. They are not PXS_CREDIT or PXS_TOKEN, cannot be transferred or withdrawn, and will not automatically convert at launch. Real token distribution remains disabled.</p>
+          </article>
+          <article class="panel">
+            ${panelHead('DAILY POINTS CLAIM', 'Daily Community Points Claim', 'ONE CLAIM PER UTC DAY')}
+            <p class="pxs-body-copy" id="pxsDemoClaimStatus">The 90-day Community Points program is not active yet.</p>
+            <button class="primary-btn pxs-addon-full" data-action="demo-claim-daily" type="button" disabled id="pxsDemoClaimButton">Daily points claim unavailable</button>
+          </article>
+          <article class="panel transactions">
+            ${panelHead('POINTS ACTIVITY', 'Community Points history', 'POINTS LEDGER')}
+            <div id="pxsDemoLedger">${empty('No points earned yet', 'Verified activities will appear here when the program is active.', '✧')}</div>
+          </article>
+        </section>
+
         <article class="panel pxs-task-intro">${panelHead('PXS COMMUNITY PROGRAM', 'Tasks & Earn Center', 'PRE-AIRDROP')}<p class="pxs-body-copy">Complete learning and community tasks while the PXS airdrop is pending. Verified quizzes and approved feedback can earn Community Points during the active 90-day program. Real PXS_CREDIT and PXS_TOKEN issuance remains disabled.</p></article>
         <div class="content-grid pxs-task-info-grid">
           <article class="panel">${panelHead('HYBRID REWARD MODEL', 'How free participation is planned', 'POLICY PENDING')}<div class="pxs-info-row"><span>Daily base credit</span><b>Rate pending</b></div><div class="pxs-info-row"><span>Participation bonus</span><b>Rules pending</b></div><div class="pxs-info-row"><span>Invite commission</span><b>Qualified referrals</b></div><button class="text-btn" type="button" data-page="rewards">Review reward model <span>→</span></button></article>
