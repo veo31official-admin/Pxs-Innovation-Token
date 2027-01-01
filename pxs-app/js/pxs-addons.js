@@ -111,14 +111,14 @@
 
   const views = {
     tasks: () => `
-      <section class="pxs-addon-stack">
+      <section class="pxs-addon-stack pxs-tasks-page">
         <div class="pxs-task-sync" role="status" aria-live="polite">
-          <span id="pxsTaskSnapshotStatus">Loading account data…</span>
-          <button class="text-btn" type="button" data-action="tasks-refresh">Refresh account data</button>
+          <span id="pxsTaskSnapshotStatus">Loading your account…</span>
+          <button class="text-btn" type="button" data-action="tasks-refresh">Refresh</button>
         </div>
 
         <article class="panel pxs-node-work" id="pxsNodeWorkPanel">
-          <div class="pxs-node-work-head"><div><span class="eyebrow">PXS PROOF-OF-WORK · LIVE NODE</span><h2>Node Activity</h2><p>Start a server-issued SHA-256 challenge and watch your browser node work.</p></div><span class="pxs-node-state" id="pxsNodeState"><i></i> NODE STANDBY</span></div>
+          <div class="pxs-node-work-head"><div><span class="eyebrow">PXS PROOF-OF-WORK · LIVE NODE</span><h2>Node Activity</h2><p>Run a server-issued SHA-256 participation challenge and follow your node activity.</p></div><span class="pxs-node-state" id="pxsNodeState"><i></i> NODE STANDBY</span></div>
           <div class="pxs-node-work-grid">
             <div class="pxs-cube-stage" id="pxsCubeStage" aria-label="PXS node cube visualization">
               <div class="pxs-cube-aura"></div><div class="pxs-cube-orbit pxs-cube-orbit-one"></div><div class="pxs-cube-orbit pxs-cube-orbit-two"></div>
@@ -131,18 +131,20 @@
           <div class="pxs-node-controls"><button class="primary-btn" id="pxsMiningToggle" data-action="participation-start" type="button">Start Node Task</button><button class="text-btn pxs-mining-cancel" id="pxsCancelMining" data-action="participation-cancel" type="button" hidden>Cancel session</button></div>
           <div class="pxs-node-proof-copy" aria-live="polite"><b id="pxsMiningStatus">Ready to participate</b><span id="pxsProofStatus">No active proof</span><small id="pxsMiningHint">Start a node task to receive a unique server challenge. A five-minute minimum session applies.</small></div>
           <div class="pxs-node-compat" aria-hidden="true"><span id="pxsHashrate">—</span><span id="pxsDemoTime">—</span><span id="pxsMiningProgress">PoW</span><span id="pxsMiningRing"></span></div>
-          <p class="pxs-disclaimer">Real browser SHA-256 work is performed for a server-issued challenge and independently verified by PXS. Hash power is local telemetry, not network-wide mining power. This is a pre-launch participation proof, not a live blockchain consensus network. No PXS tokens are minted by this display.</p>
+          <p class="pxs-disclaimer">Browser SHA-256 work is performed for a server-issued challenge and independently verified. Hash power is local telemetry, not network-wide mining power. This is pre-launch participation proof; it does not mint PXS tokens.</p>
         </article>
 
-        <section class="pxs-task-reward-summary" aria-label="Community rewards summary">
+        <section class="pxs-task-reward-summary" aria-label="Community rewards">
+          <header class="pxs-task-section-heading"><span class="eyebrow">YOUR PARTICIPATION</span><h2>Community rewards at a glance</h2><p>Track your Community Points and review the current program rules in one place.</p></header>
           <div class="stats-grid">
-            ${stat('COMMUNITY POINT BALANCE', '<span id="pxsDemoBalance">—</span>', 'Community Points', '✧')}
-            ${stat('EARNED TODAY', '<span id="pxsDemoToday">—</span>', 'Shared 200-point daily cap', '▦')}
-            ${stat('QUALIFIED REFERRALS', '—', 'Manually reviewed invitations', '↗')}
-            ${stat('REAL PXS TOKENS', '0.00', 'No token distributions during this points program', '◇')}
+            ${stat('COMMUNITY POINT BALANCE', '<span id="pxsDemoBalance">—</span>', 'Your points balance', '✧')}
+            ${stat('EARNED TODAY', '<span id="pxsDemoToday">—</span>', 'Daily cap: 200 points', '▦')}
+            ${stat('QUALIFIED REFERRALS', '—', 'Admin-reviewed invitations', '↗')}
+            ${stat('REAL PXS TOKENS', '0.00', 'No token distribution yet', '◇')}
           </div>
           <article class="panel">
-            ${panelHead('90-DAY COMMUNITY PROGRAM', 'Community Points', 'SEPARATE FROM PXS')}
+            ${panelHead('90-DAY COMMUNITY PROGRAM', 'How Community Points work', 'PROGRAM RULES')}
+            <p class="pxs-body-copy">Participate, learn and contribute. Eligible activities can earn non-transferable Community Points while the program is active.</p>
             <div class="pxs-info-row"><span>Program status</span><b id="pxsDemoProgramStatus">Checking status…</b></div>
             <div class="pxs-info-row"><span>Time remaining</span><b id="pxsDemoCountdown">—</b></div>
             <div class="pxs-info-row"><span>Daily claim</span><b>10 points</b></div>
@@ -151,26 +153,32 @@
             <div class="pxs-info-row"><span>Knowledge quiz</span><b>25 points</b></div>
             <div class="pxs-info-row"><span>Approved feedback</span><b>50 points</b></div>
             <div class="pxs-info-row"><span>Daily maximum</span><b>200 points</b></div>
-            <p class="pxs-disclaimer">Community Points have no monetary value. They are not PXS_CREDIT or PXS_TOKEN, cannot be transferred or withdrawn, and will not automatically convert at launch. Real token distribution remains disabled.</p>
+            <p class="pxs-disclaimer">Community Points have no monetary value. They are separate from PXS_CREDIT and PXS_TOKEN, cannot be transferred or withdrawn, and do not automatically convert at launch. Real token distribution remains disabled.</p>
           </article>
-          <article class="panel">
-            ${panelHead('DAILY POINTS CLAIM', 'Daily Community Points Claim', 'ONE CLAIM PER UTC DAY')}
-            <p class="pxs-body-copy" id="pxsDemoClaimStatus">The 90-day Community Points program is not active yet.</p>
-            <button class="primary-btn pxs-addon-full" data-action="demo-claim-daily" type="button" disabled id="pxsDemoClaimButton">Daily points claim unavailable</button>
-          </article>
-          <article class="panel transactions">
-            ${panelHead('POINTS ACTIVITY', 'Community Points history', 'POINTS LEDGER')}
-            <div id="pxsDemoLedger">${empty('No points earned yet', 'Verified activities will appear here when the program is active.', '✧')}</div>
-          </article>
+          <div class="content-grid">
+            <article class="panel">
+              ${panelHead('DAILY CLAIM', 'Collect your daily points', 'ONE CLAIM PER UTC DAY')}
+              <p class="pxs-body-copy" id="pxsDemoClaimStatus">The 90-day Community Points program is not active yet.</p>
+              <button class="primary-btn pxs-addon-full" data-action="demo-claim-daily" type="button" disabled id="pxsDemoClaimButton">Daily points claim unavailable</button>
+            </article>
+            <article class="panel transactions">
+              ${panelHead('YOUR HISTORY', 'Community Points activity', 'POINTS LEDGER')}
+              <div id="pxsDemoLedger">${empty('No points earned yet', 'Verified activity will appear here when the program is active.', '✧')}</div>
+            </article>
+          </div>
         </section>
 
-        <article class="panel pxs-task-intro">${panelHead('PXS COMMUNITY PROGRAM', 'Tasks & Earn Center', 'PRE-AIRDROP')}<p class="pxs-body-copy">Complete learning and community tasks while the PXS airdrop is pending. Verified quizzes and approved feedback can earn Community Points during the active 90-day program. Real PXS_CREDIT and PXS_TOKEN issuance remains disabled.</p></article>
-        <div class="content-grid pxs-task-info-grid">
-          <article class="panel">${panelHead('HYBRID REWARD MODEL', 'How free participation is planned', 'POLICY PENDING')}<div class="pxs-info-row"><span>Daily base credit</span><b>Rate pending</b></div><div class="pxs-info-row"><span>Participation bonus</span><b>Rules pending</b></div><div class="pxs-info-row"><span>Invite commission</span><b>Qualified referrals</b></div><button class="text-btn" type="button" data-page="rewards">Review reward model <span>→</span></button></article>
-          <article class="panel">${panelHead('INVITE & EARN', 'Grow the PXS community', 'REFERRAL TRACKING LIVE')}<p class="pxs-body-copy">Referral links and registration attribution are connected. Invitations enter the owner review queue; commission credits remain disabled until the PXS reward policy is approved.</p><button class="text-btn" type="button" data-page="affiliate">Open affiliate center <span>→</span></button></article>
-          <article class="panel">${panelHead('PXS COMMUNITY OPPORTUNITIES', 'Job Fair', 'CAREER OPPORTUNITIES')}<p class="pxs-body-copy">Explore opportunities, discover career pathways and connect with the PXS community through the member Job Fair.</p><a class="primary-btn" href="/job-fair.html">Explore the Job Fair <span>↗</span></a></article>
-        </div>
-        <div id="pxsTasksList" class="pxs-addon-stack"><div class="empty-state"><b>Loading tasks…</b><span>Checking task availability.</span></div></div>
+        <article class="panel pxs-task-intro">
+          ${panelHead('TAKE PART', 'Tasks & Earn Center', 'COMMUNITY')}
+          <p class="pxs-body-copy">Build your knowledge and help improve the PXS community. Complete available tasks, submit useful feedback and check back for new opportunities. Eligible submissions are reviewed before points are awarded.</p>
+        </article>
+        <div id="pxsTasksList" class="pxs-addon-stack"><div class="empty-state"><b>Loading community tasks…</b><span>Checking which activities are available to you.</span></div></div>
+
+        <article class="panel pxs-task-jobfair">
+          ${panelHead('COMMUNITY OPPORTUNITIES', 'Explore the PXS Job Fair', 'CAREER CONNECTIONS')}
+          <p class="pxs-body-copy">Discover career opportunities, explore roles and connect with the wider PXS community.</p>
+          <a class="primary-btn" href="/job-fair.html">Explore the Job Fair <span>↗</span></a>
+        </article>
       </section>`,
     mining: () => `
       <section class="pxs-addon-stack">
