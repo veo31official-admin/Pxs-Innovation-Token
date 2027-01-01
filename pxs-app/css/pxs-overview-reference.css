@@ -89,3 +89,45 @@
 .pxs-cube-stage.is-video-playing .pxs-node-video { opacity:1 !important; }
 
 
+
+
+/* Compact 2x2 participation cards — match the smaller reference screenshot. */
+.pxs-task-snapshot { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:14px !important; }
+.pxs-task-snapshot > .stat-card {
+  min-height:218px !important;
+  padding:23px 25px !important;
+  border-radius:26px !important;
+}
+.pxs-task-snapshot .stat-top { font-size:clamp(10px,.92vw,13px) !important; letter-spacing:.14em !important; }
+.pxs-task-snapshot .stat-icon {
+  flex-basis:54px !important; width:54px !important; height:54px !important;
+  border-radius:18px !important; font-size:24px !important;
+}
+.pxs-task-snapshot .stat-value {
+  margin:23px 0 11px !important;
+  font-size:clamp(26px,2.55vw,39px) !important;
+}
+.pxs-task-snapshot .stat-value small { font-size:clamp(11px,1.15vw,16px) !important; }
+.pxs-task-snapshot .stat-value.compact { font-size:clamp(23px,2.25vw,35px) !important; }
+.pxs-task-snapshot .stat-foot { font-size:clamp(11px,1.05vw,15px) !important; }
+@media(max-width:700px) {
+  .pxs-task-snapshot { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:9px !important; }
+  .pxs-task-snapshot > .stat-card { min-height:166px !important; padding:15px 13px !important; border-radius:19px !important; }
+  .pxs-task-snapshot .stat-top { font-size:8px !important; letter-spacing:.09em !important; gap:5px !important; }
+  .pxs-task-snapshot .stat-icon { flex-basis:36px !important; width:36px !important; height:36px !important; border-radius:12px !important; font-size:17px !important; }
+  .pxs-task-snapshot .stat-value { margin:19px 0 8px !important; font-size:clamp(21px,6vw,29px) !important; }
+  .pxs-task-snapshot .stat-value small { display:inline !important; font-size:10px !important; }
+  .pxs-task-snapshot .stat-value.compact { font-size:clamp(18px,5.2vw,25px) !important; }
+  .pxs-task-snapshot .stat-foot { font-size:9px !important; gap:5px !important; }
+  .pxs-task-snapshot .status-warn { font-size:9px !important; gap:5px !important; }
+}
+@media(max-width:360px) {
+  .pxs-task-snapshot > .stat-card { min-height:152px !important; padding:12px 10px !important; }
+  .pxs-task-snapshot .stat-top { font-size:7px !important; }
+  .pxs-task-snapshot .stat-icon { flex-basis:32px !important; width:32px !important; height:32px !important; font-size:15px !important; }
+  .pxs-task-snapshot .stat-value { font-size:20px !important; }
+  .pxs-task-snapshot .stat-value.compact { font-size:17px !important; }
+}
+/* Ensure the pause still yields to the video after the first decoded frame. */
+.pxs-cube-stage.is-video-playing .pxs-node-pause { opacity:0 !important; visibility:hidden !important; }
+.pxs-cube-stage.is-video-playing .pxs-node-video { opacity:1 !important; visibility:visible !important; }
