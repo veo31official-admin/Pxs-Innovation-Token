@@ -506,10 +506,13 @@
   async function startParticipation() {
     const button = document.getElementById('pxsMiningToggle');
     if (button?.disabled) return;
-    // Start the uploaded 14-second PXS node clip directly from the user's tap.
-    const nodeVideo = document.querySelector('#pxsCubeStage .pxs-node-video');
-    document.getElementById('pxsCubeStage')?.classList.remove('is-proof-found', 'is-verified');
-    document.getElementById('pxsCubeStage')?.classList.add('is-running');
+    // Start video immediately in the trusted tap handler. Waiting for loadeddata
+    // before play() loses mobile browser user activation and can leave the pause
+    // artwork visible forever.
+    const nodeStage = document.getElementById('pxsCubeStage');
+    const nodeVideo = nodeStage?.querySelector('.pxs-node-video');
+    nodeStage?.classList.remove('is-proof-found', 'is-verified');
+    nodeStage?.classList.add('is-running');
     if (nodeVideo) {
       nodeVideo.muted = true;
       nodeVideo.defaultMuted = true;
@@ -519,26 +522,14 @@
       nodeVideo.setAttribute('webkit-playsinline', '');
       nodeVideo.loop = true;
       nodeVideo.preload = 'auto';
-      // Do not set currentTime until metadata is available: on mobile this can
-      // throw before play() and leave the pause image permanently visible.
-      const beginPlayback = () => {
-        try { nodeVideo.currentTime = 0; } catch (_) {}
-        const playback = nodeVideo.play();
-        if (playback && typeof playback.catch === 'function') {
-          playback.catch(error => {
-            console.warn('[PXS Node] Playback attempt failed:', error?.name || error);
-            nodeVideo.load();
-            const retry = () => nodeVideo.play().catch(retryError => {
-              console.error('[PXS Node] MP4 playback failed:', retryError?.name || retryError);
-            });
-            nodeVideo.addEventListener('canplay', retry, { once: true });
-          });
-        }
-      };
-      if (nodeVideo.readyState >= 2) beginPlayback();
-      else {
-        nodeVideo.addEventListener('loadeddata', beginPlayback, { once: true });
-        nodeVideo.load();
+      nodeVideo.pause();
+      try { nodeVideo.currentTime = 0; } catch (_) {}
+      const playback = nodeVideo.play();
+      if (playback && typeof playback.catch === 'function') {
+        playback.catch(error => {
+          console.error('[PXS Node] Immediate MP4 playback failed:', error?.name || error, nodeVideo.currentSrc || nodeVideo.src);
+          setText('pxsMiningHint', 'Node animation could not play. Check your connection and reload the page.');
+        });
       }
     }
     if (button) { button.disabled = true; button.textContent = 'Connecting to PXS…'; }
@@ -552,6 +543,7 @@
       if (!await requireUser()) {
         document.getElementById('pxsCubeStage')?.classList.remove('is-running', 'is-video-playing');
         nodeVideo?.pause();
+        nodeStage?.classList.remove('is-running', 'is-video-playing');
         setText('pxsNodeState', 'SIGN-IN REQUIRED');
         setText('pxsNodeActivityText', 'Sign in before starting a node session.');
         setText('pxsNodeProofState', 'WAITING');
@@ -587,7 +579,8 @@
     } catch (e) {
       if (button?.isConnected) { button.disabled = false; button.dataset.action = 'participation-start'; button.textContent = 'Retry participation'; }
       document.getElementById('pxsCubeStage')?.classList.remove('is-running', 'is-proof-found', 'is-video-playing');
-      nodeVideo?.pause();
+      // Keep the visual node clip running if the rewards API is unavailable;
+      // the UI still reports the failed session and does not claim mining started.
       setText('pxsNodeState', 'NODE STANDBY');
       setText('pxsNodeActivityText', 'Node is idle. Start again when ready.');
       setText('pxsNodeProofState', 'WAITING');
