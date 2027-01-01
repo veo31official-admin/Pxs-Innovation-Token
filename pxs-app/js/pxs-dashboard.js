@@ -277,7 +277,52 @@
     const action = status === "qualified" ? "admin_qualify_referral" : "admin_reject_referral";
     return rewardsApi(action, {referral_id: referralId, ...(reason ? {reason} : {})});
   }
+  // Temporary frontend-only task experience. The verified rewards API remains
+  // intact below and can be re-enabled after the live submission flow is repaired.
+  const PXS_TASKS_FRONTEND_PREVIEW = true;
+  function renderTaskExperience(host) {
+    host.innerHTML = `
+      <article class="panel pxs-task-card pxs-task-form">
+        <div class="pxs-task-top"><div><span class="eyebrow">KNOWLEDGE CHALLENGE</span><h3>Understanding the PXS Community Program</h3></div><span class="tag tag-muted">AVAILABLE</span></div>
+        <p class="pxs-body-copy">Test your understanding of the PXS pre-launch community and its participation framework.</p>
+        <p class="pxs-task-question">Are Community Points the same as transferable PXS tokens?</p>
+        <label class="pxs-task-field"><span>Your answer</span><input class="pxs-input" id="pxsPreviewKnowledgeAnswer" type="text" maxlength="1000" autocomplete="off" placeholder="Type your answer"></label>
+        <div class="pxs-task-bottom"><span>25 Community Points · subject to program verification</span><button class="primary-btn" type="button" data-preview-task="knowledge">Check answer</button></div>
+        <p class="pxs-task-hint" id="pxsPreviewKnowledgeStatus" aria-live="polite"></p>
+      </article>
+      <article class="panel pxs-task-card pxs-task-form">
+        <div class="pxs-task-top"><div><span class="eyebrow">COMMUNITY CONTRIBUTION</span><h3>Help Improve the PXS Experience</h3></div><span class="tag tag-muted">AVAILABLE</span></div>
+        <p class="pxs-body-copy">Share a thoughtful suggestion that could make the PXS platform easier to use, more useful or more welcoming to new members.</p>
+        <label class="pxs-task-field"><span>Your feedback</span><textarea class="pxs-input" id="pxsPreviewFeedbackAnswer" rows="4" minlength="10" maxlength="1000" placeholder="Share your suggestion or feedback…"></textarea></label>
+        <div class="pxs-task-bottom"><span>50 Community Points · subject to review</span><button class="primary-btn" type="button" data-preview-task="feedback">Submit feedback</button></div>
+        <p class="pxs-task-hint" id="pxsPreviewFeedbackStatus" aria-live="polite"></p>
+      </article>
+      <article class="panel pxs-task-card pxs-task-form">
+        <div class="pxs-task-top"><div><span class="eyebrow">DAILY ENGAGEMENT</span><h3>Explore the PXS Learning Center</h3></div><span class="tag tag-muted">AVAILABLE</span></div>
+        <p class="pxs-body-copy">Explore the learning resources and become familiar with the PXS ecosystem, its goals and community guidelines.</p>
+        <div class="pxs-task-bottom"><span>Learning activity</span><a class="primary-btn" href="/knowledge.html">Explore resources</a></div>
+      </article>`;
+    host.querySelectorAll('[data-preview-task]').forEach(button => button.addEventListener('click', () => {
+      const kind = button.dataset.previewTask;
+      const field = document.getElementById(kind === 'knowledge' ? 'pxsPreviewKnowledgeAnswer' : 'pxsPreviewFeedbackAnswer');
+      const status = document.getElementById(kind === 'knowledge' ? 'pxsPreviewKnowledgeStatus' : 'pxsPreviewFeedbackStatus');
+      const value = field?.value?.trim() || '';
+      if (!value || (kind === 'feedback' && value.length < 10)) {
+        if (status) status.textContent = kind === 'feedback' ? 'Please enter at least 10 characters of feedback.' : 'Please enter your answer to continue.';
+        field?.focus();
+        return;
+      }
+      if (status) status.textContent = 'Your response is ready. Live task submission is temporarily unavailable; nothing has been sent or saved.';
+    }));
+  }
+
   async function loadTasks() {
+    const host = document.getElementById('pxsTasksList');
+    if (PXS_TASKS_FRONTEND_PREVIEW) {
+      if (host) renderTaskExperience(host);
+      setText('pxsTaskSnapshotStatus', 'Community activities');
+      return true;
+    }
     const host = document.getElementById('pxsTasksList');
     if (!host) return false;
     host.innerHTML = '<div class="empty-state"><b>Loading tasks…</b><span>Checking verified task availability.</span></div>';
