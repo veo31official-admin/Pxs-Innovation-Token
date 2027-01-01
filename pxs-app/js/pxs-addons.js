@@ -133,28 +133,7 @@
           <div class="pxs-node-compat" aria-hidden="true"><span id="pxsHashrate">—</span><span id="pxsDemoTime">—</span><span id="pxsMiningProgress">PoW</span><span id="pxsMiningRing"></span></div>
           <p class="pxs-disclaimer">Real browser SHA-256 work is performed for a server-issued challenge and independently verified by PXS. Hash power is local telemetry, not network-wide mining power. This is a pre-launch participation proof, not a live blockchain consensus network. No PXS tokens are minted by this display.</p>
         </article>
-                <section class="stats-grid pxs-task-snapshot" aria-label="Participation account snapshot">
-          <article class="stat-card stat-featured">
-            <div class="stat-top"><span>PARTICIPATION CREDITS</span><span class="stat-icon" aria-hidden="true">◇</span></div>
-            <div class="stat-value" id="pxsOverviewCreditBalance">0.00 <small>PXS_CREDIT</small></div>
-            <div class="stat-foot"><span class="muted">Off-chain participation credits</span></div>
-          </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>PARTICIPATION STATUS</span><span class="stat-icon" aria-hidden="true">ϟ</span></div>
-            <div class="stat-value compact" id="pxsOverviewParticipationStatus">Not active</div>
-            <div class="stat-foot"><span class="status-warn" id="pxsOverviewParticipationNote"><i></i> Awaiting launch</span></div>
-          </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>ACCOUNT NODE</span><span class="stat-icon" aria-hidden="true">▦</span></div>
-            <div class="stat-value" id="pxsNodeCount">00 <small>/ 01</small></div>
-            <div class="stat-foot"><span class="muted" id="pxsNodeActivity">Account session</span><span class="status-node" id="pxsOverviewNodeStatus">OFFLINE</span></div>
-          </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>DAILY CREDIT</span><span class="stat-icon" aria-hidden="true">✧</span></div>
-            <div class="stat-value compact" id="pxsOverviewDailyCredit">Disabled</div>
-            <div class="stat-foot"><span class="muted" id="pxsOverviewDailyCreditNote">Reward policy is disabled</span></div>
-          </article>
-        </section>
+
         <article class="panel pxs-task-intro">${panelHead('PXS COMMUNITY PROGRAM', 'Tasks & Earn Center', 'PRE-AIRDROP')}<p class="pxs-body-copy">Complete learning and community tasks while the PXS airdrop is pending. Verified quizzes and approved feedback can earn Community Points during the active 90-day program. Real PXS_CREDIT and PXS_TOKEN issuance remains disabled.</p><div class="pxs-task-shortcuts"><button class="outline-btn" type="button" data-page="mining">Open proof-of-work session</button><button class="outline-btn" type="button" data-page="affiliate">Invite friends</button></div></article>
         <div id="pxsTasksList" class="pxs-addon-stack"><div class="empty-state"><b>Loading tasks…</b><span>Checking task availability.</span></div></div>
       </section>`,
