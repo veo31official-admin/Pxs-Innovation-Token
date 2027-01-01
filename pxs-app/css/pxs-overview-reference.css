@@ -131,3 +131,67 @@
 /* Ensure the pause still yields to the video after the first decoded frame. */
 .pxs-cube-stage.is-video-playing .pxs-node-pause { opacity:0 !important; visibility:hidden !important; }
 .pxs-cube-stage.is-video-playing .pxs-node-video { opacity:1 !important; visibility:visible !important; }
+
+
+/* Final Tasks layout: remove the four artwork backgrounds and restore the
+   original rounded blue/cyan cards in a compact 2-by-2 grid. */
+.pxs-addon-stack > .pxs-task-snapshot,
+.pxs-task-snapshot {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  align-items:stretch !important;
+  width:100% !important;
+  gap:14px !important;
+  margin:0 !important;
+}
+.pxs-task-snapshot > .stat-card {
+  position:relative !important;
+  display:flex !important;
+  flex-direction:column !important;
+  min-width:0 !important;
+  min-height:clamp(170px,19vw,245px) !important;
+  aspect-ratio:1.22 / 1 !important;
+  padding:clamp(14px,2vw,25px) !important;
+  overflow:hidden !important;
+  border:1px solid rgba(83,173,222,.32) !important;
+  border-radius:clamp(18px,2vw,28px) !important;
+  background-image:none !important;
+  background:linear-gradient(145deg,#123653 0%,#0c2743 58%,#0a2038 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(172,225,255,.08),0 9px 24px rgba(0,0,0,.18) !important;
+}
+.pxs-task-snapshot > .stat-card::before { display:none !important; content:none !important; }
+.pxs-task-snapshot > .stat-card:nth-child(1) { background:linear-gradient(145deg,#143b5b,#0b2541) !important; }
+.pxs-task-snapshot > .stat-card:nth-child(2) { background:linear-gradient(145deg,#122f4c,#0a2039) !important; }
+.pxs-task-snapshot > .stat-card:nth-child(3) { background:linear-gradient(145deg,#102e4a,#091f35) !important; }
+.pxs-task-snapshot > .stat-card:nth-child(4) { background:linear-gradient(145deg,#123653,#0b2542) !important; }
+.pxs-task-snapshot > .stat-card > * { position:relative !important; z-index:1 !important; }
+.pxs-task-snapshot .stat-top { display:flex !important; align-items:center !important; justify-content:space-between !important; gap:8px !important; }
+.pxs-task-snapshot .stat-icon {
+  flex:0 0 clamp(34px,4vw,54px) !important;
+  width:clamp(34px,4vw,54px) !important;
+  height:clamp(34px,4vw,54px) !important;
+  display:grid !important; place-items:center !important;
+  border-radius:clamp(11px,1.4vw,18px) !important;
+  color:#42caff !important;
+  border:1px solid rgba(52,199,255,.42) !important;
+  background:rgba(20,107,151,.16) !important;
+}
+.pxs-task-snapshot .stat-value { margin:clamp(14px,2vw,24px) 0 9px !important; }
+.pxs-task-snapshot .stat-foot { margin-top:auto !important; }
+@media(max-width:700px) {
+  .pxs-addon-stack > .pxs-task-snapshot,
+  .pxs-task-snapshot { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:9px !important; }
+  .pxs-task-snapshot > .stat-card {
+    min-height:clamp(145px,37vw,190px) !important;
+    aspect-ratio:1.12 / 1 !important;
+    padding:13px 11px !important;
+    border-radius:19px !important;
+  }
+  .pxs-task-snapshot .stat-top { font-size:clamp(7px,2vw,10px) !important; letter-spacing:.08em !important; }
+  .pxs-task-snapshot .stat-icon { flex-basis:34px !important; width:34px !important; height:34px !important; font-size:16px !important; }
+  .pxs-task-snapshot .stat-value { margin:16px 0 8px !important; font-size:clamp(20px,5.6vw,29px) !important; }
+  .pxs-task-snapshot .stat-value small { display:inline !important; font-size:clamp(9px,2.3vw,12px) !important; }
+  .pxs-task-snapshot .stat-value.compact { font-size:clamp(17px,4.8vw,24px) !important; }
+  .pxs-task-snapshot .stat-foot { font-size:clamp(8px,2vw,10px) !important; line-height:1.35 !important; }
+  .pxs-task-snapshot .status-warn { font-size:clamp(8px,2vw,10px) !important; }
+}
