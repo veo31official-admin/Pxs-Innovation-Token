@@ -279,7 +279,7 @@
   }
   // Temporary frontend-only task experience. The verified rewards API remains
   // intact below and can be re-enabled after the live submission flow is repaired.
-  const PXS_TASKS_FRONTEND_PREVIEW = true;
+  const PXS_TASKS_FRONTEND_PREVIEW = false;
   function renderTaskExperience(host) {
     host.innerHTML = `
       <article class="panel pxs-task-card pxs-task-form">
