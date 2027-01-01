@@ -284,6 +284,18 @@
     try {
       if (!client()) throw new Error('Sign in to access tasks.');
       const response = await rewardsApi('tasks_list');
+      // The daily-claim control was hard-disabled in the Tasks markup. Reflect
+      // the server's authoritative 90-day program window instead.
+      const claimButton = document.getElementById('pxsDemoClaimButton');
+      const claimActive = Boolean(response.demo_program_active);
+      if (claimButton) {
+        claimButton.disabled = !claimActive;
+        claimButton.textContent = claimActive ? 'Claim 10 Community Points' : 'Daily points claim unavailable';
+      }
+      setText('pxsDemoClaimStatus', claimActive
+        ? 'Your daily Community Points claim is available. One claim per UTC day; points are not PXS tokens.'
+        : 'The 90-day Community Points program is not currently active.');
+      setText('pxsDemoProgramStatus', claimActive ? 'Active' : 'Not active');
       const tasks = response.tasks || [];
       if (!tasks.length) {
         host.innerHTML = '<div class="empty-state"><b>No active tasks</b><span>New verified tasks will appear here.</span></div>';
@@ -299,8 +311,11 @@
         const responseField = task.task_type === 'quiz'
           ? '<label class="pxs-task-field"><span>Your answer</span><small class="pxs-task-hint">Answer in one word, for example yes or no.</small><input id="pxsTaskResponse_' + taskCode + '" name="response" class="pxs-input" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="1000" required placeholder="Type your answer" ' + (done ? 'disabled' : '') + '></label>'
           : '<label class="pxs-task-field"><span>Your feedback</span><textarea id="pxsTaskResponse_' + taskCode + '" name="response" class="pxs-input" rows="4" minlength="10" maxlength="1000" required autocomplete="off" autocapitalize="sentences" spellcheck="true" placeholder="Describe your suggestion or issue (at least 10 characters)" ' + (done ? 'disabled' : '') + '></textarea></label>';
-        const question = task.quiz_question ? '<p class="pxs-task-question">' + escapeHtml(task.quiz_question) + '</p>' : '';
-        return '<form class="panel pxs-task-card pxs-task-form" data-task-form data-task-code="' + taskCode + '" data-task-type="' + escapeHtml(task.task_type) + '" novalidate><div class="pxs-task-top"><div><span class="eyebrow">' + (task.task_type === 'quiz' ? 'KNOWLEDGE TASK' : 'COMMUNITY TASK') + '</span><h3>' + escapeHtml(task.title) + '</h3></div><span class="tag tag-muted">' + escapeHtml(statusLabel) + '</span></div><p class="pxs-body-copy">' + escapeHtml(task.description) + '</p><p class="pxs-task-instructions">' + escapeHtml(task.instructions) + '</p>' + question + responseField + '<div class="pxs-task-bottom"><span>' + (Number(task.demo_points) > 0 ? Number(task.demo_points) + ' Community Points after verification' : 'Points currently unavailable') + '</span>' + (done ? '' : '<button class="primary-btn" type="submit">' + (canResubmit ? 'Resubmit feedback' : 'Submit task') + '</button>') + '</div>' + (submission?.review_note ? '<p class="pxs-disclaimer">Review note: ' + escapeHtml(submission.review_note) + '</p>' : '') + '<p class="pxs-disclaimer">Community Points have no monetary value and are not PXS tokens.</p></form>';
+        const question = task.quiz_question
+          ? '<p class="pxs-task-question">' + escapeHtml(task.quiz_question) + '</p>' +
+            (task.task_type === 'quiz' ? '<p class="pxs-task-hint">Tip: PXS_CREDIT is an off-chain participation balance. It is not a transferable ERC-20 token.</p>' : '')
+          : '';
+        return '<form class="panel pxs-task-card pxs-task-form" data-task-form data-task-code="' + taskCode + '" data-task-type="' + escapeHtml(task.task_type) + '" novalidate><div class="pxs-task-top"><div><span class="eyebrow">' + (task.task_type === 'quiz' ? 'KNOWLEDGE TASK' : 'COMMUNITY TASK') + '</span><h3>' + escapeHtml(task.title) + '</h3></div><span class="tag tag-muted">' + escapeHtml(statusLabel) + '</span></div><p class="pxs-body-copy">' + escapeHtml(task.description) + '</p><p class="pxs-task-instructions">' + escapeHtml(task.instructions) + '</p>' + question + responseField + '<div class="pxs-task-bottom"><span>' + (Number(task.demo_points) > 0 ? Number(task.demo_points) + ' Community Points after verification' : 'Points currently unavailable') + '</span>' + (done ? '' : '<button class="primary-btn" type="submit">' + (canResubmit ? 'Resubmit feedback' : task.task_type === 'quiz' ? 'Check answer' : 'Submit for review') + '</button>') + '</div>' + (submission?.review_note ? '<p class="pxs-disclaimer">Review note: ' + escapeHtml(submission.review_note) + '</p>' : '') + '<p class="pxs-disclaimer">Community Points have no monetary value and are not PXS tokens.</p></form>';
       }).join('');
       host.querySelectorAll('[data-task-form]').forEach(form => {
         form.addEventListener('submit', event => {
