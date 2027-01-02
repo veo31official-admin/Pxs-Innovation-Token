@@ -257,7 +257,7 @@ const taskCss = await read("css/app.css");
 assert.ok(taskDashboard.includes("data-task-form"), "task cards expose a stable task container");
 assert.ok(taskDashboard.includes('type="button" data-task-submit'), "task action uses a non-submit button to prevent native page navigation");
 assert.ok(taskDashboard.includes("document.addEventListener('click', event =>"), "task actions use a delegated click handler");
-assert.ok(taskDashboard.includes("window.addEventListener(type, event =>"), "task answer inputs are protected from dashboard-wide click handlers");
+assert.doesNotMatch(taskDashboard, /window\\.addEventListener\\(type, event =>/, "task fields must retain native mobile pointer, touch, focus and keyboard events");
 assert.ok(taskDashboard.includes("submitTask(form.dataset.taskCode, button, form)"), "task submit reads the task-local response");
 assert.ok(!taskDashboard.includes("form.addEventListener('submit'"), "task cards do not rely on per-form native submit handlers");
 assert.ok(!taskDashboard.includes("document.addEventListener('submit'"), "task actions cannot fall through to native form navigation");
