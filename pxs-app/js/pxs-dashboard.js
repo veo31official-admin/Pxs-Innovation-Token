@@ -80,7 +80,14 @@
       const nodeStage = document.getElementById('pxsCubeStage');
       const nodeVideo = nodeStage?.querySelector('.pxs-node-video');
       if (nodeStage) nodeStage.classList.toggle('is-running', Boolean(activeSessionId));
-      if (activeSessionId && nodeVideo) nodeVideo.play().catch(() => {});
+      if (activeSessionId && nodeVideo) {
+        nodeVideo.muted = true;
+        nodeVideo.playsInline = true;
+        nodeVideo.play().then(() => {
+          nodeStage?.classList.add('is-video-playing');
+          nodeVideo.dataset.pxsPlayback = 'playing';
+        }).catch(() => nodeStage?.classList.remove('is-video-playing'));
+      }
       sessionStartedAt = active?.started_at ? Date.parse(active.started_at) : null;
       powChallenge = nextChallenge;
       if (active?.pow_required && powChallenge) startPowWorker(powChallenge, active.pow_difficulty_bits || 16);
@@ -577,8 +584,14 @@
       nodeVideo.pause();
       try { nodeVideo.currentTime = 0; } catch (_) {}
       const playback = nodeVideo.play();
-      if (playback && typeof playback.catch === 'function') {
-        playback.catch(error => {
+      if (playback && typeof playback.then === 'function') {
+        playback.then(() => {
+          // The CSS poster/video switch must not depend only on a media event
+          // listener installed by the separate add-ons script.
+          nodeStage?.classList.add('is-video-playing');
+          nodeVideo.dataset.pxsPlayback = 'playing';
+        }).catch(error => {
+          nodeStage?.classList.remove('is-video-playing');
           console.error('[PXS Node] Immediate MP4 playback failed:', error?.name || error, nodeVideo.currentSrc || nodeVideo.src);
           setText('pxsMiningHint', 'Node animation could not play. Check your connection and reload the page.');
         });
