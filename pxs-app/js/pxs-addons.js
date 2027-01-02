@@ -53,6 +53,14 @@
       if (document.visibilityState === 'visible' && !video.ended && video.paused) play();
     });
     const stage = video.closest('.pxs-cube-stage');
+    // The video may finish loading before the user starts a task. Watch the
+    // stage state so playback is retried at the moment is-running is applied.
+    if (stage && !stage.dataset.pxsVideoStateObserver) {
+      stage.dataset.pxsVideoStateObserver = '1';
+      new MutationObserver(() => {
+        if (stage.classList.contains('is-running') && video.paused) play();
+      }).observe(stage, { attributes: true, attributeFilter: ['class'] });
+    }
     video.addEventListener('playing', () => {
       stage?.classList.add('is-video-playing');
       video.dataset.pxsPlayback = 'playing';
