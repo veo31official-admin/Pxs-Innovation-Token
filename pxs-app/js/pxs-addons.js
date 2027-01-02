@@ -4,23 +4,6 @@
 (() => {
   'use strict';
 
-  // Discourage casual image saving from the member dashboard. This is a UI
-  // deterrent only; public image URLs remain retrievable by determined users.
-  document.addEventListener('contextmenu', event => {
-    if (event.target instanceof Element && event.target.closest('img, picture, svg image')) event.preventDefault();
-  }, true);
-  document.addEventListener('dragstart', event => {
-    if (event.target instanceof Element && event.target.closest('img, picture, svg image')) event.preventDefault();
-  }, true);
-  // Block explicit download links only; ordinary image links (for example the Job Fair
-  // poster's full-size view) must remain usable.
-  document.addEventListener('click', event => {
-    const link = event.target instanceof Element ? event.target.closest('a[download]') : null;
-    if (!link) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-  }, true);
-
   // Local HTML-escaping helper; the dashboard's copy is private to its own script.
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
