@@ -19,6 +19,7 @@ const browserScripts = [
   "js/pxs-official-news.js",
   "js/pxs-sidebar.js",
   "js/pxs-productivity.js",
+  "js/image-protection.js",
   "service-worker.js",
   "workers/pxs-guide-ai/worker.js"
 ];
