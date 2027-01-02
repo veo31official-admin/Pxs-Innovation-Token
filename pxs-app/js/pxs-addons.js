@@ -59,6 +59,8 @@
     });
     video.addEventListener('pause', () => {
       stage?.classList.remove('is-video-playing');
+      const toggle = stage?.querySelector('.pxs-node-preview-toggle');
+      if (toggle) { toggle.textContent = '▶ Play animation'; toggle.setAttribute('aria-label', 'Play node animation'); toggle.setAttribute('aria-pressed', 'false'); }
       if (video.dataset.pxsPlayback !== 'error') video.dataset.pxsPlayback = 'paused';
     });
     // Keep the uploaded pause artwork visible until the user starts a node task.
@@ -123,7 +125,7 @@
             <div class="pxs-cube-stage" id="pxsCubeStage" aria-label="PXS node cube visualization">
               <div class="pxs-cube-aura"></div><div class="pxs-cube-orbit pxs-cube-orbit-one"></div><div class="pxs-cube-orbit pxs-cube-orbit-two"></div>
               <svg class="pxs-node-network" viewBox="0 0 320 260" role="img" aria-label="Connected node graph"><g class="pxs-network-lines" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M26 132 76 55 135 34 194 52 278 38 294 111 270 198 204 226 126 217 51 194 26 132 135 34 160 129 204 226 76 55 126 217 278 38 160 129 294 111 51 194 194 52 270 198 76 55 294 111 26 132 204 226"/><path d="M76 55 194 52 270 198 126 217 26 132 278 38 204 226 51 194 160 129 294 111"/></g><g class="pxs-network-dots" fill="currentColor"><circle cx="26" cy="132" r="3"/><circle cx="76" cy="55" r="3"/><circle cx="135" cy="34" r="3"/><circle cx="194" cy="52" r="3"/><circle cx="278" cy="38" r="3"/><circle cx="294" cy="111" r="3"/><circle cx="270" cy="198" r="3"/><circle cx="204" cy="226" r="3"/><circle cx="126" cy="217" r="3"/><circle cx="51" cy="194" r="3"/><circle cx="160" cy="129" r="4"/></g></svg>
-              <img class="pxs-node-pause" src="/assets/new-node-pause.jpg?v=node-pause-20261231-1" alt="PXS node paused" loading="eager"><video class="pxs-node-video" src="/assets/video/new-node-fixed.mp4?v=pow-fixed-20261231-1" muted loop playsinline webkit-playsinline preload="metadata" aria-label="Animated PXS SHA-256 proof-of-work node"></video><span class="pxs-cube-caption">PXS NODE · SHA-256</span>
+              <img class="pxs-node-pause" src="/assets/new-node-pause.jpg?v=node-pause-20261231-1" alt="PXS node paused" loading="eager"><video class="pxs-node-video" src="/assets/video/new-node-fixed.mp4?v=pow-fixed-20261231-1" muted loop playsinline webkit-playsinline preload="metadata" aria-label="Animated PXS SHA-256 proof-of-work node"></video><button class="pxs-node-preview-toggle" type="button" data-action="node-video-toggle" aria-label="Play node animation" aria-pressed="false">▶ Play animation</button><span class="pxs-cube-caption">PXS NODE · SHA-256</span>
             </div>
             <div class="pxs-node-readouts"><div class="pxs-node-readout"><span>HASH POWER</span><b id="pxsNodeHashrate">0 H/s</b><small>Local browser telemetry</small></div><div class="pxs-node-readout"><span>HASHES PROCESSED</span><b id="pxsNodeHashes">0</b><small>Current challenge search</small></div><div class="pxs-node-readout"><span>SESSION RUNTIME</span><b id="pxsNodeRuntime">00:00</b><small>Server session clock</small></div><div class="pxs-node-readout"><span>PROOF STATUS</span><b id="pxsNodeProofState">WAITING</b><small>Server verification required</small></div></div>
           </div>
@@ -659,6 +661,31 @@
 
   function handleAction(action, actionEl = null) {
     switch (action) {
+      case 'node-video-toggle': {
+        const stage = document.getElementById('pxsCubeStage');
+        const video = stage?.querySelector('.pxs-node-video');
+        const toggle = stage?.querySelector('.pxs-node-preview-toggle');
+        if (!stage || !video || !toggle) break;
+        if (video.paused) {
+          video.muted = true;
+          video.play().then(() => {
+            stage.classList.add('is-video-playing');
+            toggle.textContent = 'Ⅱ Pause animation';
+            toggle.setAttribute('aria-label', 'Pause node animation');
+            toggle.setAttribute('aria-pressed', 'true');
+          }).catch(() => {
+            toggle.textContent = '▶ Retry animation';
+            if (typeof window.notify === 'function') window.notify('Node video could not play. Please check your connection and try again.');
+          });
+        } else {
+          video.pause();
+          stage.classList.remove('is-video-playing');
+          toggle.textContent = '▶ Play animation';
+          toggle.setAttribute('aria-label', 'Play node animation');
+          toggle.setAttribute('aria-pressed', 'false');
+        }
+        break;
+      }
       case 'node-interest': window.PXSApp?.registerNodeInterest?.(); break;
       case 'send': informationModal('Send PXS', 'A wallet connection and verified transaction service are not configured. Sending tokens is unavailable.'); break;
       case 'receive': informationModal('Receive PXS', 'No wallet is connected, so there is no receiving address or QR code to display.'); break;
