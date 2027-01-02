@@ -12,15 +12,13 @@
   document.addEventListener('dragstart', event => {
     if (event.target instanceof Element && event.target.closest('img, picture, svg image')) event.preventDefault();
   }, true);
+  // Block explicit download links only; ordinary image links (for example the Job Fair
+  // poster's full-size view) must remain usable.
   document.addEventListener('click', event => {
-    const link = event.target instanceof Element ? event.target.closest('a[download], a[href]') : null;
+    const link = event.target instanceof Element ? event.target.closest('a[download]') : null;
     if (!link) return;
-    const image = link.querySelector('img');
-    const href = link.getAttribute('href') || '';
-    if (link.hasAttribute('download') || (image && /\\.(?:png|jpe?g|webp|gif|svg)(?:[?#]|$)/i.test(href))) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    }
+    event.preventDefault();
+    event.stopImmediatePropagation();
   }, true);
 
   // Local HTML-escaping helper; the dashboard's copy is private to its own script.
