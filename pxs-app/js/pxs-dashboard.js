@@ -581,8 +581,8 @@
       nodeVideo.setAttribute('webkit-playsinline', '');
       nodeVideo.loop = true;
       nodeVideo.preload = 'auto';
-      nodeVideo.pause();
-      try { nodeVideo.currentTime = 0; } catch (_) {}
+      // The muted preview may already be playing; do not pause it before requesting playback.
+      try { if (nodeVideo.paused) nodeVideo.currentTime = 0; } catch (_) {}
       const playback = nodeVideo.play();
       if (playback && typeof playback.then === 'function') {
         playback.then(() => {
