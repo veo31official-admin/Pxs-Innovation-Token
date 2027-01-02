@@ -11,7 +11,7 @@
   const heading = document.querySelector('.page-heading');
   if (!main || !heading) return;
 
-  // Load and play the supplied POW video reliably when its panel becomes visible.
+  // Autoplay the muted node animation as a visual preview, even while the node is idle. Actual participation remains controlled by the Start Node Task action.
   const startPowVideo = video => {
     if (!video || video.dataset.pxsPlaybackReady === '1') return;
     video.dataset.pxsPlaybackReady = '1';
@@ -26,7 +26,7 @@
 
     let playPending = false;
     const play = () => {
-      if (!video.closest('.pxs-cube-stage')?.classList.contains('is-running') || document.visibilityState === 'hidden' || playPending) return;
+      if (document.visibilityState === 'hidden' || !video.isConnected || playPending) return;
       playPending = true;
       const attempt = video.play();
       if (attempt && typeof attempt.then === 'function') {
@@ -71,8 +71,7 @@
       if (toggle) { toggle.textContent = '▶ Play animation'; toggle.setAttribute('aria-label', 'Play node animation'); toggle.setAttribute('aria-pressed', 'false'); }
       if (video.dataset.pxsPlayback !== 'error') video.dataset.pxsPlayback = 'paused';
     });
-    // Keep the uploaded pause artwork visible until the user starts a node task.
-    // Explicit load prepares metadata without triggering autoplay.
+    // Load the animation immediately. The muted preview is independent of whether a server task is active.
     video.pause();
     video.load();
   };
