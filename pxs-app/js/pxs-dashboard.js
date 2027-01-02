@@ -359,15 +359,8 @@
           ? '<p class="pxs-task-question">' + escapeHtml(task.quiz_question) + '</p>' +
             (task.task_type === 'quiz' ? '<p class="pxs-task-hint">Tip: PXS_CREDIT is an off-chain participation balance. It is not a transferable ERC-20 token.</p>' : '')
           : '';
-        return '<form class="panel pxs-task-card pxs-task-form" data-task-form data-task-code="' + taskCode + '" data-task-type="' + escapeHtml(task.task_type) + '" novalidate><div class="pxs-task-top"><div><span class="eyebrow">' + (task.task_type === 'quiz' ? 'KNOWLEDGE TASK' : 'COMMUNITY TASK') + '</span><h3>' + escapeHtml(task.title) + '</h3></div><span class="tag tag-muted">' + escapeHtml(statusLabel) + '</span></div><p class="pxs-body-copy">' + escapeHtml(task.description) + '</p><p class="pxs-task-instructions">' + escapeHtml(task.instructions) + '</p>' + question + responseField + '<div class="pxs-task-bottom"><span>' + (Number(task.demo_points) > 0 ? Number(task.demo_points) + ' Community Points after verification' : 'Points currently unavailable') + '</span>' + (done ? '' : '<button class="primary-btn" type="submit">' + (canResubmit ? 'Resubmit feedback' : task.task_type === 'quiz' ? 'Check answer' : 'Submit for review') + '</button>') + '</div>' + (submission?.review_note ? '<p class="pxs-disclaimer">Review note: ' + escapeHtml(submission.review_note) + '</p>' : '') + '<p class="pxs-disclaimer">Community Points have no monetary value and are not PXS tokens.</p></form>';
+        return '<div class="panel pxs-task-card pxs-task-form" data-task-form data-task-code="' + taskCode + '" data-task-type="' + escapeHtml(task.task_type) + '><div class="pxs-task-top"><div><span class="eyebrow">' + (task.task_type === 'quiz' ? 'KNOWLEDGE TASK' : 'COMMUNITY TASK') + '</span><h3>' + escapeHtml(task.title) + '</h3></div><span class="tag tag-muted">' + escapeHtml(statusLabel) + '</span></div><p class="pxs-body-copy">' + escapeHtml(task.description) + '</p><p class="pxs-task-instructions">' + escapeHtml(task.instructions) + '</p>' + question + responseField + '<div class="pxs-task-bottom"><span>' + (Number(task.demo_points) > 0 ? Number(task.demo_points) + ' Community Points after verification' : 'Points currently unavailable') + '</span>' + (done ? '' : '<button class="primary-btn" type="button" data-task-submit>' + (canResubmit ? 'Resubmit feedback' : task.task_type === 'quiz' ? 'Check answer' : 'Submit for review') + '</button>') + '</div>' + (submission?.review_note ? '<p class="pxs-disclaimer">Review note: ' + escapeHtml(submission.review_note) + '</p>' : '') + '<p class="pxs-disclaimer">Community Points have no monetary value and are not PXS tokens.</p></div>';
       }).join('');
-      host.querySelectorAll('[data-task-form]').forEach(form => {
-        form.addEventListener('submit', event => {
-          event.preventDefault();
-          const button = form.querySelector('button[type="submit"]');
-          submitTask(form.dataset.taskCode, button, form);
-        });
-      });
       host.querySelectorAll('.pxs-task-field input, .pxs-task-field textarea').forEach(field => {
         field.addEventListener('input', () => field.setCustomValidity(''));
       });
@@ -848,17 +841,17 @@
     say('Your interest is recorded. Nodes are not live yet; this does not assign a node or give any reward.');
   }
   window.PXSApp = {refresh,refreshTasksPage,onPageRender,startParticipation,registerNodeInterest,completeParticipation,retryProofSearch,cancelParticipation,claimDaily,claimDemoDaily,copyReferral,showProfile,signOut,adminRefresh,adminSetReferralStatus,adminSetFilter,initializeAdminAccess,loadTasks,submitTask,adminReviewTaskSubmission,adminSetMemberBadge,walletChallenge,verifyWallet,loadWalletBindings,bindWallet,isAdmin:()=>adminAccess,get email(){return window.PXSAppEmail || ''}};
-  // Delegated capture-phase handler survives Tasks markup being re-rendered.
-  // It prevents the browser's native form navigation even if per-form binding
-  // was skipped during an earlier asynchronous render.
-  document.addEventListener('submit', event => {
-    const form = event.target?.closest?.('form[data-task-form]');
-    if (!form) return;
+  // Task actions use an explicit button click, never native form submission.
+  // This prevents accidental page navigation on mobile browsers and survives
+  // task-card re-renders because the handler is delegated from document.
+  document.addEventListener('click', event => {
+    const button = event.target?.closest?.('[data-task-submit]');
+    if (!button) return;
+    const form = button.closest('[data-task-form]');
+    if (!form || form.dataset.submitting === 'true') return;
     event.preventDefault();
     event.stopPropagation();
-    if (form.dataset.submitting === 'true') return;
     form.dataset.submitting = 'true';
-    const button = form.querySelector('button[type="submit"]');
     Promise.resolve(submitTask(form.dataset.taskCode, button, form))
       .finally(() => { if (form.isConnected) form.dataset.submitting = 'false'; });
   }, true);
