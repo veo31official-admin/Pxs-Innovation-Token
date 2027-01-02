@@ -733,9 +733,16 @@
             toggle.textContent = 'Ⅱ Pause animation';
             toggle.setAttribute('aria-label', 'Pause node animation');
             toggle.setAttribute('aria-pressed', 'true');
-          }).catch(() => {
+          }).catch(error => {
+            stage.classList.remove('is-video-playing');
+            video.dataset.pxsPlayback = 'error';
             toggle.textContent = '▶ Retry animation';
-            if (typeof window.notify === 'function') window.notify('Node video could not play. Please check your connection and try again.');
+            const hint = document.getElementById('pxsMiningHint');
+            const mediaCode = video.error?.code ? ' · media code ' + video.error.code : '';
+            const detail = (error?.name || 'MediaError') + mediaCode;
+            if (hint) hint.textContent = 'Node animation could not start (' + detail + '). Tap Retry animation or reload the page.';
+            if (typeof window.notify === 'function') window.notify('Node animation failed: ' + detail);
+            console.error('[PXS POW] Playback error:', error, video.error, video.currentSrc || video.src);
           });
         } else {
           video.pause();
