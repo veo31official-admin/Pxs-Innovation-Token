@@ -457,3 +457,24 @@ assert.ok(pwaInstallStyles.includes(".pxs-install-button:not(.pxs-install-nav-bu
     assert.ok(!/<script>/.test(html), `${page} must not use an inline <script> block (blocked by script-src 'self')`);
   }
 }
+
+
+// Site-wide image-save deterrent: loaded on every public HTML route. It must
+// block only casual save gestures and explicit download anchors, not normal
+// image links such as the Job Fair full-size poster view.
+{
+  const imageGuard = await read("js/image-protection.js");
+  assert.ok(imageGuard.includes("contextmenu") && imageGuard.includes("dragstart"), "image guard blocks common context-menu and drag save gestures");
+  assert.ok(imageGuard.includes("a[download]"), "image guard blocks explicit download links");
+  assert.ok(!imageGuard.includes("a[href]"), "image guard preserves normal image links");
+  for (const page of [
+    "404.html", "academy.html", "community-programs.html", "community.html",
+    "dashboard.html", "ecosystem.html", "index.html", "install.html", "intro.html",
+    "job-fair.html", "knowledge.html", "login.html", "member-profile.html",
+    "security.html", "whitepaper.html"
+  ]) {
+    const html = await read(page);
+    assert.ok(html.includes("js/image-protection.js"), `${page} loads the shared image-save deterrent`);
+  }
+}
+console.log("site-wide image deterrent checks passed");
