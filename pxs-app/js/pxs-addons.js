@@ -93,8 +93,39 @@
       if (toggle) { toggle.textContent = '▶ Play animation'; toggle.setAttribute('aria-label', 'Play node animation'); toggle.setAttribute('aria-pressed', 'false'); }
       if (video.dataset.pxsPlayback !== 'error') video.dataset.pxsPlayback = 'paused';
     });
-    // Load the animation immediately. The muted preview is independent of whether a server task is active.
-    video.pause();
+    // Direct user-gesture playback handler for mobile browsers.
+    const previewToggle = stage?.querySelector('.pxs-node-preview-toggle');
+    if (previewToggle && previewToggle.dataset.directPlaybackBound !== '1') {
+      previewToggle.dataset.directPlaybackBound = '1';
+      previewToggle.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (!video.paused) { video.pause(); return; }
+        video.muted = true;
+        video.defaultMuted = true;
+        video.setAttribute('muted', '');
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        const result = video.play();
+        if (result && typeof result.then === 'function') {
+          result.then(() => {
+            stage.classList.add('is-video-playing');
+            video.dataset.pxsPlayback = 'playing';
+            previewToggle.textContent = 'Ⅱ Pause animation';
+            previewToggle.setAttribute('aria-label', 'Pause node animation');
+            previewToggle.setAttribute('aria-pressed', 'true');
+          }).catch(error => {
+            stage.classList.remove('is-video-playing');
+            video.dataset.pxsPlayback = 'error';
+            previewToggle.textContent = '▶ Retry animation';
+            const hint = document.getElementById('pxsMiningHint');
+            if (hint) hint.textContent = 'Video playback failed: ' + (error?.name || 'media error') + (video.error?.code ? ' (media code ' + video.error.code + ')' : '') + '.';
+            console.error('[PXS POW] Direct playback failed:', error, video.error?.code, video.currentSrc || video.src);
+          });
+        }
+      });
+    }
+    // Prepare the media; the Play control above is a direct tap fallback.
     video.load();
   };
   main.querySelectorAll('.pxs-node-video').forEach(startPowVideo);
