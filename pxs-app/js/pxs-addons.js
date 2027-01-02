@@ -61,9 +61,31 @@
         if (stage.classList.contains('is-running') && video.paused) play();
       }).observe(stage, { attributes: true, attributeFilter: ['class'] });
     }
+    // A session can be restored by the dashboard after this panel is injected.
+    // In that case the original start click has already happened, so sync the
+    // node stage from the visible Cancel Session control and retry playback.
+    const cancelControl = document.getElementById('pxsCancelMining');
+    if (cancelControl && stage) {
+      const syncRestoredSession = () => {
+        if (!cancelControl.hidden) {
+          stage.classList.add('is-running');
+          if (video.paused) play();
+        }
+      };
+      new MutationObserver(syncRestoredSession).observe(cancelControl, {
+        attributes: true, attributeFilter: ['hidden']
+      });
+      syncRestoredSession();
+    }
     video.addEventListener('playing', () => {
       stage?.classList.add('is-video-playing');
       video.dataset.pxsPlayback = 'playing';
+      const toggle = stage?.querySelector('.pxs-node-preview-toggle');
+      if (toggle) {
+        toggle.textContent = 'Ⅱ Pause animation';
+        toggle.setAttribute('aria-label', 'Pause node animation');
+        toggle.setAttribute('aria-pressed', 'true');
+      }
     });
     video.addEventListener('pause', () => {
       stage?.classList.remove('is-video-playing');
