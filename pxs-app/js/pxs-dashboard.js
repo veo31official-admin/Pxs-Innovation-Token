@@ -841,15 +841,8 @@
     say('Your interest is recorded. Nodes are not live yet; this does not assign a node or give any reward.');
   }
   window.PXSApp = {refresh,refreshTasksPage,onPageRender,startParticipation,registerNodeInterest,completeParticipation,retryProofSearch,cancelParticipation,claimDaily,claimDemoDaily,copyReferral,showProfile,signOut,adminRefresh,adminSetReferralStatus,adminSetFilter,initializeAdminAccess,loadTasks,submitTask,adminReviewTaskSubmission,adminSetMemberBadge,walletChallenge,verifyWallet,loadWalletBindings,bindWallet,isAdmin:()=>adminAccess,get email(){return window.PXSAppEmail || ''}};
-  // Keep task answer fields isolated from dashboard-wide delegated navigation handlers.
-  // This preserves native focus/keyboard behavior on mobile browsers.
-  ['pointerdown', 'touchstart', 'click'].forEach(type => {
-    window.addEventListener(type, event => {
-      const target = event.target instanceof Element ? event.target : event.target?.parentElement;
-      if (!target?.closest('.pxs-task-field input, .pxs-task-field textarea')) return;
-      event.stopImmediatePropagation();
-    }, true);
-  });
+  // Preserve native pointer, touch, focus, and keyboard behavior for task fields.
+  // Task submit buttons are handled separately below by a delegated click listener.
   // Task actions use an explicit button click, never native form submission.
   // This prevents accidental page navigation on mobile browsers and survives
   // task-card re-renders because the handler is delegated from document.
