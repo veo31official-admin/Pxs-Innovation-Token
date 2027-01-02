@@ -4,6 +4,25 @@
 (() => {
   'use strict';
 
+  // Discourage casual image saving from the member dashboard. This is a UI
+  // deterrent only; public image URLs remain retrievable by determined users.
+  document.addEventListener('contextmenu', event => {
+    if (event.target instanceof Element && event.target.closest('img, picture, svg image')) event.preventDefault();
+  }, true);
+  document.addEventListener('dragstart', event => {
+    if (event.target instanceof Element && event.target.closest('img, picture, svg image')) event.preventDefault();
+  }, true);
+  document.addEventListener('click', event => {
+    const link = event.target instanceof Element ? event.target.closest('a[download], a[href]') : null;
+    if (!link) return;
+    const image = link.querySelector('img');
+    const href = link.getAttribute('href') || '';
+    if (link.hasAttribute('download') || (image && /\\.(?:png|jpe?g|webp|gif|svg)(?:[?#]|$)/i.test(href))) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+
   // Local HTML-escaping helper; the dashboard's copy is private to its own script.
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
