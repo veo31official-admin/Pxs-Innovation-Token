@@ -62,3 +62,12 @@ body.pxs-sidebar-collapsed .workspace{grid-template-columns:76px minmax(0,1fr)}b
 @media(max-width:1050px) and (min-width:701px){.workspace{grid-template-columns:226px minmax(0,1fr)}.sidebar{padding-inline:10px}.side-link{font-size:10px}}
 @media(max-width:700px){.sidebar{display:none!important}.workspace{grid-template-columns:1fr!important}body.pxs-sidebar-collapsed .workspace{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){.side-link,.sidebar-collapse{transition:none!important}}
+
+/* Discourage casual saving/copying of displayed artwork (not DRM). */
+img, picture, svg image {
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
