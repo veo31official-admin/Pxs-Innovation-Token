@@ -583,3 +583,21 @@ a:focus-visible {
   position: relative;
   z-index: 1;
 }
+
+
+/* Accessible manual preview control for the PXS node animation. */
+.pxs-cube-stage .pxs-node-preview-toggle{
+  position:absolute;z-index:6;right:10px;bottom:28px;
+  min-height:34px;padding:7px 11px;border:1px solid rgba(75,205,255,.55);
+  border-radius:999px;background:rgba(4,22,39,.92);color:#dff8ff;
+  font:700 10px 'DM Sans',sans-serif;letter-spacing:.04em;
+  cursor:pointer;touch-action:manipulation;
+}
+.pxs-cube-stage .pxs-node-preview-toggle:focus-visible{
+  outline:2px solid #55d8ff;outline-offset:3px;
+}
+.pxs-cube-stage .pxs-node-pause{pointer-events:none}
+.pxs-cube-stage .pxs-node-video{pointer-events:none}
+@media(max-width:620px){
+  .pxs-cube-stage .pxs-node-preview-toggle{right:8px;bottom:26px;min-height:36px}
+}
