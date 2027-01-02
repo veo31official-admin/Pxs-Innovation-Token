@@ -49,3 +49,6 @@ body.pxs-intro{min-height:100svh;position:relative;isolation:isolate;overflow-x:
   .pxs-gallery__arrow:hover{transform:translateY(-50%) scale(1.06)}
   .pxs-gallery__zoom{right:10px;bottom:10px}
 }
+
+.pxs-gallery__image-error{position:absolute;inset:0;display:grid;place-items:center;padding:24px;margin:0;text-align:center;color:#d9edff;background:#061a32;font-size:14px;line-height:1.5}
+.pxs-gallery__zoom:disabled{opacity:.45;cursor:not-allowed}
