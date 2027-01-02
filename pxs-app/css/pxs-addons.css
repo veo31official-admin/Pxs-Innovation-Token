@@ -601,3 +601,39 @@ a:focus-visible {
 @media(max-width:620px){
   .pxs-cube-stage .pxs-node-preview-toggle{right:8px;bottom:26px;min-height:36px}
 }
+
+
+/* Node playback layer fix: pause artwork must never cover the playing video. */
+.pxs-cube-stage .pxs-node-pause{
+  position:absolute!important;
+  z-index:1!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transition:opacity .18s ease,visibility .18s ease!important;
+}
+.pxs-cube-stage .pxs-node-video{
+  position:absolute!important;
+  z-index:2!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+.pxs-cube-stage.is-video-playing .pxs-node-pause{
+  opacity:0!important;
+  visibility:hidden!important;
+}
+.pxs-cube-stage:not(.is-video-playing) .pxs-node-video{
+  opacity:0!important;
+}
+.pxs-cube-stage.is-video-playing .pxs-node-video{
+  opacity:1!important;
+}
