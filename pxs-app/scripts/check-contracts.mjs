@@ -251,16 +251,19 @@ for (const page of ["index.html", "intro.html", "login.html", "whitepaper.html",
 console.log("PWA checks passed: standalone manifest, install prompt, offline shell and public page integration");
 
 
-// Task form regression coverage: native submit events, editable controls and feedback resubmission.
+// Task interaction regression coverage: delegated click actions, editable controls and feedback resubmission.
 const taskDashboard = await read("js/pxs-dashboard.js");
 const taskCss = await read("css/app.css");
-assert.ok(taskDashboard.includes("data-task-form"), "task cards render as native forms");
-assert.ok(taskDashboard.includes("form.addEventListener('submit'"), "task forms own their submit handler");
-assert.ok(taskDashboard.includes("submitTask(form.dataset.taskCode, button, form)"), "task submit reads the form-local response");
+assert.ok(taskDashboard.includes("data-task-form"), "task cards expose a stable task container");
+assert.ok(taskDashboard.includes('type="button" data-task-submit'), "task action uses a non-submit button to prevent native page navigation");
+assert.ok(taskDashboard.includes("document.addEventListener('click', event =>"), "task actions use a delegated click handler");
+assert.ok(taskDashboard.includes("submitTask(form.dataset.taskCode, button, form)"), "task submit reads the task-local response");
+assert.ok(!taskDashboard.includes("form.addEventListener('submit'"), "task cards do not rely on per-form native submit handlers");
+assert.ok(!taskDashboard.includes("document.addEventListener('submit'"), "task actions cannot fall through to native form navigation");
 assert.ok(taskDashboard.includes("const canResubmit = task.task_type === 'manual' && status === 'rejected'"), "rejected feedback can be revised and resubmitted");
 assert.ok(taskDashboard.includes("Answer in one word, for example yes or no."), "quiz field explains the expected concise answer");
 assert.ok(taskCss.includes(".pxs-task-form .pxs-task-field textarea"), "task feedback field has explicit touch/editable styling");
-console.log("Task form checks passed: editable fields, native submit and feedback revision flow");
+console.log("Task interaction checks passed: delegated click, editable fields and feedback revision flow");
 
 
 // The task RPC pins its search_path; pgcrypto must be schema-qualified.
